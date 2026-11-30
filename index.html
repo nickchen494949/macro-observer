@@ -249,6 +249,7 @@
       </div>
       <button class="bt-btn" onclick="runBacktrack()" id="btBtn" title="Find similar historical macro environments">🔍 Backtrack</button>
       <a href="#luxurySection" class="bt-btn" style="text-decoration:none;" title="Jump to Luxury Market">💎 Luxury</a>
+      <a href="#aiCreditSection" class="bt-btn" style="text-decoration:none;" title="Jump to AI Corporate Bonds & 5Y CDS">🤖 AI Credit</a>
       <a href="/world" class="bt-btn" style="text-decoration:none;" title="World Overview">🌍 World</a>
       <a href="/flow" class="bt-btn" style="text-decoration:none;" title="Mechanical Flow Engine">🔧 Flows</a>
       <button class="btn-icon" onclick="doRefresh()" id="refBtn" title="Refresh (incremental)">🔄</button>
@@ -486,6 +487,21 @@
       <table><thead><tr>
         <th>Indicator</th><th>Current</th><th>Z %ile (4Y)</th><th>Z %ile (All)</th><th title="五大奢侈品上市巨头的实时涨跌 vs 昨收（自动更新）；二手名表与月度出口为二级市场/实体周期数据。">实时 %</th><th>1D Δ</th><th>1W Δ</th><th>1M Δ</th><th>1Q Δ</th><th>6M Δ</th><th>1Y Δ</th>
       </tr></thead><tbody id="luxuryBody"></tbody></table>
+    </div>
+  </section>
+
+  <section class="card" id="aiCreditSection" style="scroll-margin-top:76px;">
+    <div class="card-head">
+      <h2>🤖 AI 债市与违约保险 AI Corporate Bonds &amp; 5Y CDS</h2>
+      <span style="display:flex;align-items:center;gap:8px">
+        <span class="badge badge-fred">DTCC 官方 5Y CDS · 日更</span>
+        <span class="badge badge-yahoo">美元公司债收益率 &amp; 利差</span>
+      </span>
+    </div>
+    <div class="tbl-wrap">
+      <table><thead><tr>
+        <th>Indicator</th><th>Current</th><th>Z %ile (4Y)</th><th>Z %ile (All)</th><th>1D Δ</th><th>1W Δ</th><th>1M Δ</th><th>1Q Δ</th><th>6M Δ</th><th>1Y Δ</th>
+      </tr></thead><tbody id="aiCreditBody"></tbody></table>
     </div>
   </section>
 
@@ -947,6 +963,8 @@ function render(data) {
   renderStockTable();
   window._luxuryData = data.luxury;
   renderLuxuryTable();
+  window._aiCreditData = data.aiCredit;
+  renderAiCreditTable();
   try { loadPremarket(); } catch (e) { console.warn('premarket load failed', e); }
   
   // Store current Fed Funds Rate for chart reference dots
@@ -1168,6 +1186,18 @@ function renderLuxuryTable() {
     lh += g.items.map(i => row(i, preCellFor(i))).join('');
   }
   body.innerHTML = lh;
+}
+
+function renderAiCreditTable() {
+  const aiCredit = window._aiCreditData;
+  const body = document.getElementById('aiCreditBody');
+  if (!aiCredit || !body) return;
+  let ah = '';
+  for (const g of aiCredit) {
+    ah += groupRow(g.group, 10);
+    ah += g.items.map(i => row(i)).join('');
+  }
+  body.innerHTML = ah;
 }
 
 function updatePreStatus(pm) {

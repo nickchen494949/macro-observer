@@ -292,6 +292,57 @@ const LUXURY_GROUPS = [
   ]},
 ];
 
+const AI_CREDIT_GROUPS = [
+  { name:'📊 一、AI 信用风险总览（越高=债市越担心违约 · 日更）', items:[
+    { id:'aic_cds_ai_avg', label:'AI 七巨头 5年违约保险均价（甲骨文/英伟达/Meta/微软等 · DTCC 日更）', valuation:'AIC_CDS_AI_AVG', unit:'bp' },
+    { id:'aic_spr_ai_avg', label:'AI 七巨头债券风险加点均价（比同期美国国债多给多少息 · 2021起）',        valuation:'AIC_SPR_AI_AVG', unit:'bp' },
+    { id:'aic_cds_cdx_ig', label:'大盘参照：北美优质大公司 5年违约保险 CDX IG（市场正常水位）',            valuation:'AIC_CDS_CDX_IG', unit:'bp' },
+    { id:'aic_cds_cdx_hy', label:'大盘参照：北美高危垃圾债 5年违约保险 CDX HY（市场高危水位）',            valuation:'AIC_CDS_CDX_HY', unit:'bp' },
+  ]},
+  { name:'🛡️ 二、AI 公司 5 年违约保险 CDS（买1万保违约每年交多少保费，100bp=1% · DTCC 官方日更）', items:[
+    { id:'aic_cds_coreweave', label:'CoreWeave 5Y CDS（AI 算力云 · 最高危违约警报）',            valuation:'AIC_CDS_COREWEAVE', unit:'bp' },
+    { id:'aic_cds_softbank',  label:'软银 SoftBank 5Y CDS（Stargate / OpenAI 大金主 · 高杠杆）', valuation:'AIC_CDS_SOFTBANK',  unit:'bp' },
+    { id:'aic_cds_oracle',    label:'甲骨文 Oracle 5Y CDS（华尔街 AI 举债第一风向标）',           valuation:'AIC_CDS_ORACLE',    unit:'bp' },
+    { id:'aic_cds_broadcom',  label:'博通 Broadcom 5Y CDS（AI 定制芯片龙头）',                   valuation:'AIC_CDS_BROADCOM',  unit:'bp' },
+    { id:'aic_cds_intel',     label:'英特尔 Intel 5Y CDS（传统芯片转型信用压力）',               valuation:'AIC_CDS_INTEL',     unit:'bp' },
+    { id:'aic_cds_amd',       label:'AMD 5Y CDS（AI 芯片第二梯队）',                             valuation:'AIC_CDS_AMD',       unit:'bp' },
+    { id:'aic_cds_nvidia',    label:'英伟达 NVIDIA 5Y CDS（芯片霸主，看客户循环融资担忧）',       valuation:'AIC_CDS_NVIDIA',    unit:'bp' },
+    { id:'aic_cds_meta',      label:'Meta 5Y CDS（AI 巨额烧钱建机房）',                          valuation:'AIC_CDS_META',      unit:'bp' },
+    { id:'aic_cds_amazon',    label:'亚马逊 Amazon 5Y CDS（AWS 算力云巨头）',                    valuation:'AIC_CDS_AMAZON',    unit:'bp' },
+    { id:'aic_cds_alphabet',  label:'谷歌 Alphabet 5Y CDS（谷歌云 + TPU）',                      valuation:'AIC_CDS_ALPHABET',  unit:'bp' },
+    { id:'aic_cds_dell',      label:'戴尔 Dell 5Y CDS（AI 服务器龙头）',                         valuation:'AIC_CDS_DELL',      unit:'bp' },
+    { id:'aic_cds_microsoft', label:'微软 Microsoft 5Y CDS（AAA 级最稳科技标杆）',               valuation:'AIC_CDS_MICROSOFT', unit:'bp' },
+  ]},
+  { name:'💵 三、AI 公司美元债到期收益率（现在买它家 5–10 年债券能拿多少年息 · 日更，变动单位 bp）', items:[
+    { id:'aic_bond_coreweave', label:'CoreWeave 2031 美元债年息（票息 9.00% · 高危垃圾债）',      valuation:'AIC_BOND_COREWEAVE', unit:'%', bpChanges:true },
+    { id:'aic_bond_softbank',  label:'软银 2031 美元债年息（票息 5.25% · 2021起5年）',            valuation:'AIC_BOND_SOFTBANK',  unit:'%', bpChanges:true },
+    { id:'aic_bond_oracle',    label:'甲骨文 2031 美元债年息（票息 2.875% · 2021起5年）',         valuation:'AIC_BOND_ORACLE',    unit:'%', bpChanges:true },
+    { id:'aic_bond_intel',     label:'英特尔 2032 美元债年息（票息 4.15% · 2022起4年）',          valuation:'AIC_BOND_INTEL',     unit:'%', bpChanges:true },
+    { id:'aic_bond_dell',      label:'戴尔 2030 美元债年息（票息 6.20% · 2022起4年）',            valuation:'AIC_BOND_DELL',      unit:'%', bpChanges:true },
+    { id:'aic_bond_meta',      label:'Meta 2033 美元债年息（票息 4.95% · 2023起3年）',            valuation:'AIC_BOND_META',      unit:'%', bpChanges:true },
+    { id:'aic_bond_broadcom',  label:'博通 2030 美元债年息（票息 5.00% · 2024起）',               valuation:'AIC_BOND_BROADCOM',  unit:'%', bpChanges:true },
+    { id:'aic_bond_amd',       label:'AMD 2032 美元债年息（票息 3.924% · 2022起4年）',            valuation:'AIC_BOND_AMD',       unit:'%', bpChanges:true },
+    { id:'aic_bond_nvidia',    label:'英伟达 2031 美元债年息（票息 2.00% · 2021起5年）',          valuation:'AIC_BOND_NVIDIA',    unit:'%', bpChanges:true },
+    { id:'aic_bond_amazon',    label:'亚马逊 2031 美元债年息（票息 2.10% · 2021起5年）',          valuation:'AIC_BOND_AMAZON',    unit:'%', bpChanges:true },
+    { id:'aic_bond_microsoft', label:'微软 2036 美元债年息（票息 3.45% · 2016起10年）',           valuation:'AIC_BOND_MICROSOFT', unit:'%', bpChanges:true },
+    { id:'aic_bond_alphabet',  label:'谷歌 2030 美元债年息（票息 1.10% · 2020起6年）',            valuation:'AIC_BOND_ALPHABET',  unit:'%', bpChanges:true },
+  ]},
+  { name:'📏 四、AI 公司债券风险加点（比同期美国国债多付多少息 · 剔除美联储利率干扰，纯看公司风险）', items:[
+    { id:'aic_spr_coreweave', label:'CoreWeave 债 vs 美债利差（高危）',    valuation:'AIC_SPR_COREWEAVE', unit:'bp' },
+    { id:'aic_spr_softbank',  label:'软银债 vs 美债利差（高杠杆）',         valuation:'AIC_SPR_SOFTBANK',  unit:'bp' },
+    { id:'aic_spr_oracle',    label:'甲骨文债 vs 美债利差（AI举债警报）',   valuation:'AIC_SPR_ORACLE',    unit:'bp' },
+    { id:'aic_spr_intel',     label:'英特尔债 vs 美债利差',                 valuation:'AIC_SPR_INTEL',     unit:'bp' },
+    { id:'aic_spr_dell',      label:'戴尔债 vs 美债利差',                   valuation:'AIC_SPR_DELL',      unit:'bp' },
+    { id:'aic_spr_meta',      label:'Meta 债 vs 美债利差',                  valuation:'AIC_SPR_META',      unit:'bp' },
+    { id:'aic_spr_broadcom',  label:'博通债 vs 美债利差',                   valuation:'AIC_SPR_BROADCOM',  unit:'bp' },
+    { id:'aic_spr_amd',       label:'AMD 债 vs 美债利差',                   valuation:'AIC_SPR_AMD',       unit:'bp' },
+    { id:'aic_spr_nvidia',    label:'英伟达债 vs 美债利差',                 valuation:'AIC_SPR_NVIDIA',    unit:'bp' },
+    { id:'aic_spr_amazon',    label:'亚马逊债 vs 美债利差',                 valuation:'AIC_SPR_AMAZON',    unit:'bp' },
+    { id:'aic_spr_alphabet',  label:'谷歌债 vs 美债利差',                   valuation:'AIC_SPR_ALPHABET',  unit:'bp' },
+    { id:'aic_spr_microsoft', label:'微软债 vs 美债利差（AAA最稳）',        valuation:'AIC_SPR_MICROSOFT', unit:'bp' },
+  ]},
+];
+
 const CTA_ETF_UPDATE_SYMBOLS = ['SPY', 'QQQ', 'IWM', 'IEF', 'USO', 'GLD'];
 
 // World overview tickers (global indices, USD, JPY)
@@ -752,6 +803,42 @@ async function updateLuxuryIndices() {
   });
 }
 
+// ============================================
+// AI CREDIT: CORPORATE BOND YIELDS/SPREADS (MARKETS INSIDER) + 5Y CDS (DTCC SEC/CFTC)
+// ============================================
+async function updateAiCredit() {
+  console.log('  🤖 Updating AI Corporate Bonds & DTCC 5Y CDS...');
+  return new Promise((resolve) => {
+    execFile(PYTHON_BIN, [path.join(__dirname, 'update_ai_credit.py')], { timeout: 120000 }, (err, stdout) => {
+      try {
+        if (err) throw err;
+        const res = JSON.parse((stdout || '').trim());
+        if (res && res.ok) {
+          for (const g of AI_CREDIT_GROUPS) {
+            for (const item of g.items) {
+              if (!item.valuation) continue;
+              const p = path.join(VALUATION_DIR, `${item.valuation}.json`);
+              if (fs.existsSync(p)) {
+                const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+                if (d && Array.isArray(d.values)) {
+                  store.valuation[item.valuation] = d.values.filter(v => v[0] >= VALUATION_CUTOFF);
+                }
+              }
+            }
+          }
+          const orclCds = res.cds?.entities?.ORACLE?.lastBp;
+          const orclYtm = res.bonds?.ORACLE?.lastYTM;
+          const crwvCds = res.cds?.entities?.COREWEAVE?.lastBp;
+          console.log(`  ✅ AI Credit updated (Oracle 5Y CDS: ${orclCds} bp / Bond: ${orclYtm}%, CoreWeave 5Y CDS: ${crwvCds} bp)`);
+        }
+      } catch (e) {
+        console.log(`  ⚠️  AI Credit update failed: ${e.message}`);
+      }
+      resolve();
+    });
+  });
+}
+
 
 // ============================================
 let lastYahooUpdate = 0;
@@ -962,6 +1049,8 @@ async function smartUpdate(includeYahoo = false, includeFred = true) {
   await updateFinraAndCftc();
   // Update Luxury Secondary Watch & Swiss Watch Export Indices
   await updateLuxuryIndices();
+  // Update AI Corporate Bonds & DTCC 5Y CDS
+  await updateAiCredit();
 
   // Update macro news (GDELT + Fed RSS)
   try { await fetchAllNews(); } catch(e) { console.log(`  ⚠️  News update failed: ${e.message}`); }
@@ -1987,6 +2076,36 @@ function buildDashboard() {
     });
     return { group: g.name, items };
   });
+
+  // AI Credit & CDS section (Daily USD Bond Yields/Spreads + Official DTCC 5Y CDS)
+  const aiCredit = AI_CREDIT_GROUPS.map(g => {
+    const items = g.items.map(i => {
+      const vals = i.valuation ? store.valuation[i.valuation] : null;
+      const chartKey = i.valuation ? ('val:' + i.valuation) : '';
+      const isAbs = !!i.bpChanges || i.unit === 'bp' || !!i.absoluteChanges;
+      const m = calcMetrics(vals, isAbs);
+      let changes = m?.changes || {};
+      if (i.bpChanges && m) {
+        changes = {};
+        for (const [p, v] of Object.entries(m.changes)) changes[p] = v != null ? +(v * 100).toFixed(1) : null;
+      }
+      const lastObsDate = vals && vals.length ? vals[vals.length - 1][0] : null;
+      const daysSinceObs = lastObsDate ? Math.floor((Date.now() - new Date(lastObsDate + 'T00:00:00Z').getTime()) / 86400000) : null;
+      return {
+        id: i.id,
+        label: i.label,
+        unit: i.unit || 'bp',
+        chartKey,
+        bpChanges: !!i.bpChanges,
+        absoluteChanges: isAbs,
+        lastObsDate,
+        daysSinceObs,
+        ...(m || { current:null, zscore:null, zscoreAll:null, changes:{} }),
+        changes,
+      };
+    });
+    return { group: g.name, items };
+  });
   
   // Bank Equity Stress Injection (SP500 vs KRE outperformance over 6M)
   const sp500Item = stocks.flatMap(g => g.items).find(i => i.label === 'S&P 500');
@@ -2033,7 +2152,7 @@ function buildDashboard() {
     updated: new Date().toISOString(),
     fredLoaded: Object.keys(store.fred).length,
     yahooLoaded: Object.keys(store.yahoo).length,
-    rates, commodities, stocks, luxury,
+    rates, commodities, stocks, luxury, aiCredit,
     fedPathHistory: store.valuation['FED_PATH_HISTORY'] || [],
     yieldCurveHistory: buildYieldCurveHistory(),
     sepHistory: (store.valuation['SEP_HISTORY'] || []).filter(([_d, curve]) => curve.length >= 3),
