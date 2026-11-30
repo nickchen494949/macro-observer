@@ -4356,18 +4356,18 @@ const server = http.createServer(async (req, res) => {
       {
         id: 'chips', badge: '② 芯片与设备订单', cls: 'stage-2',
         items: [
-          buildRealMetric({ val:'WLD_REAL_KR_EXP',  label:'韩国出口同比 YoY',   sub:'半导体/全球贸易金丝雀', unit:'%', freq:'月频' }),
-          buildRealMetric({ val:'WLD_REAL_TW_ORD',  label:'台湾外销订单 YoY',   sub:'AI 芯片代工与科技订单', unit:'%', freq:'月频' }),
-          buildRealMetric({ val:'WLD_REAL_JP_MACH', label:'日本核心机械订单 YoY', sub:'高端设备资本开支周期',  unit:'%', freq:'月频' }),
+          buildRealMetric({ val:'WLD_REAL_KR_EXP',  label:'韩国出口同比 YoY',   sub:'MOTIE官方 · 半导体/AI出口金丝雀', unit:'%', freq:'月频' }),
+          buildRealMetric({ val:'WLD_REAL_TW_ORD',  label:'台湾外销订单 YoY',   sub:'MOEA官方 · AI芯片代工与科技订单', unit:'%', freq:'月频' }),
+          buildRealMetric({ val:'WLD_REAL_JP_MACH', label:'日本核心机械订单 YoY', sub:'内阁府 · 高端设备资本开支周期',  unit:'%', freq:'月频' }),
         ],
       },
       {
         id: 'factory', badge: '③ 亚洲制造与集装箱', cls: 'stage-3',
         items: [
           buildRealMetric({ val:'WLD_REAL_WCI',     label:'Drewry WCI 集装箱运价', sub:'全球 40 尺货柜现货运价', unit:'$/FEU', freq:'周频', isPctDelta:true }),
-          buildRealMetric({ val:'WLD_REAL_CN_EXP',  label:'中国出口同比 YoY',     sub:'世界工厂外贸实际出货',  unit:'%', freq:'月频' }),
-          buildRealMetric({ val:'WLD_REAL_CN_PMI',  label:'中国官方制造业 PMI',   sub:'50 以上为景气扩张',    unit:'PMI', freq:'月频', isPmi:true }),
-          buildRealMetric({ val:'WLD_REAL_KR_PMI',  label:'韩国制造业 PMI',       sub:'东亚出口制造景气度',   unit:'PMI', freq:'月频', isPmi:true }),
+          buildRealMetric({ val:'WLD_REAL_CN_EXP',  label:'中国出口同比 YoY',     sub:'海关总署(美元口径) · 实际出货',  unit:'%', freq:'月频' }),
+          buildRealMetric({ val:'WLD_REAL_CN_PMI',  label:'中国官方制造业 PMI',   sub:'统计局 · 50 以上为景气扩张',    unit:'PMI', freq:'月频', isPmi:true }),
+          buildRealMetric({ val:'WLD_REAL_KR_PMI',  label:'韩国制造业 PMI',       sub:'标普全球 · 东亚出口制造景气度',   unit:'PMI', freq:'月频', isPmi:true }),
         ],
       },
       {
@@ -4397,15 +4397,58 @@ const server = http.createServer(async (req, res) => {
       unit: pc.unit,
     }));
 
-    // Hotspots (manual — stored in valuation or default calm)
+    // Hotspots: auto-detected from live curated RSS news (last 7 days) + optional manual override in HOTSPOTS
     const hotspotData = store.valuation['HOTSPOTS'] || {};
-    const hotspots = [
-      { name: 'Hormuz 霍尔木兹', status: hotspotData['hormuz']  || 'calm' },
-      { name: '俄乌战局',        status: hotspotData['ukraine'] || 'calm' },
-      { name: '台湾海峡',        status: hotspotData['taiwan']  || 'calm' },
-      { name: '红海航运',        status: hotspotData['redsea']  || 'calm' },
-      { name: '朝鲜半岛',        status: hotspotData['korea']   || 'calm' },
+    const liveArticles = (loadNewsFromDisk().articles || []).filter(a => {
+      const ts = new Date(a.date || a.seendate || 0).getTime();
+      return Number.isFinite(ts) && (Date.now() - ts) <= 7 * 86400000;
+    });
+    const HOTSPOT_DEFS = [
+      { id:'hormuz',  name:'Hormuz 霍尔木兹', re:/hormuz|\biran\b|\birgc\b|persian gulf|gulf of oman/i },
+      { id:'ukraine', name:'俄乌战局',        re:/\bukraine\b|\brussia\b|\bkremlin\b|\bkyiv\b|\bputin\b|\bzelensky\b|black sea/i },
+      { id:'taiwan',  name:'台湾海峡',        re:/taiwan strait|cross-strait|pla navy|south china sea|\btaiwan\b.*(?:china|military|drill|missile|navy|war|blockade|invasion|defense)/i },
+      { id:'redsea',  name:'红海航运',        re:/red sea|\bhouthi\b|bab el-mandeb|suez canal|\byemen\b/i },
+      { id:'korea',   name:'朝鲜半岛',        re:/north korea|\bpyongyang\b|korean peninsula|\bkim jong\b|\bicbm\b/i },
     ];
+    const GEO_CRIT_RE = /\bwar\b|naval mine|\bmine\b|attack|missile|airstrike|\bstrike\b|blockade|tanker|invasion|shelling|\bbomb\b|drone|irgc|clash|sunk|seized|escalation|nuclear|artillery/i;
+    const GEO_ELEV_RE = /tension|sanction|drill|exercise|warn|threat|deploy|standoff|disrupt|shipping|ceasefire|military|troops|navy|oil supply|embargo/i;
+    const SEV_RANK = { calm: 0, elevated: 1, critical: 2 };
+
+    const hotspots = HOTSPOT_DEFS.map(def => {
+      let autoStatus = 'calm';
+      let topArticle = null;
+      let matchCount = 0;
+      for (const a of liveArticles) {
+        const title = a.title || '';
+        if (!def.re.test(title)) continue;
+        let lv = 'calm';
+        if (GEO_CRIT_RE.test(title)) lv = 'critical';
+        else if (GEO_ELEV_RE.test(title)) lv = 'elevated';
+        if (lv === 'calm') continue;
+        matchCount++;
+        if (SEV_RANK[lv] > SEV_RANK[autoStatus]) {
+          autoStatus = lv;
+          topArticle = a;
+        } else if (!topArticle && SEV_RANK[lv] >= SEV_RANK[autoStatus]) {
+          topArticle = a;
+        }
+      }
+      const manual = hotspotData[def.id] || 'calm';
+      const status = SEV_RANK[manual] > SEV_RANK[autoStatus] ? manual : autoStatus;
+      return {
+        id: def.id,
+        name: def.name,
+        status,
+        autoDetected: autoStatus !== 'calm',
+        matchCount,
+        headline: topArticle ? {
+          title: topArticle.title,
+          url: topArticle.url,
+          source: topArticle.source || topArticle.domain || '',
+          date: topArticle.date || topArticle.seendate || null,
+        } : null,
+      };
+    });
 
     res.end(JSON.stringify({
       updated: new Date().toISOString(),

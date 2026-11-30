@@ -93,6 +93,7 @@ INVESTING_SERIES = [
     ("WLD_BOND2Y_AU", "23870", "https://www.investing.com/rates-bonds/australia-2-year-bond-yield-historical-data",   "Australia 2Y Bond Yield (%)"),
     ("WLD_BOND2Y_BR", "24025", "https://www.investing.com/rates-bonds/brazil-2-year-bond-yield-historical-data",      "Brazil 2Y Bond Yield (%)"),
     ("WLD_MOVE",    "1164091", "https://www.investing.com/indices/ice-bofaml-move-historical-data",                   "ICE BofA MOVE Bond Volatility Index"),
+    ("BDI",          "940793", "https://www.investing.com/indices/baltic-dry-historical-data",                       "Baltic Dry Index (BDI)"),
 
     # ── FX Pairs (15) ──
     ("WLD_FX_AUDUSD", "5",    "https://www.investing.com/currencies/aud-usd-historical-data", "AUD/USD"),

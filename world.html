@@ -199,9 +199,17 @@
     /* HOTSPOTS & NEWS */
     .bottom-grid { display:grid; grid-template-columns:1fr 2.2fr; gap:20px; }
     .hotspots-bar { display:flex; flex-direction:column; gap:10px; padding:16px 20px; }
-    .hotspot-item { display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:600; padding:8px 12px; background:#f8fafc; border-radius:10px; border:1px solid #f1f5f9; }
+    .hotspot-item { display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:600; padding:10px 13px; background:#f8fafc; border-radius:11px; border:1px solid #f1f5f9; transition:.15s; }
+    .hotspot-item.hs-elevated { background:#fffdf5; border-color:#fde68a; }
+    .hotspot-item.hs-critical { background:#fff5f7; border-color:#fecdd3; }
+    .hotspot-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .hotspot-hl { font-size:11.5px; font-weight:500; line-height:1.38; color:var(--text2); padding-left:16px; }
+    .hotspot-hl a { color:#9f1239; text-decoration:none; font-weight:600; }
+    .hotspot-item.hs-elevated .hotspot-hl a { color:#92400e; }
+    .hotspot-hl a:hover { text-decoration:underline; }
+    .hotspot-hl-meta { font-size:10.5px; color:var(--text3); margin-left:6px; font-family:var(--mono); }
     .hotspot-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:8px; }
-    .hotspot-calm { background:#94a3b8; } .hotspot-elevated { background:#f59e0b; } .hotspot-critical { background:#ef4444; }
+    .hotspot-calm { background:#94a3b8; } .hotspot-elevated { background:#f59e0b; } .hotspot-critical { background:#ef4444; box-shadow:0 0 0 3px rgba(239,68,68,0.18); }
 
     .news-filters { display:flex; flex-wrap:wrap; gap:6px; padding:10px 20px; background:#fafbfd; border-bottom:1px solid var(--border); }
     .nf-btn { border:1px solid var(--border); background:#fff; color:var(--text2); font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; cursor:pointer; transition:.14s; }
@@ -381,7 +389,10 @@
   <!-- MODULE 5: HOTSPOTS + CURATED GLOBAL MACRO & CENTRAL BANK NEWS -->
   <div class="bottom-grid">
     <div class="card">
-      <div class="card-head"><h2>🔥 地缘与航道热点</h2></div>
+      <div class="card-head">
+        <h2>🔥 地缘与航道热点</h2>
+        <span style="font-size:11px;color:var(--text3)">实时联动新闻流自动预警</span>
+      </div>
       <div class="hotspots-bar" id="hotspotsBar"></div>
     </div>
     <div class="card">
@@ -841,12 +852,21 @@ function renderHotspots(hotspots) {
   const bar = document.getElementById('hotspotsBar');
   const statusMap = { calm:'hotspot-calm', elevated:'hotspot-elevated', critical:'hotspot-critical' };
   const labelMap = { calm:'⚪ 平静', elevated:'🟡 关注', critical:'🔴 紧张' };
-  bar.innerHTML = (hotspots || []).map(h => `
-    <div class="hotspot-item">
-      <span><span class="hotspot-dot ${statusMap[h.status] || 'hotspot-calm'}"></span>${h.name}</span>
-      <span style="font-size:11.5px;color:var(--text2)">${labelMap[h.status] || '⚪ 平静'}</span>
-    </div>
-  `).join('');
+  const cardCls = { calm:'', elevated:'hs-elevated', critical:'hs-critical' };
+  bar.innerHTML = (hotspots || []).map(h => {
+    const hlHtml = h.headline
+      ? `<div class="hotspot-hl"><a href="${h.headline.url}" target="_blank" rel="noopener">▸ ${h.headline.title}</a><span class="hotspot-hl-meta">${h.headline.source} · ${timeAgo(h.headline.date)}${h.matchCount > 1 ? ` · ${h.matchCount}条` : ''}</span></div>`
+      : '';
+    return `
+      <div class="hotspot-item ${cardCls[h.status] || ''}">
+        <div class="hotspot-top">
+          <span><span class="hotspot-dot ${statusMap[h.status] || 'hotspot-calm'}"></span>${h.name}</span>
+          <span style="font-size:11.5px;font-weight:700;color:${h.status === 'critical' ? '#be123c' : (h.status === 'elevated' ? '#b45309' : 'var(--text2)')}">${labelMap[h.status] || '⚪ 平静'}</span>
+        </div>
+        ${hlHtml}
+      </div>
+    `;
+  }).join('');
 }
 
 function timeAgo(d) {
