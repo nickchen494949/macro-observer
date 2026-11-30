@@ -65,6 +65,7 @@ S&P 500,Communication Services,operating,2025Q3,2025-09-30,3.926,actual,curve_ap
 S&P 500,Communication Services,operating,2025Q4,2025-12-31,5.028,actual,curve_approx,0.0862
 S&P 500,Communication Services,operating,2026Q1,2026-03-31,7.118,actual,curve_approx,0.0862
 S&P 500,Communication Services,operating,2026Q2,2026-06-30,10.22,actual,printed,0.0862
+S&P 500,Communication Services,operating,2026Q3,2026-09-30,3.91,actual,printed,0.0862
 S&P 500,Consumer Discretionary,operating,2010Q1,2010-03-31,4.198,actual,curve_approx,0.2154
 S&P 500,Consumer Discretionary,operating,2010Q2,2010-06-30,4.62,actual,curve_approx,0.2154
 S&P 500,Consumer Discretionary,operating,2010Q3,2010-09-30,4.351,actual,curve_approx,0.2154
@@ -131,6 +132,7 @@ S&P 500,Consumer Discretionary,operating,2025Q3,2025-09-30,17.518,actual,curve_a
 S&P 500,Consumer Discretionary,operating,2025Q4,2025-12-31,14.946,actual,curve_approx,0.2154
 S&P 500,Consumer Discretionary,operating,2026Q1,2026-03-31,17.72,actual,curve_approx,0.2154
 S&P 500,Consumer Discretionary,operating,2026Q2,2026-06-30,28.98,actual,printed,0.2154
+S&P 500,Consumer Discretionary,operating,2026Q3,2026-09-30,17.14,actual,printed,0.2154
 S&P 500,Consumer Staples,operating,2010Q1,2010-03-31,4.874,actual,curve_approx,0.0504
 S&P 500,Consumer Staples,operating,2010Q2,2010-06-30,5.332,actual,curve_approx,0.0504
 S&P 500,Consumer Staples,operating,2010Q3,2010-09-30,5.529,actual,curve_approx,0.0504
@@ -197,6 +199,7 @@ S&P 500,Consumer Staples,operating,2025Q3,2025-09-30,10.313,actual,curve_approx,
 S&P 500,Consumer Staples,operating,2025Q4,2025-12-31,9.91,actual,curve_approx,0.0504
 S&P 500,Consumer Staples,operating,2026Q1,2026-03-31,9.507,actual,curve_approx,0.0504
 S&P 500,Consumer Staples,operating,2026Q2,2026-06-30,10.99,actual,printed,0.0504
+S&P 500,Consumer Staples,operating,2026Q3,2026-09-30,11.0,actual,printed,0.0504
 S&P 500,Energy,operating,2010Q1,2010-03-31,8.194,actual,curve_approx,0.2158
 S&P 500,Energy,operating,2010Q2,2010-06-30,9.555,actual,curve_approx,0.2158
 S&P 500,Energy,operating,2010Q3,2010-09-30,8.324,actual,curve_approx,0.2158
@@ -263,6 +266,7 @@ S&P 500,Energy,operating,2025Q3,2025-09-30,10.698,actual,curve_approx,0.2158
 S&P 500,Energy,operating,2025Q4,2025-12-31,10.068,actual,curve_approx,0.2158
 S&P 500,Energy,operating,2026Q1,2026-03-31,10.124,actual,curve_approx,0.2158
 S&P 500,Energy,operating,2026Q2,2026-06-30,23.88,actual,printed,0.2158
+S&P 500,Energy,operating,2026Q3,2026-09-30,27.21,actual,printed,0.2158
 S&P 500,Financials,operating,2010Q1,2010-03-31,3.697,actual,curve_approx,0.1007
 S&P 500,Financials,operating,2010Q2,2010-06-30,3.762,actual,curve_approx,0.1007
 S&P 500,Financials,operating,2010Q3,2010-09-30,3.759,actual,curve_approx,0.1007
@@ -329,6 +333,7 @@ S&P 500,Financials,operating,2025Q3,2025-09-30,13.65,actual,curve_approx,0.1007
 S&P 500,Financials,operating,2025Q4,2025-12-31,13.24,actual,curve_approx,0.1007
 S&P 500,Financials,operating,2026Q1,2026-03-31,14.179,actual,curve_approx,0.1007
 S&P 500,Financials,operating,2026Q2,2026-06-30,15.76,actual,printed,0.1007
+S&P 500,Financials,operating,2026Q3,2026-09-30,14.84,actual,printed,0.1007
 S&P 500,Health Care,operating,2010Q1,2010-03-31,7.98,actual,curve_approx,0.173
 S&P 500,Health Care,operating,2010Q2,2010-06-30,7.97,actual,curve_approx,0.173
 S&P 500,Health Care,operating,2010Q3,2010-09-30,8.057,actual,curve_approx,0.173
@@ -395,6 +400,7 @@ S&P 500,Health Care,operating,2025Q3,2025-09-30,23.127,actual,curve_approx,0.173
 S&P 500,Health Care,operating,2025Q4,2025-12-31,21.097,actual,curve_approx,0.173
 S&P 500,Health Care,operating,2026Q1,2026-03-31,22.566,actual,curve_approx,0.173
 S&P 500,Health Care,operating,2026Q2,2026-06-30,21.4,actual,printed,0.173
+S&P 500,Health Care,operating,2026Q3,2026-09-30,25.42,actual,printed,0.173
 S&P 500,Industrials,operating,2010Q1,2010-03-31,3.587,actual,curve_approx,0.1149
 S&P 500,Industrials,operating,2010Q2,2010-06-30,4.698,actual,curve_approx,0.1149
 S&P 500,Industrials,operating,2010Q3,2010-09-30,4.784,actual,curve_approx,0.1149
@@ -461,6 +467,7 @@ S&P 500,Industrials,operating,2025Q3,2025-09-30,12.408,actual,curve_approx,0.114
 S&P 500,Industrials,operating,2025Q4,2025-12-31,14.262,actual,curve_approx,0.1149
 S&P 500,Industrials,operating,2026Q1,2026-03-31,11.533,actual,curve_approx,0.1149
 S&P 500,Industrials,operating,2026Q2,2026-06-30,13.96,actual,printed,0.1149
+S&P 500,Industrials,operating,2026Q3,2026-09-30,14.08,actual,printed,0.1149
 S&P 500,Information Technology,operating,2010Q1,2010-03-31,6.506,actual,curve_approx,0.5027
 S&P 500,Information Technology,operating,2010Q2,2010-06-30,7.202,actual,curve_approx,0.5027
 S&P 500,Information Technology,operating,2010Q3,2010-09-30,7.861,actual,curve_approx,0.5027
@@ -527,6 +534,7 @@ S&P 500,Information Technology,operating,2025Q3,2025-09-30,43.475,actual,curve_a
 S&P 500,Information Technology,operating,2025Q4,2025-12-31,52.564,actual,curve_approx,0.5027
 S&P 500,Information Technology,operating,2026Q1,2026-03-31,54.993,actual,curve_approx,0.5027
 S&P 500,Information Technology,operating,2026Q2,2026-06-30,65.7,actual,printed,0.5027
+S&P 500,Information Technology,operating,2026Q3,2026-09-30,75.01,actual,printed,0.5027
 S&P 500,Materials,operating,2010Q1,2010-03-31,3.155,actual,curve_approx,0.0719
 S&P 500,Materials,operating,2010Q2,2010-06-30,3.486,actual,curve_approx,0.0719
 S&P 500,Materials,operating,2010Q3,2010-09-30,3.01,actual,curve_approx,0.0719
@@ -593,6 +601,7 @@ S&P 500,Materials,operating,2025Q3,2025-09-30,6.484,actual,curve_approx,0.0719
 S&P 500,Materials,operating,2025Q4,2025-12-31,6.14,actual,curve_approx,0.0719
 S&P 500,Materials,operating,2026Q1,2026-03-31,7.009,actual,curve_approx,0.0719
 S&P 500,Materials,operating,2026Q2,2026-06-30,9.54,actual,printed,0.0719
+S&P 500,Materials,operating,2026Q3,2026-09-30,8.62,actual,printed,0.0719
 S&P 500,Real Estate,operating,2016Q3,2016-09-30,2.281,actual,curve_approx,0.0115
 S&P 500,Real Estate,operating,2016Q4,2016-12-31,2.555,actual,curve_approx,0.0115
 S&P 500,Real Estate,operating,2017Q1,2017-03-31,2.233,actual,curve_approx,0.0115
@@ -633,6 +642,7 @@ S&P 500,Real Estate,operating,2025Q3,2025-09-30,3.19,actual,curve_approx,0.0115
 S&P 500,Real Estate,operating,2025Q4,2025-12-31,3.419,actual,curve_approx,0.0115
 S&P 500,Real Estate,operating,2026Q1,2026-03-31,3.368,actual,curve_approx,0.0115
 S&P 500,Real Estate,operating,2026Q2,2026-06-30,3.52,actual,printed,0.0115
+S&P 500,Real Estate,operating,2026Q3,2026-09-30,3.5,actual,printed,0.0115
 S&P 500,Utilities,operating,2010Q1,2010-03-31,3.301,actual,curve_approx,0.036
 S&P 500,Utilities,operating,2010Q2,2010-06-30,2.843,actual,curve_approx,0.036
 S&P 500,Utilities,operating,2010Q3,2010-09-30,4.261,actual,curve_approx,0.036
@@ -699,3 +709,4 @@ S&P 500,Utilities,operating,2025Q3,2025-09-30,6.958,actual,curve_approx,0.036
 S&P 500,Utilities,operating,2025Q4,2025-12-31,4.527,actual,curve_approx,0.036
 S&P 500,Utilities,operating,2026Q1,2026-03-31,6.874,actual,curve_approx,0.036
 S&P 500,Utilities,operating,2026Q2,2026-06-30,5.05,actual,printed,0.036
+S&P 500,Utilities,operating,2026Q3,2026-09-30,7.99,actual,printed,0.036

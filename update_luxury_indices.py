@@ -179,11 +179,67 @@ def update_snb_swiss_watch_exports():
         return {"ok": False, "error": str(e)}
 
 
+def update_bobs_watches():
+    """Fetch 15-year (2011-11 -> present) monthly completed transaction average prices from Bob's Watches."""
+    url = "https://www.bobswatches.com/ajax/frontend/ajax?action=marketReportData"
+    hdrs = dict(HEADERS)
+    hdrs["Referer"] = "https://www.bobswatches.com/rolex-market-report"
+    hdrs["X-Requested-With"] = "XMLHttpRequest"
+    targets = [
+        ("LUX_BOBS_DAYTONA", "daytona", "Bob's Watches Rolex Daytona Monthly Average Sale Price (USD, 2011+)"),
+        ("LUX_BOBS_ROLEX", "rolex", "Bob's Watches All Rolex Monthly Average Sale Price (USD, 2011+)"),
+        ("LUX_BOBS_SUBMARINER", "submariner", "Bob's Watches Rolex Submariner Monthly Average Sale Price (USD, 2011+)"),
+    ]
+    results = {}
+    try:
+        req = urllib.request.Request(url, headers=hdrs)
+        raw = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
+        price_obj = raw.get("price", {})
+        for file_id, key, desc in targets:
+            by_date = load_series(file_id)
+            arr = price_obj.get(key, [])
+            added = 0
+            for item in arr:
+                if not isinstance(item, (list, tuple)) or len(item) < 2:
+                    continue
+                ym, val = str(item[0]), item[1]
+                if re.match(r"^\d{4}-\d{2}$", ym) and val is not None:
+                    dt_s = f"{ym}-01"
+                    if dt_s not in by_date:
+                        added += 1
+                    by_date[dt_s] = float(val)
+            if by_date:
+                vals = save_series(
+                    file_id,
+                    by_date,
+                    {"source": "Bob's Watches Completed Transactions", "collection": key, "description": desc},
+                )
+                results[file_id] = {
+                    "ok": True,
+                    "points": len(vals),
+                    "added": added,
+                    "firstDate": vals[0][0],
+                    "lastDate": vals[-1][0],
+                    "lastValue": vals[-1][1],
+                }
+            else:
+                results[file_id] = {"ok": False, "error": "empty_series"}
+    except Exception as e:
+        for file_id, _, _ in targets:
+            results[file_id] = {"ok": False, "error": str(e)}
+    return results
+
+
 def main():
     subdial_res = update_subdial()
+    bobs_res = update_bobs_watches()
     snb_res = update_snb_swiss_watch_exports()
-    any_ok = any(v.get("ok") for v in subdial_res.values()) or snb_res.get("ok")
-    out = {"ok": any_ok, "subdial": subdial_res, "snb_swiss_watches": snb_res}
+    any_ok = (
+        any(v.get("ok") for v in subdial_res.values())
+        or any(v.get("ok") for v in bobs_res.values())
+        or snb_res.get("ok")
+    )
+    out = {"ok": any_ok, "subdial": subdial_res, "bobs_watches": bobs_res, "snb_swiss_watches": snb_res}
     print(json.dumps(out))
 
 

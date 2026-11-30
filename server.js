@@ -271,11 +271,14 @@ const LUXURY_GROUPS = [
     { id:'lux_composite', label:'奢侈品总指数（LV + 爱马仕 + 法拉利 + 卡地亚 + Gucci 合并）', computed:'lux_composite', unit:'pt' },
     { id:'lux_kshape',    label:'富人 vs 中产差距（爱马仕 ÷ Gucci，越高=越分化）',              computed:'lux_kshape',    unit:'x' },
   ]},
-  { name:'⌚ 二、二手名表真实成交价（美元，按贵到便宜排）', items:[
-    { id:'lux_subdial50', label:'最火 50 款二手名表均价（迪通拿 / 鹦鹉螺 / 皇家橡树等）', valuation:'LUX_SUBDIAL50', unit:'$' },
-    { id:'lux_patek',     label:'百达翡丽二手均价（最贵那批表，看超级富豪）',             valuation:'LUX_PATEK',     unit:'$' },
-    { id:'lux_rolex',     label:'劳力士二手均价（最热门保值表，看普遍有钱人）',           valuation:'LUX_ROLEX',     unit:'$' },
-    { id:'lux_entry100',  label:'入门名表二手均价（欧米茄 / 帝舵等几千美元表，看中产）',  valuation:'LUX_ENTRY100',  unit:'$' },
+  { name:'⌚ 二、二手名表真实成交价（美元，含 15 年长周期 + 近 2 年日更）', items:[
+    { id:'lux_bobs_daytona',    label:'劳力士迪通拿 Daytona 成交均价（2011起 15年长周期 · 月度）', valuation:'LUX_BOBS_DAYTONA',    unit:'$' },
+    { id:'lux_bobs_rolex',      label:'劳力士全系成交均价（2011起 15年长周期 · 月度）',           valuation:'LUX_BOBS_ROLEX',      unit:'$' },
+    { id:'lux_bobs_submariner', label:'劳力士水鬼 Submariner 成交均价（2011起 15年长周期 · 月度）', valuation:'LUX_BOBS_SUBMARINER', unit:'$' },
+    { id:'lux_subdial50',       label:'最火 50 款二手名表均价（迪通拿 / 鹦鹉螺 / 皇家橡树 · 日更）', valuation:'LUX_SUBDIAL50',      unit:'$' },
+    { id:'lux_patek',           label:'百达翡丽二手均价（最贵那批表，看超级富豪 · 日更）',         valuation:'LUX_PATEK',           unit:'$' },
+    { id:'lux_rolex',           label:'劳力士二手均价（25款热门表 · 日更）',                       valuation:'LUX_ROLEX',           unit:'$' },
+    { id:'lux_entry100',        label:'入门名表二手均价（欧米茄 / 帝舵等几千美元表，看中产 · 日更）', valuation:'LUX_ENTRY100',       unit:'$' },
   ]},
   { name:'📦 三、真实卖表数据（瑞士官方海关出口统计）', items:[
     { id:'lux_swiss_watch_yoy', label:'瑞士手表出口涨跌幅（比去年同月，看全球真实买表量）', valuation:'LUX_SWISS_WATCH_YOY', unit:'%', absoluteChanges:true },
@@ -699,7 +702,7 @@ async function updateLuxuryIndices() {
         if (err) throw err;
         const res = JSON.parse((stdout || '').trim());
         if (res && res.ok) {
-          for (const key of ['LUX_SUBDIAL50', 'LUX_ROLEX', 'LUX_PATEK', 'LUX_ENTRY100', 'LUX_SWISS_WATCH_EXPORTS', 'LUX_SWISS_WATCH_YOY']) {
+          for (const key of ['LUX_SUBDIAL50', 'LUX_ROLEX', 'LUX_PATEK', 'LUX_ENTRY100', 'LUX_BOBS_DAYTONA', 'LUX_BOBS_ROLEX', 'LUX_BOBS_SUBMARINER', 'LUX_SWISS_WATCH_EXPORTS', 'LUX_SWISS_WATCH_YOY']) {
             const p = path.join(VALUATION_DIR, `${key}.json`);
             if (fs.existsSync(p)) {
               const d = JSON.parse(fs.readFileSync(p, 'utf8'));

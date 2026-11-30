@@ -3365,7 +3365,7 @@ function renderSectorEps() {
   const last = m.last_actual_quarter[b];
   const note = document.getElementById('secEpsNote');
   note.innerHTML = `来源 Yardeni Research / LSEG I/B/E/S（文件日期 ${m.file_as_of}）· <strong>经营性 EPS 最新季度：${last}</strong>`
-    + ` · ⚠️ 仅经营性口径；${m.n_curve_approx != null ? `其中 ${m.n_curve_approx}/${m.n_values} 个数是从 Yardeni 图表曲线读取的<strong>近似值</strong>，仅最新季度 ${m.n_printed} 个为图上印刷值` : '多数为曲线近似值'}。`
+    + ` · ⚠️ 仅经营性口径；${m.n_curve_approx != null ? `其中 ${m.n_curve_approx}/${m.n_values} 个数是从 Yardeni 图表曲线读取的<strong>近似值</strong>，近几季共 ${m.n_printed} 个为图上印刷值` : '多数为曲线近似值'}。`
     + ` · 板块 EPS 为“板块指数口径”，各板块水平<strong>不可相加或直接比较</strong>，适合看趋势/同比；与 S&amp;P DJI 官方口径不同，不可互相比较。`;
   // staleness warning (file age > 45d, or latest actual quarter ended > 135d ago)
   const qEnd = q => { const y = +q.slice(0, 4), n = +q.slice(5); return new Date(Date.UTC(y, n * 3, 0)); };

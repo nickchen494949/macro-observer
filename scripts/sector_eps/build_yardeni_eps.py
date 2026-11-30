@@ -64,11 +64,12 @@ def main():
     last = max(r["period"] for r in rows)
     first = min(r["period"] for r in rows)
     n_print = sum(r["method"] == "printed" for r in rows)
+    as_of = sys.argv[3] if len(sys.argv) > 3 else date.today().isoformat()
     meta = dict(
         source="Yardeni Research / LSEG I/B/E/S — S&P 500 sectors quarterly operating EPS (Figure 11)",
         source_url="https://yardeni.com/charts/us-stock-market/stock-market-fundamentals/sp-500-quarterly-metrics",
         provider="yardeni",
-        file_as_of="2026-10-20",
+        file_as_of=as_of,
         header_actuals_through=quarter_end(last),
         last_actual_quarter={"operating": last, "as_reported": None},
         first_estimate_quarter={"operating": None, "as_reported": None},
@@ -77,7 +78,7 @@ def main():
         n_printed=n_print,
         n_curve_approx=len(rows) - n_print,
         note=("Operating EPS only. %d of %d values are read off a chart curve (approximate); "
-              "only %d latest-quarter values are printed on the chart. Sector EPS is per sector-index "
+              "%d recent values are printed directly on the chart. Sector EPS is per sector-index "
               "unit; levels are NOT additive across sectors. Real Estate starts 2016Q3." %
               (len(rows) - n_print, len(rows), n_print)),
     )
