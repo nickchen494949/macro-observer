@@ -265,27 +265,30 @@ const LUXURY_EQUITY_SYMS = ['MC.PA', 'RMS.PA', 'CFR.SW', 'KER.PA', 'RACE'];
 
 const LUXURY_GROUPS = [
   { name:'📊 一、奢侈品整体大盘（先看这两行了解全局）', items:[
-    { id:'lux_composite', label:'奢侈品总指数（LV + 爱马仕 + 法拉利 + 卡地亚 + Gucci 合并）', computed:'lux_composite', unit:'pt' },
-    { id:'lux_kshape',    label:'富人 vs 中产差距（爱马仕 ÷ Gucci，越高=越分化）',              computed:'lux_kshape',    unit:'x' },
+    { id:'lux_composite', label:'奢侈品总指数（LV + 爱马仕 + 法拉利 + 卡地亚 + Gucci · 1985起41年）', computed:'lux_composite', unit:'pt' },
+    { id:'lux_kshape',    label:'富人 vs 中产差距（爱马仕 ÷ Gucci · 1993起33年，越高=越分化）',       computed:'lux_kshape',    unit:'x' },
   ]},
-  { name:'⌚ 二、二手名表真实成交价（美元，含 15 年长周期 + 近 2 年日更）', items:[
-    { id:'lux_bobs_daytona',    label:'劳力士迪通拿 Daytona 成交均价（2011起 15年长周期 · 月度）', valuation:'LUX_BOBS_DAYTONA',    unit:'$' },
-    { id:'lux_bobs_rolex',      label:'劳力士全系成交均价（2011起 15年长周期 · 月度）',           valuation:'LUX_BOBS_ROLEX',      unit:'$' },
-    { id:'lux_bobs_submariner', label:'劳力士水鬼 Submariner 成交均价（2011起 15年长周期 · 月度）', valuation:'LUX_BOBS_SUBMARINER', unit:'$' },
-    { id:'lux_subdial50',       label:'最火 50 款二手名表均价（迪通拿 / 鹦鹉螺 / 皇家橡树 · 日更）', valuation:'LUX_SUBDIAL50',      unit:'$' },
-    { id:'lux_patek',           label:'百达翡丽二手均价（最贵那批表，看超级富豪 · 日更）',         valuation:'LUX_PATEK',           unit:'$' },
-    { id:'lux_rolex',           label:'劳力士二手均价（25款热门表 · 日更）',                       valuation:'LUX_ROLEX',           unit:'$' },
-    { id:'lux_entry100',        label:'入门名表二手均价（欧米茄 / 帝舵等几千美元表，看中产 · 日更）', valuation:'LUX_ENTRY100',       unit:'$' },
+  { name:'⌚ 二、二手名表真实成交行情（看富豪和中产愿不愿意加价买表）', items:[
+    { id:'lux_bobs_daytona',    label:'劳力士迪通拿 Daytona 成交价（2011起15年 · 最火硬通货 · 美元月度）', valuation:'LUX_BOBS_DAYTONA',    unit:'$' },
+    { id:'lux_bobs_rolex',      label:'劳力士全系成交均价（2011起15年 · 市场总风向标 · 美元月度）',       valuation:'LUX_BOBS_ROLEX',      unit:'$' },
+    { id:'lux_bobs_submariner', label:'劳力士水鬼 Submariner 成交价（2011起15年 · 最经典热门表 · 美元月度）', valuation:'LUX_BOBS_SUBMARINER', unit:'$' },
+    { id:'lux_cp_market',       label:'全球二手名表总指数（143款热门表 · 2019起8年日更 · 基准1000）',     valuation:'LUX_CP_MARKET',       unit:'pt' },
+    { id:'lux_cp_patek',        label:'百达翡丽二手指数（最贵顶级表，看超级富豪 · 2019起8年日更）',       valuation:'LUX_CP_PATEK',        unit:'pt' },
+    { id:'lux_cp_ap',           label:'爱彼二手指数（皇家橡树顶级表，看超级富豪 · 2019起8年日更）',       valuation:'LUX_CP_AP',           unit:'pt' },
+    { id:'lux_cp_rolex',        label:'劳力士二手指数（全品牌日更走势 · 2019起8年日更）',                 valuation:'LUX_CP_ROLEX',        unit:'pt' },
+    { id:'lux_cp_cartier',      label:'卡地亚二手指数（珠宝名表风向标 · 2019起8年日更）',                 valuation:'LUX_CP_CARTIER',      unit:'pt' },
+    { id:'lux_cp_omega',        label:'欧米茄二手指数（几千美元入门名表，看中产 · 2019起8年日更）',       valuation:'LUX_CP_OMEGA',        unit:'pt' },
   ]},
-  { name:'📦 三、真实卖表数据（瑞士官方海关出口统计）', items:[
-    { id:'lux_swiss_watch_yoy', label:'瑞士手表出口涨跌幅（比去年同月，看全球真实买表量）', valuation:'LUX_SWISS_WATCH_YOY', unit:'%', absoluteChanges:true },
+  { name:'📦 三、真实卖表数据（瑞士官方海关出口 · 1988起38年）', items:[
+    { id:'lux_swiss_watch_yoy', label:'瑞士手表出口涨跌幅（比去年同月 · 1989起37年 · 瑞士海关官方）',     valuation:'LUX_SWISS_WATCH_YOY', unit:'%', absoluteChanges:true },
+    { id:'lux_swiss_watch_ttm', label:'瑞士手表近12个月累计出口额（1988起38年 · 十亿瑞郎 · 无季节波动）', valuation:'LUX_SWISS_WATCH_TTM', unit:'CHF B' },
   ]},
   { name:'🏢 四、五大奢侈品公司股价（代表不同价位消费）', items:[
-    { id:'lux_lvmh',      label:'LVMH 集团（LV / Dior / Tiffany · 全球最大龙头）',  yahoo:'MC.PA',  unit:'€' },
-    { id:'lux_hermes',    label:'爱马仕 Hermès（柏金包 · 超级富豪专属）',           yahoo:'RMS.PA', unit:'€' },
-    { id:'lux_ferrari',   label:'法拉利 Ferrari（顶级超跑 · 排队买的富豪玩具）',     yahoo:'RACE',   unit:'$' },
-    { id:'lux_richemont', label:'历峰集团 Richemont（卡地亚 / 梵克雅宝 · 珠宝名表）', yahoo:'CFR.SW', unit:'CHF' },
-    { id:'lux_kering',    label:'开云集团 Kering（Gucci / YSL · 经济差最先跌）',    yahoo:'KER.PA', unit:'€' },
+    { id:'lux_lvmh',      label:'LVMH 集团（LV / Dior / Tiffany · 龙头 · 1985起41年）',     yahoo:'MC.PA',  unit:'€' },
+    { id:'lux_hermes',    label:'爱马仕 Hermès（柏金包 · 超富专属 · 1993上市起33年）',       yahoo:'RMS.PA', unit:'€' },
+    { id:'lux_ferrari',   label:'法拉利 Ferrari（顶级超跑 · 2015上市起11年）',               yahoo:'RACE',   unit:'$' },
+    { id:'lux_richemont', label:'历峰集团 Richemont（卡地亚 / 梵克雅宝 · 1988上市起38年）',  yahoo:'CFR.SW', unit:'CHF' },
+    { id:'lux_kering',    label:'开云集团 Kering（Gucci / YSL · 经济差先跌 · 1985起41年）', yahoo:'KER.PA', unit:'€' },
   ]},
 ];
 
@@ -714,17 +717,21 @@ async function updateFinraAndCftc() {
 }
 
 // ============================================
-// LUXURY MARKET INDICES (SUBDIAL WATCHES + FH SWISS WATCH EXPORTS)
+// LUXURY MARKET INDICES (CHRONO24 CHRONOPULSE + BOB'S WATCHES + BAZG SWISS WATCH EXPORTS)
 // ============================================
 async function updateLuxuryIndices() {
   console.log('  💎 Updating Luxury Watch & Swiss Export Indices...');
   return new Promise((resolve) => {
-    execFile(PYTHON_BIN, [path.join(__dirname, 'update_luxury_indices.py')], { timeout: 45000 }, (err, stdout) => {
+    execFile(PYTHON_BIN, [path.join(__dirname, 'update_luxury_indices.py')], { timeout: 90000 }, (err, stdout) => {
       try {
         if (err) throw err;
         const res = JSON.parse((stdout || '').trim());
         if (res && res.ok) {
-          for (const key of ['LUX_SUBDIAL50', 'LUX_ROLEX', 'LUX_PATEK', 'LUX_ENTRY100', 'LUX_BOBS_DAYTONA', 'LUX_BOBS_ROLEX', 'LUX_BOBS_SUBMARINER', 'LUX_SWISS_WATCH_EXPORTS', 'LUX_SWISS_WATCH_YOY']) {
+          for (const key of [
+            'LUX_CP_MARKET', 'LUX_CP_PATEK', 'LUX_CP_AP', 'LUX_CP_ROLEX', 'LUX_CP_CARTIER', 'LUX_CP_OMEGA',
+            'LUX_BOBS_DAYTONA', 'LUX_BOBS_ROLEX', 'LUX_BOBS_SUBMARINER',
+            'LUX_SWISS_WATCH_EXPORTS', 'LUX_SWISS_WATCH_TTM', 'LUX_SWISS_WATCH_YOY',
+          ]) {
             const p = path.join(VALUATION_DIR, `${key}.json`);
             if (fs.existsSync(p)) {
               const d = JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -733,9 +740,9 @@ async function updateLuxuryIndices() {
               }
             }
           }
-          const s50 = res.subdial?.LUX_SUBDIAL50;
-          const snb = res.snb_swiss_watches;
-          console.log(`  ✅ Luxury Indices updated (Subdial50: $${s50?.lastValue}, SNB Swiss Watch YoY: ${snb?.lastYoY}%)`);
+          const cpm = res.chronopulse?.LUX_CP_MARKET;
+          const bazg = res.bazg_swiss_watches;
+          console.log(`  ✅ Luxury Indices updated (ChronoPulse: ${cpm?.lastValue} pt, BAZG Swiss Watch YoY: ${bazg?.lastYoY}% [${bazg?.lastDate}])`);
         }
       } catch (e) {
         console.log(`  ⚠️  Luxury indices update failed: ${e.message}`);
@@ -900,7 +907,11 @@ async function smartUpdate(includeYahoo = false, includeFred = true) {
               let fullVals = await fetchYahoo(sym, 'full');
               fullVals = dropUnfinishedBar(sym, fullVals);
               if (fullVals.length > 0) {
-                store.yahoo[sym] = fullVals;
+                const firstFull = fullVals[0][0];
+                const preBackfill = existing
+                  .filter(v => v[0] < firstFull)
+                  .map(v => [v[0], +(v[1] / medRatio).toFixed(4)]);
+                store.yahoo[sym] = preBackfill.concat(fullVals);
               }
             }
           }
@@ -1317,7 +1328,7 @@ function computeLuxuryComposite() {
   if (maps.length < 2) return null;
 
   // Dynamic equal-weight daily-rebalanced index starting as soon as >=2 luxury titans have data
-  // (2000-01: 4 European titans LVMH/Hermès/Richemont/Kering -> 2015-10: chains in Ferrari RACE seamlessly)
+  // (1985-01: LVMH/Kering -> 1988-10: Richemont -> 1993-06: Hermès -> 2015-10: Ferrari RACE seamlessly)
   const dateSet = new Set();
   for (const m of maps) {
     for (const d of m.keys()) dateSet.add(d);

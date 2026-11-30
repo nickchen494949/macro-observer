@@ -586,6 +586,7 @@ function fmtVal(v, unit) {
   if (unit === '$B') return '$' + (Math.abs(v) >= 1000 ? (v/1000).toFixed(2) + 'T' : v.toFixed(1) + 'B');
   if (unit === '$') return '$' + (Math.abs(v) >= 1000 ? v.toLocaleString('en',{maximumFractionDigits:2}) : v.toFixed(2));
   if (unit === '€') return '€' + (Math.abs(v) >= 1000 ? v.toLocaleString('en',{maximumFractionDigits:2}) : v.toFixed(2));
+  if (unit === 'CHF B') return 'CHF ' + v.toFixed(2) + 'B';
   if (unit === 'CHF') return 'CHF ' + (Math.abs(v) >= 1000 ? v.toLocaleString('en',{maximumFractionDigits:2}) : v.toFixed(2));
   if (unit === 'T$') return '$' + v.toFixed(2) + 'T';
   if (unit === 'pt') return v.toLocaleString('en', {maximumFractionDigits: 0}) + ' pt';
