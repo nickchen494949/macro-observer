@@ -588,32 +588,57 @@ async function updateFedPath() {
 async function updateSepPath() {
   console.log('  📈 Updating FOMC SEP Dot Plot...');
   return new Promise((resolve) => {
+    const sepDir = path.join(__dirname, 'data', 'fomc_sep');
     const pyScript = `
-import sys
-import json
+import os, re, sys, json
 sys.path.insert(0, '/Users/happygolucky/Desktop/QQQ_Risk_Strategy/tools')
+sep_dir = ${JSON.stringify(sepDir)}
 try:
     import strategy_engine as se
-    raw = se.parse_sep_pdfs('/Users/happygolucky/Desktop/QQQ_Risk_Strategy/fomc_sep')
-    # Filter for meetings that have rate_by_year (since ~2012)
+    import pypdf
+    raw = se.parse_sep_pdfs(sep_dir)
     valid = [r for r in raw if r.get('rate_by_year')]
-    # Sort chronologically
     valid.sort(key=lambda x: x['date'])
     history = []
     for r in valid:
-        date = r['date']
-        # Convert rate_by_year dict to array of {year, rate}
+        dt = r['date']
         rates_dict = r['rate_by_year']
         curve = []
         keys = sorted(rates_dict.keys())
-        for i, y in enumerate(keys):
-            # The 4th point in the dot plot is always the "Longer Run" projection
-            label = "Longer Run" if i == len(keys) - 1 else str(y)
-            curve.append({"year": label, "rate": float(rates_dict[y])})
-        history.append([date, curve])
+        # Check PDF Table 1 directly for exact 4-col vs 5-col (September adds 4th year + Longer Run)
+        pdf_path = os.path.join(sep_dir, f'fomc_sep_{dt}.pdf')
+        parsed_exact = None
+        if os.path.exists(pdf_path):
+            try:
+                txt = ''
+                reader = pypdf.PdfReader(pdf_path)
+                for pg in reader.pages[:4]:
+                    t = pg.extract_text() or ''
+                    if 'Federal funds rate' in t and 'Median' in t:
+                        txt = t
+                        break
+                if txt:
+                    # Extract year columns under first Median block (e.g. 2026 2027 2028 [2029] Longer run)
+                    m_hdr = re.search(r'Median.*?((?:20\\d\\d\\s+){3,4})Longer', txt, re.S)
+                    m_ff = re.search(r'Federal funds rate\\s+([\\d\\.\\s]+)', txt)
+                    if m_hdr and m_ff:
+                        yrs = re.findall(r'20\\d\\d', m_hdr.group(1))
+                        nums = [float(x) for x in re.findall(r'\\d+\\.\\d+', m_ff.group(1))]
+                        if len(nums) >= len(yrs) + 1:
+                            parsed_exact = [{'year': y, 'rate': nums[i]} for i, y in enumerate(yrs)]
+                            parsed_exact.append({'year': 'Longer Run', 'rate': nums[len(yrs)]})
+            except Exception:
+                parsed_exact = None
+        if parsed_exact:
+            curve = parsed_exact
+        else:
+            for i, y in enumerate(keys):
+                label = 'Longer Run' if i == len(keys) - 1 else str(y)
+                curve.append({'year': label, 'rate': float(rates_dict[y])})
+        history.append([dt, curve])
     print(json.dumps(history))
 except Exception as e:
-    print(json.dumps({"error": str(e)}))
+    print(json.dumps({'error': str(e)}))
 `;
     const child = require('child_process').spawn(PYTHON_BIN, ['-c', pyScript]);
     let out = '';
@@ -727,6 +752,7 @@ async function updateLuxuryIndices() {
 // ============================================
 let lastYahooUpdate = 0;
 let lastYahooOk = 0;
+let lastYahooComplete = false;
 let isUpdating = false; // lock to prevent concurrent updates
 
 // The daily store only keeps COMPLETED sessions, so "Current"/"1D Δ" always mean the last finished day
@@ -831,18 +857,25 @@ async function smartUpdate(includeYahoo = false, includeFred = true) {
   }
   }
 
-  // Yahoo: only if requested (hourly)
+  // Yahoo: only if requested (daily after close, or catching up missed symbols)
   if (includeYahoo) {
     console.log('  📈 Updating Yahoo...');
 
     // Shuffle symbol order so same symbol doesn't always hit rate limit first
     const yahooSyms = allYahooSymbols().sort(() => Math.random() - 0.5);
-    let yOk = 0, yFail = 0, consecutiveFails = 0;
+    const targetSess = lastCompletedSession();
+    let yOk = 0, yFail = 0, ySkipped = 0, consecutiveFails = 0;
     for (const sym of yahooSyms) {
       // Back off after 3 consecutive failures
       if (consecutiveFails >= 3) {
         console.log(`  ⏸️  Yahoo: 3 consecutive fails, backing off remaining symbols`);
         break;
+      }
+      // If retrying an incomplete session, skip symbols already caught up to targetSess
+      const curExisting = store.yahoo[sym] || [];
+      if (curExisting.length > 0 && curExisting[curExisting.length - 1][0] >= targetSess && updateState.lastYahooSession !== targetSess) {
+        ySkipped++;
+        continue;
       }
       try {
         let newVals = await fetchYahoo(sym, '1mo');
@@ -850,16 +883,41 @@ async function smartUpdate(includeYahoo = false, includeFred = true) {
         if (!newVals.length) { yFail++; continue; }
         const existing = store.yahoo[sym] || [];
         if (existing.length > 0) {
-          // Overwrite every overlapping date (fixes bars captured mid-session, e.g. VIX/futures at 08:15 ET),
-          // then append newer dates.
+          // Detect unadjusted stock split on overlapping dates (e.g. SOXX 3-for-1 split)
           const idx = new Map(existing.map((v, k) => [v[0], k]));
+          const ratios = [];
           for (const v of newVals) {
             const k = idx.get(v[0]);
-            if (k !== undefined) existing[k][1] = v[1];
-            else { existing.push([v[0], v[1]]); idx.set(v[0], existing.length - 1); }
+            if (k !== undefined && v[1] > 0 && existing[k][1] > 0) {
+              ratios.push(existing[k][1] / v[1]);
+            }
           }
-          existing.sort((a, b) => a[0].localeCompare(b[0]));
-          store.yahoo[sym] = existing;
+          let splitDetected = false;
+          if (ratios.length >= 3) {
+            ratios.sort((a, b) => a - b);
+            const medRatio = ratios[Math.floor(ratios.length / 2)];
+            if (medRatio > 1.35 || medRatio < 0.75) {
+              splitDetected = true;
+              console.log(`  🔀 Stock split detected for ${sym} (median ratio ${medRatio.toFixed(3)}) — re-fetching full split-adjusted history`);
+              await sleep(5000 + Math.random() * 3000);
+              let fullVals = await fetchYahoo(sym, 'full');
+              fullVals = dropUnfinishedBar(sym, fullVals);
+              if (fullVals.length > 0) {
+                store.yahoo[sym] = fullVals;
+              }
+            }
+          }
+          if (!splitDetected) {
+            // Overwrite every overlapping date (fixes bars captured mid-session, e.g. VIX/futures at 08:15 ET),
+            // then append newer dates.
+            for (const v of newVals) {
+              const k = idx.get(v[0]);
+              if (k !== undefined) existing[k][1] = v[1];
+              else { existing.push([v[0], v[1]]); idx.set(v[0], existing.length - 1); }
+            }
+            existing.sort((a, b) => a[0].localeCompare(b[0]));
+            store.yahoo[sym] = existing;
+          }
         } else {
           store.yahoo[sym] = newVals;
         }
@@ -880,9 +938,10 @@ async function smartUpdate(includeYahoo = false, includeFred = true) {
       // Random delay 5-10 seconds between requests
       await sleep(5000 + Math.random() * 5000);
     }
-    console.log(`  📈 Yahoo: ${yOk} ok, ${yFail} failed`);
+    console.log(`  📈 Yahoo: ${yOk} ok, ${ySkipped} already current, ${yFail} failed`);
     lastYahooUpdate = Date.now();
-    lastYahooOk = yOk;
+    lastYahooOk = yOk + ySkipped;
+    lastYahooComplete = (yFail === 0 && consecutiveFails < 3);
   }
 
   // Update Fed Path
@@ -1066,8 +1125,9 @@ async function dailyTick() {
   if (!needYahoo && !needFred) return;
   console.log(`  🗓️  Daily update: ${needYahoo ? 'Yahoo (session ' + sess + ')' : ''}${needYahoo && needFred ? ' + ' : ''}${needFred ? 'FRED' : ''}`);
   lastYahooOk = 0;
+  lastYahooComplete = false;
   await smartUpdate(needYahoo, needFred);
-  if (needYahoo && lastYahooOk > 0) updateState.lastYahooSession = sess;
+  if (needYahoo && lastYahooComplete) updateState.lastYahooSession = sess;
   if (needFred) updateState.lastFredDate = et.date;
   try { fs.writeFileSync(UPDATE_STATE_FILE, JSON.stringify(updateState)); } catch (e) {}
 }

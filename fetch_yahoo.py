@@ -13,7 +13,10 @@ def fetch(symbol, range_='5d'):
     ctx = ssl.create_default_context()
     encoded = urllib.request.quote(symbol, safe='')
     host = random.choice(['query1', 'query2'])
-    url = f'https://{host}.finance.yahoo.com/v8/finance/chart/{encoded}?range={range_}&interval=1d&includePrePost=false'
+    if range_ == 'full':
+        url = f'https://{host}.finance.yahoo.com/v8/finance/chart/{encoded}?period1=0&period2={int(time.time())}&interval=1d&includePrePost=false'
+    else:
+        url = f'https://{host}.finance.yahoo.com/v8/finance/chart/{encoded}?range={range_}&interval=1d&includePrePost=false'
     headers = {
         'User-Agent': 'Mozilla/5.0',
         'Accept': '*/*',
