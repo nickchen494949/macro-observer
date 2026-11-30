@@ -267,25 +267,25 @@ const STOCK_GROUPS = [
 const LUXURY_EQUITY_SYMS = ['MC.PA', 'RMS.PA', 'CFR.SW', 'KER.PA', 'RACE'];
 
 const LUXURY_GROUPS = [
-  { name:'📊 一、综合总指数 & 贫富分化 · Luxury Market Overview (自算纯血指标)', items:[
-    { id:'lux_composite', label:'纯血奢侈品总指数 (五大巨头等权 · 零杂质)',      computed:'lux_composite', unit:'pt' },
-    { id:'lux_kshape',    label:'顶豪 vs 中产分化比 (爱马仕 ÷ Gucci · 高=中产弱)', computed:'lux_kshape',    unit:'x' },
+  { name:'📊 一、奢侈品整体大盘（先看这两行了解全局）', items:[
+    { id:'lux_composite', label:'奢侈品总指数（LV + 爱马仕 + 法拉利 + 卡地亚 + Gucci 合并）', computed:'lux_composite', unit:'pt' },
+    { id:'lux_kshape',    label:'富人 vs 中产差距（爱马仕 ÷ Gucci，越高=越分化）',              computed:'lux_kshape',    unit:'x' },
   ]},
-  { name:'⌚ 二、二手名表二级市场成交价 · Secondary Watch Market (Subdial · 美元)', items:[
-    { id:'lux_subdial50', label:'【顶流总指】Bloomberg × Subdial 50 (迪通拿/鹦鹉螺/皇家橡树)', valuation:'LUX_SUBDIAL50', unit:'$' },
-    { id:'lux_patek',     label:'【超顶豪】百达翡丽指数 (Patek 25 · 顶层 0.1%)',              valuation:'LUX_PATEK',     unit:'$' },
-    { id:'lux_rolex',     label:'【主力标杆】劳力士指数 (Rolex 25)',                           valuation:'LUX_ROLEX',     unit:'$' },
-    { id:'lux_entry100',  label:'【中产入门】入门名表指数 (Entry 100 · 欧米茄/帝舵等)',         valuation:'LUX_ENTRY100',  unit:'$' },
+  { name:'⌚ 二、二手名表真实成交价（美元，按贵到便宜排）', items:[
+    { id:'lux_subdial50', label:'最火 50 款二手名表均价（迪通拿 / 鹦鹉螺 / 皇家橡树等）', valuation:'LUX_SUBDIAL50', unit:'$' },
+    { id:'lux_patek',     label:'百达翡丽二手均价（最贵那批表，看超级富豪）',             valuation:'LUX_PATEK',     unit:'$' },
+    { id:'lux_rolex',     label:'劳力士二手均价（最热门保值表，看普遍有钱人）',           valuation:'LUX_ROLEX',     unit:'$' },
+    { id:'lux_entry100',  label:'入门名表二手均价（欧米茄 / 帝舵等几千美元表，看中产）',  valuation:'LUX_ENTRY100',  unit:'$' },
   ]},
-  { name:'📦 三、实体出货硬数据 · Physical Exports (瑞士央行 SNB 官方)', items:[
-    { id:'lux_swiss_watch_yoy', label:'瑞士手表月度出口同比 (SNB 官方季调 YoY)', valuation:'LUX_SWISS_WATCH_YOY', unit:'%', absoluteChanges:true },
+  { name:'📦 三、真实卖表数据（瑞士官方海关出口统计）', items:[
+    { id:'lux_swiss_watch_yoy', label:'瑞士手表出口涨跌幅（比去年同月，看全球真实买表量）', valuation:'LUX_SWISS_WATCH_YOY', unit:'%', absoluteChanges:true },
   ]},
-  { name:'🏢 四、五大奢侈品上市巨头股价 · Listed Luxury Stocks (按阶层/品类)', items:[
-    { id:'lux_lvmh',      label:'【全球总温】LVMH · LV / Dior / Tiffany (MC.PA)',       yahoo:'MC.PA',  unit:'€' },
-    { id:'lux_hermes',    label:'【顶层硬通货】Hermès 爱马仕 · Birkin (RMS.PA)',         yahoo:'RMS.PA', unit:'€' },
-    { id:'lux_ferrari',   label:'【顶层超跑】Ferrari 法拉利 · 订单硬奢 (RACE)',          yahoo:'RACE',   unit:'$' },
-    { id:'lux_richemont', label:'【珠宝顶表】Richemont 历峰 · 卡地亚 / 梵克雅宝 (CFR.SW)', yahoo:'CFR.SW', unit:'CHF' },
-    { id:'lux_kering',    label:'【中产消费】Kering 开云 · Gucci / YSL (KER.PA)',        yahoo:'KER.PA', unit:'€' },
+  { name:'🏢 四、五大奢侈品公司股价（代表不同价位消费）', items:[
+    { id:'lux_lvmh',      label:'LVMH 集团（LV / Dior / Tiffany · 全球最大龙头）',  yahoo:'MC.PA',  unit:'€' },
+    { id:'lux_hermes',    label:'爱马仕 Hermès（柏金包 · 超级富豪专属）',           yahoo:'RMS.PA', unit:'€' },
+    { id:'lux_ferrari',   label:'法拉利 Ferrari（顶级超跑 · 排队买的富豪玩具）',     yahoo:'RACE',   unit:'$' },
+    { id:'lux_richemont', label:'历峰集团 Richemont（卡地亚 / 梵克雅宝 · 珠宝名表）', yahoo:'CFR.SW', unit:'CHF' },
+    { id:'lux_kering',    label:'开云集团 Kering（Gucci / YSL · 经济差最先跌）',    yahoo:'KER.PA', unit:'€' },
   ]},
 ];
 
