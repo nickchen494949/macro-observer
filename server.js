@@ -1504,6 +1504,167 @@ function computeLuxuryKShape() {
   return out.length >= 5 ? out : null;
 }
 
+// ============================================================
+// GLOBAL SUPPLY-CHAIN WORLD MATRIX CONFIG & DERIVED SERIES
+// Shared between /api/world and /api/chart (USD equity + 2Y carry + 10Y-2Y curves)
+// ============================================================
+const WORLD_STAGE_CONFIGS = [
+  {
+    id: 'upstream',
+    title: '⛏️ 一、上游：能源与矿产资源国',
+    shortTitle: '① 上游资源',
+    subtitle: '铁矿 / 铜 / 石油 / 锂 / 农产品源头 · 最先感知全球通胀与补库周期',
+    countries: [
+      { code:'AU', emoji:'🇦🇺', name:'澳大利亚', role:'铁矿 / 锂 / 煤 · 亚洲资源晴雨表',
+        eq:{ label:'ASX 200', val:'WLD_EQ_AU' }, bond:{ label:'澳债 10Y', val:'WLD_BOND_AU' }, bond2y:{ label:'澳债 2Y', val:'WLD_BOND2Y_AU' }, fx:{ label:'澳元', pair:'AUD/USD', val:'WLD_FX_AUDUSD', mode:'fx_direct' } },
+      { code:'BR', emoji:'🇧🇷', name:'巴西', role:'铁矿 / 大豆 / 原油 · 拉美高息龙头',
+        eq:{ label:'Bovespa', val:'WLD_EQ_BR' }, bond:{ label:'巴西 10Y', val:'WLD_BOND_BR' }, bond2y:{ label:'巴西 2Y', val:'WLD_BOND2Y_BR' }, fx:{ label:'雷亚尔', pair:'USD/BRL', val:'WLD_FX_USDBRL', mode:'fx_indirect' } },
+      { code:'CL', emoji:'🇨🇱', name:'智利', role:'全球铜矿心脏 · 工业金属风向标',
+        eq:{ label:'IPSA', val:'WLD_EQ_CL' }, bond:{ label:'智利 10Y', val:'WLD_BOND_CL' }, fx:{ label:'智利比索', pair:'USD/CLP', val:'WLD_FX_USDCLP', mode:'fx_indirect' } },
+      { code:'CA', emoji:'🇨🇦', name:'加拿大', role:'油砂 / 木材 / 北美资源出口',
+        eq:{ label:'S&P/TSX', val:'WLD_EQ_CA' }, bond:{ label:'加债 10Y', val:'WLD_BOND_CA' }, fx:{ label:'加元', pair:'USD/CAD', val:'WLD_FX_USDCAD', mode:'fx_indirect' } },
+      { code:'ID', emoji:'🇮🇩', name:'印尼', role:'镍 / 动力煤 · 新能源金属大户',
+        eq:{ label:'IDX 综指', val:'WLD_EQ_ID' }, bond:{ label:'印尼 10Y', val:'WLD_BOND_ID' }, fx:{ label:'印尼盾', pair:'USD/IDR', val:'WLD_FX_USDIDR', mode:'fx_indirect' } },
+      { code:'SA', emoji:'🇸🇦', name:'沙特', role:'全球原油定价权 · 美元主权债 2035',
+        eq:{ label:'Tadawul', val:'WLD_EQ_SA' }, bond:{ label:'沙特美元 10Y', val:'WLD_BOND_SA' }, fx:{ label:'里亚尔 (盯美元)', pair:'USD/SAR', val:'WLD_FX_USDSAR', mode:'fx_peg' } },
+    ],
+  },
+  {
+    id: 'chips',
+    title: '🔬 二、中上游：高端芯片与精密设备国',
+    shortTitle: '② 芯片与设备',
+    subtitle: 'AI 算力代工 + HBM 存储 + 工业母机心脏 · 全球资本开支最灵敏温度计',
+    countries: [
+      { code:'TW', emoji:'🇹🇼', name:'中国台湾', role:'台积电 · AI 芯片代工绝对心脏',
+        eq:{ label:'加权 TAIEX', val:'WLD_EQ_TW' }, bond:{ label:'台债 10Y', val:'WLD_BOND_TW' }, fx:{ label:'新台币', pair:'USD/TWD', val:'WLD_FX_USDTWD', mode:'fx_indirect' } },
+      { code:'KR', emoji:'🇰🇷', name:'韩国', role:'HBM 存储芯片 + 全球出口金丝雀',
+        eq:{ label:'KOSPI', val:'WLD_EQ_KR' }, bond:{ label:'韩债 10Y', val:'WLD_BOND_KR' }, bond2y:{ label:'韩债 2Y', val:'WLD_BOND2Y_KR' }, fx:{ label:'韩元', pair:'USD/KRW', val:'WLD_FX_USDKRW', mode:'fx_indirect' } },
+      { code:'JP', emoji:'🇯🇵', name:'日本', role:'精密设备/光刻胶 + 全球套息资金总闸门',
+        eq:{ label:'日经 225', yahoo:'^N225' }, bond:{ label:'日债 10Y', val:'WLD_BOND_JP' }, bond2y:{ label:'日债 2Y', val:'WLD_BOND2Y_JP' }, fx:{ label:'日元', pair:'USD/JPY', yahoo:'JPY=X', mode:'fx_indirect' } },
+      { code:'DE', emoji:'🇩🇪', name:'德国', role:'欧洲工业母机与高端制造核心',
+        eq:{ label:'DAX 40', val:'WLD_EQ_DE' }, bond:{ label:'德债 10Y', val:'WLD_BOND_DE' }, bond2y:{ label:'德债 2Y', val:'WLD_BOND2Y_DE' }, fx:{ label:'欧元', pair:'EUR/USD', val:'WLD_FX_EURUSD', mode:'fx_direct' } },
+    ],
+  },
+  {
+    id: 'factory',
+    title: '🏭 三、中下游：世界工厂与近岸代工国',
+    shortTitle: '③ 制造与组装',
+    subtitle: '把上游矿产与中游芯片组装成商品 · 盯紧全球外贸订单与关税冲击',
+    countries: [
+      { code:'CN', emoji:'🇨🇳', name:'中国大陆', role:'世界第一制造中心 + 大宗商品最大买家',
+        eq:{ label:'上证综指', yahoo:'000001.SS' }, bond:{ label:'中债 10Y', val:'WLD_BOND_CN' }, bond2y:{ label:'中债 2Y', val:'WLD_BOND2Y_CN' }, fx:{ label:'人民币', pair:'USD/CNY', val:'WLD_FX_USDCNY', mode:'fx_indirect' } },
+      { code:'MX', emoji:'🇲🇽', name:'墨西哥', role:'美国近岸外包前哨 + 关税晴雨表',
+        eq:{ label:'BMV IPC', val:'WLD_EQ_MX' }, bond:{ label:'墨债 10Y', val:'WLD_BOND_MX' }, fx:{ label:'墨比索', pair:'USD/MXN', val:'WLD_FX_USDMXN', mode:'fx_indirect' } },
+      { code:'VN', emoji:'🇻🇳', name:'越南', role:'东南亚电子 / 消费品组装承接中心',
+        eq:{ label:'VN-Index', val:'WLD_EQ_VN' }, bond:{ label:'越债 10Y', val:'WLD_BOND_VN' }, fx:{ label:'越南盾', pair:'USD/VND', val:'WLD_FX_USDVND', mode:'fx_indirect' } },
+      { code:'IN', emoji:'🇮🇳', name:'印度', role:'新兴制造替代 + 超大内需增长引擎',
+        eq:{ label:'Nifty 50', val:'WLD_EQ_IN' }, bond:{ label:'印债 10Y', val:'WLD_BOND_IN' }, fx:{ label:'印度卢比', pair:'USD/INR', val:'WLD_FX_USDINR', mode:'fx_indirect' } },
+    ],
+  },
+  {
+    id: 'demand',
+    title: '🏦 四、下游：终极消费与全球金融定价中心',
+    shortTitle: '④ 消费与金融',
+    subtitle: '全球需求终点 + 美元利率总锚与避险资金中枢',
+    countries: [
+      { code:'US', emoji:'🇺🇸', name:'美国', role:'全球终极消费 + 美元与无风险利率总锚', link:'/',
+        eq:{ label:'S&P 500', yahoo:'^GSPC' }, bond:{ label:'美债 10Y', fred:'DGS10' }, bond2y:{ label:'美债 2Y', fred:'DGS2' }, fx:{ label:'美元指数', pair:'DXY', yahoo:'DX-Y.NYB', mode:'fx_direct' } },
+      { code:'EU', emoji:'🇪🇺', name:'欧元区', role:'欧洲消费中心（债看法债 OAT 财政压力）',
+        eq:{ label:'STOXX 600', yahoo:'^STOXX' }, bond:{ label:'法债 10Y', val:'WLD_BOND_FR' }, fx:{ label:'欧元', pair:'EUR/USD', val:'WLD_FX_EURUSD', mode:'fx_direct' } },
+      { code:'UK', emoji:'🇬🇧', name:'英国', role:'全球离岸金融中心 + 英债财政警报器',
+        eq:{ label:'FTSE 100', val:'WLD_EQ_UK' }, bond:{ label:'英债 10Y', val:'WLD_BOND_UK' }, bond2y:{ label:'英债 2Y', val:'WLD_BOND2Y_UK' }, fx:{ label:'英镑', pair:'GBP/USD', val:'WLD_FX_GBPUSD', mode:'fx_direct' } },
+      { code:'CH', emoji:'🇨🇭', name:'瑞士', role:'全球避险瑞郎 + 顶级高端制造出口',
+        eq:{ label:'SMI 指数', val:'WLD_EQ_CH' }, bond:{ label:'瑞债 10Y', val:'WLD_BOND_CH' }, fx:{ label:'瑞郎', pair:'USD/CHF', val:'WLD_FX_USDCHF', mode:'fx_indirect' } },
+    ],
+  },
+];
+
+const WORLD_SPREAD_SPECS = {
+  // 2Y Carry Spreads (US 2Y - Foreign 2Y, in bp)
+  us_jp_2y: { group:'carry2y', emoji:'🇺🇸🇯🇵', label:'美日 2Y 利差', sub:'USD/JPY 套息核心锚 (US−JP)', a:{ fred:'DGS2' }, b:{ val:'WLD_BOND2Y_JP' } },
+  us_de_2y: { group:'carry2y', emoji:'🇺🇸🇩🇪', label:'美德 2Y 利差', sub:'EUR/USD 政策预期锚 (US−DE)', a:{ fred:'DGS2' }, b:{ val:'WLD_BOND2Y_DE' } },
+  us_cn_2y: { group:'carry2y', emoji:'🇺🇸🇨🇳', label:'美中 2Y 利差', sub:'USD/CNY 跨境资金锚 (US−CN)', a:{ fred:'DGS2' }, b:{ val:'WLD_BOND2Y_CN' } },
+  us_uk_2y: { group:'carry2y', emoji:'🇺🇸🇬🇧', label:'美英 2Y 利差', sub:'GBP/USD 短端利差锚 (US−UK)', a:{ fred:'DGS2' }, b:{ val:'WLD_BOND2Y_UK' } },
+  // 10Y - 2Y Sovereign Yield Curves (in bp; < 0 = inverted)
+  us_10_2:  { group:'curve', code:'US', emoji:'🇺🇸', label:'美国 10Y−2Y', sub:'美联储紧缩 / 衰退曲线', a:{ fred:'DGS10' }, b:{ fred:'DGS2' } },
+  jp_10_2:  { group:'curve', code:'JP', emoji:'🇯🇵', label:'日本 10Y−2Y', sub:'日央行正常化陡峭度', a:{ val:'WLD_BOND_JP' }, b:{ val:'WLD_BOND2Y_JP' } },
+  de_10_2:  { group:'curve', code:'DE', emoji:'🇩🇪', label:'德国 10Y−2Y', sub:'欧元区无风险曲线', a:{ val:'WLD_BOND_DE' }, b:{ val:'WLD_BOND2Y_DE' } },
+  cn_10_2:  { group:'curve', code:'CN', emoji:'🇨🇳', label:'中国 10Y−2Y', sub:'国内宽货币 / 增长斜率', a:{ val:'WLD_BOND_CN' }, b:{ val:'WLD_BOND2Y_CN' } },
+  uk_10_2:  { group:'curve', code:'UK', emoji:'🇬🇧', label:'英国 10Y−2Y', sub:'英债财政与通胀斜率', a:{ val:'WLD_BOND_UK' }, b:{ val:'WLD_BOND2Y_UK' } },
+};
+
+function getWorldSeries(spec) {
+  if (!spec) return null;
+  if (spec.yahoo) return store.yahoo[spec.yahoo] || null;
+  if (spec.fred) return store.fred[spec.fred] || null;
+  if (spec.val) return store.valuation[spec.val] || null;
+  return null;
+}
+
+function findWorldCountryCfg(code) {
+  const cUp = String(code || '').toUpperCase();
+  for (const st of WORLD_STAGE_CONFIGS) {
+    for (const c of st.countries) {
+      if (c.code === cUp) return c;
+    }
+  }
+  return null;
+}
+
+function computeWorldUsdEquity(countryCfg) {
+  if (!countryCfg) return null;
+  const eqVals = getWorldSeries(countryCfg.eq);
+  if (!eqVals || eqVals.length < 2) return null;
+  if (countryCfg.code === 'US') return eqVals; // S&P 500 is already in USD
+  const fxVals = getWorldSeries(countryCfg.fx);
+  if (!fxVals || fxVals.length < 2) return null;
+
+  const isDirect = countryCfg.fx.mode === 'fx_direct';
+  const out = [];
+  let fi = 0;
+  for (let i = 0; i < eqVals.length; i++) {
+    const [ed, ev] = eqVals[i];
+    if (ev == null || !Number.isFinite(ev) || ev <= 0) continue;
+    while (fi + 1 < fxVals.length && fxVals[fi + 1][0] <= ed) fi++;
+    if (fxVals[fi][0] > ed) continue;
+    const gapDays = (Date.parse(ed + 'T00:00:00Z') - Date.parse(fxVals[fi][0] + 'T00:00:00Z')) / 86400000;
+    if (gapDays > 7) continue;
+    const fv = fxVals[fi][1];
+    if (fv == null || !Number.isFinite(fv) || fv <= 0) continue;
+    const usdVal = isDirect ? (ev * fv) : (ev / fv);
+    const rounded = usdVal < 1 ? +usdVal.toFixed(5) : (usdVal < 100 ? +usdVal.toFixed(3) : +usdVal.toFixed(2));
+    out.push([ed, rounded]);
+  }
+  return out.length >= 2 ? out : null;
+}
+
+function computeWorldSpreadBp(specA, specB) {
+  const arrA = getWorldSeries(specA);
+  const arrB = getWorldSeries(specB);
+  if (!arrA || !arrB || arrA.length < 2 || arrB.length < 2) return null;
+  const startDt = arrA[0][0] > arrB[0][0] ? arrA[0][0] : arrB[0][0];
+  const dateSet = new Set();
+  for (const [d] of arrA) if (d >= startDt) dateSet.add(d);
+  for (const [d] of arrB) if (d >= startDt) dateSet.add(d);
+  const dates = [...dateSet].sort();
+
+  const out = [];
+  let ia = 0, ib = 0;
+  for (const d of dates) {
+    while (ia + 1 < arrA.length && arrA[ia + 1][0] <= d) ia++;
+    while (ib + 1 < arrB.length && arrB[ib + 1][0] <= d) ib++;
+    if (arrA[ia][0] > d || arrB[ib][0] > d) continue;
+    const ts = Date.parse(d + 'T00:00:00Z');
+    const gapA = (ts - Date.parse(arrA[ia][0] + 'T00:00:00Z')) / 86400000;
+    const gapB = (ts - Date.parse(arrB[ib][0] + 'T00:00:00Z')) / 86400000;
+    if (gapA > 7 || gapB > 7) continue;
+    const va = arrA[ia][1], vb = arrB[ib][1];
+    if (va == null || vb == null || !Number.isFinite(va) || !Number.isFinite(vb)) continue;
+    out.push([d, +((va - vb) * 100).toFixed(1)]);
+  }
+  return out.length >= 2 ? out : null;
+}
+
 function medianGapToFrequency(vals) {
   if (!vals || vals.length < 5) return 'unknown';
   const recent = vals.slice(-10);
@@ -3385,6 +3546,18 @@ const server = http.createServer(async (req, res) => {
       data = computeLuxuryComposite();
     } else if (key === 'lux:kshape') {
       data = computeLuxuryKShape();
+    } else if (key.startsWith('wldusd:')) {
+      const code = key.slice(7);
+      const cfg = findWorldCountryCfg(code);
+      data = cfg ? computeWorldUsdEquity(cfg) : null;
+    } else if (key.startsWith('wldspread:')) {
+      const id = key.slice(10);
+      const sp = WORLD_SPREAD_SPECS[id];
+      data = sp ? computeWorldSpreadBp(sp.a, sp.b) : null;
+    } else if (key.startsWith('wldbp:')) {
+      const fid = key.slice(6);
+      const raw = store.fred[fid] || null;
+      data = raw ? raw.map(([d, v]) => [d, +(v * 100).toFixed(1)]) : null;
     } else {
       const y = store.yahoo[key];
       const f = store.fred[key];
@@ -3988,40 +4161,37 @@ const server = http.createServer(async (req, res) => {
     }
     res.end(JSON.stringify({ releases: store._releases || [] }));
   } else if (p === '/api/world') {
-    // ── World Overview & Global Production Chain API (18 Economies × Stocks / 10Y Bonds / FX) ──
-    const getSeries = (spec) => {
-      if (!spec) return null;
-      if (spec.yahoo) return store.yahoo[spec.yahoo] || null;
-      if (spec.fred) return store.fred[spec.fred] || null;
-      if (spec.val) return store.valuation[spec.val] || null;
-      return null;
-    };
+    // ── World Overview & Global Production Chain API (18 Economies × Stocks / USD Stocks / 10Y+2Y Bonds / FX + Credit + Carry + Real Economy) ──
     const chartKeyOf = (spec) => {
       if (!spec) return '';
+      if (spec.chartKey) return spec.chartKey;
       if (spec.yahoo) return spec.yahoo;
       if (spec.fred) return spec.fred;
       if (spec.val) return 'val:' + spec.val;
       return '';
     };
-    const buildMetricPack = (spec, mode) => {
-      // mode: 'eq' (% chg), 'bond' (bp chg = abs*100), 'fx_direct' (% chg = local strength),
+    const buildPackFromVals = (vals, label, chartKey, mode, extra = {}) => {
+      // mode: 'eq' (% chg), 'bond' (% yield -> bp chg = abs*100), 'bp' (already in bp -> abs chg = bp),
+      //       'abs' (pt -> abs chg + pct), 'fx_direct' (% chg = local strength),
       //       'fx_indirect' (USD/XXX -> local strength = (prev/cur - 1)*100), 'fx_peg' (fixed peg)
-      const vals = getSeries(spec);
       if (!vals || vals.length < 2) {
-        return { label: spec.label, pair: spec.pair || null, chartKey: chartKeyOf(spec), value: null, date: null, z4y: null, changes: {}, mode };
+        return { label, pair: extra.pair || null, chartKey, value: null, date: null, z4y: null, changes: {}, mode, ...extra };
       }
-      const isBond = mode === 'bond';
-      const m = calcMetrics(vals, isBond);
+      const isAbs = (mode === 'bond' || mode === 'bp' || mode === 'abs');
+      const m = calcMetrics(vals, isAbs);
       const cur = m?.current ?? vals[vals.length - 1][1];
       const dt = vals[vals.length - 1][0];
       const changes = {};
       if (m && m.changes) {
         for (const [tf, v] of Object.entries(m.changes)) {
           if (v == null) { changes[tf] = null; continue; }
-          if (isBond) {
+          if (mode === 'bond') {
             changes[tf] = +(v * 100).toFixed(1); // % yield diff -> bp
+          } else if (mode === 'bp') {
+            changes[tf] = +v.toFixed(1);         // already bp
+          } else if (mode === 'abs') {
+            changes[tf] = +v.toFixed(2);         // absolute point diff
           } else if (mode === 'fx_indirect') {
-            // Pair rose +p% => local currency strengthened by (1/(1+p/100) - 1)*100
             const denom = 1 + v / 100;
             changes[tf] = denom > 0 ? +((1 / denom - 1) * 100).toFixed(2) : null;
           } else {
@@ -4029,119 +4199,197 @@ const server = http.createServer(async (req, res) => {
           }
         }
       }
+      const dec = mode === 'bond' ? 3 : (mode === 'bp' ? 1 : (mode.startsWith('fx') ? 4 : (Math.abs(cur) < 1 ? 5 : 2)));
       return {
-        label: spec.label,
-        pair: spec.pair || null,
-        chartKey: chartKeyOf(spec),
-        value: cur != null ? +Number(cur).toFixed(isBond ? 3 : (mode.startsWith('fx') ? 4 : 2)) : null,
+        label,
+        pair: extra.pair || null,
+        chartKey,
+        value: cur != null ? +Number(cur).toFixed(dec) : null,
         date: dt,
         z4y: m?.zscore ?? null,
         zAll: m?.zscoreAll ?? null,
         changes,
         mode,
+        ...extra,
       };
     };
+    const buildMetricPack = (spec, mode, extra = {}) =>
+      buildPackFromVals(getWorldSeries(spec), spec.label, chartKeyOf(spec), mode, { pair: spec.pair || null, ...extra });
 
     const us10yVals = store.fred['DGS10'];
     const us10yCur = us10yVals && us10yVals.length ? us10yVals[us10yVals.length - 1][1] : null;
+    const us2yVals = store.fred['DGS2'];
+    const us2yCur = us2yVals && us2yVals.length ? us2yVals[us2yVals.length - 1][1] : null;
 
-    const STAGE_CONFIGS = [
-      {
-        id: 'upstream',
-        title: '⛏️ 一、上游：能源与矿产资源国',
-        shortTitle: '① 上游资源',
-        subtitle: '铁矿 / 铜 / 石油 / 锂 / 农产品源头 · 最先感知全球通胀与补库周期',
-        countries: [
-          { code:'AU', emoji:'🇦🇺', name:'澳大利亚', role:'铁矿 / 锂 / 煤 · 亚洲资源晴雨表',
-            eq:{ label:'ASX 200', val:'WLD_EQ_AU' }, bond:{ label:'澳债 10Y', val:'WLD_BOND_AU' }, fx:{ label:'澳元', pair:'AUD/USD', val:'WLD_FX_AUDUSD', mode:'fx_direct' } },
-          { code:'BR', emoji:'🇧🇷', name:'巴西', role:'铁矿 / 大豆 / 原油 · 拉美高息龙头',
-            eq:{ label:'Bovespa', val:'WLD_EQ_BR' }, bond:{ label:'巴西 10Y', val:'WLD_BOND_BR' }, fx:{ label:'雷亚尔', pair:'USD/BRL', val:'WLD_FX_USDBRL', mode:'fx_indirect' } },
-          { code:'CL', emoji:'🇨🇱', name:'智利', role:'全球铜矿心脏 · 工业金属风向标',
-            eq:{ label:'IPSA', val:'WLD_EQ_CL' }, bond:{ label:'智利 10Y', val:'WLD_BOND_CL' }, fx:{ label:'智利比索', pair:'USD/CLP', val:'WLD_FX_USDCLP', mode:'fx_indirect' } },
-          { code:'CA', emoji:'🇨🇦', name:'加拿大', role:'油砂 / 木材 / 北美资源出口',
-            eq:{ label:'S&P/TSX', val:'WLD_EQ_CA' }, bond:{ label:'加债 10Y', val:'WLD_BOND_CA' }, fx:{ label:'加元', pair:'USD/CAD', val:'WLD_FX_USDCAD', mode:'fx_indirect' } },
-          { code:'ID', emoji:'🇮🇩', name:'印尼', role:'镍 / 动力煤 · 新能源金属大户',
-            eq:{ label:'IDX 综指', val:'WLD_EQ_ID' }, bond:{ label:'印尼 10Y', val:'WLD_BOND_ID' }, fx:{ label:'印尼盾', pair:'USD/IDR', val:'WLD_FX_USDIDR', mode:'fx_indirect' } },
-          { code:'SA', emoji:'🇸🇦', name:'沙特', role:'全球原油定价权 · 美元主权债 2035',
-            eq:{ label:'Tadawul', val:'WLD_EQ_SA' }, bond:{ label:'沙特美元 10Y', val:'WLD_BOND_SA' }, fx:{ label:'里亚尔 (盯美元)', pair:'USD/SAR', val:'WLD_FX_USDSAR', mode:'fx_peg' } },
-        ],
-      },
-      {
-        id: 'chips',
-        title: '🔬 二、中上游：高端芯片与精密设备国',
-        shortTitle: '② 芯片与设备',
-        subtitle: 'AI 算力代工 + HBM 存储 + 工业母机心脏 · 全球资本开支最灵敏温度计',
-        countries: [
-          { code:'TW', emoji:'🇹🇼', name:'中国台湾', role:'台积电 · AI 芯片代工绝对心脏',
-            eq:{ label:'加权 TAIEX', val:'WLD_EQ_TW' }, bond:{ label:'台债 10Y', val:'WLD_BOND_TW' }, fx:{ label:'新台币', pair:'USD/TWD', val:'WLD_FX_USDTWD', mode:'fx_indirect' } },
-          { code:'KR', emoji:'🇰🇷', name:'韩国', role:'HBM 存储芯片 + 全球出口金丝雀',
-            eq:{ label:'KOSPI', val:'WLD_EQ_KR' }, bond:{ label:'韩债 10Y', val:'WLD_BOND_KR' }, fx:{ label:'韩元', pair:'USD/KRW', val:'WLD_FX_USDKRW', mode:'fx_indirect' } },
-          { code:'JP', emoji:'🇯🇵', name:'日本', role:'精密设备/光刻胶 + 全球套息资金总闸门',
-            eq:{ label:'日经 225', yahoo:'^N225' }, bond:{ label:'日债 10Y', val:'WLD_BOND_JP' }, fx:{ label:'日元', pair:'USD/JPY', yahoo:'JPY=X', mode:'fx_indirect' } },
-          { code:'DE', emoji:'🇩🇪', name:'德国', role:'欧洲工业母机与高端制造核心',
-            eq:{ label:'DAX 40', val:'WLD_EQ_DE' }, bond:{ label:'德债 10Y', val:'WLD_BOND_DE' }, fx:{ label:'欧元', pair:'EUR/USD', val:'WLD_FX_EURUSD', mode:'fx_direct' } },
-        ],
-      },
-      {
-        id: 'factory',
-        title: '🏭 三、中下游：世界工厂与近岸代工国',
-        shortTitle: '③ 制造与组装',
-        subtitle: '把上游矿产与中游芯片组装成商品 · 盯紧全球外贸订单与关税冲击',
-        countries: [
-          { code:'CN', emoji:'🇨🇳', name:'中国大陆', role:'世界第一制造中心 + 大宗商品最大买家',
-            eq:{ label:'上证综指', yahoo:'000001.SS' }, bond:{ label:'中债 10Y', val:'WLD_BOND_CN' }, fx:{ label:'人民币', pair:'USD/CNY', val:'WLD_FX_USDCNY', mode:'fx_indirect' } },
-          { code:'MX', emoji:'🇲🇽', name:'墨西哥', role:'美国近岸外包前哨 + 关税晴雨表',
-            eq:{ label:'BMV IPC', val:'WLD_EQ_MX' }, bond:{ label:'墨债 10Y', val:'WLD_BOND_MX' }, fx:{ label:'墨比索', pair:'USD/MXN', val:'WLD_FX_USDMXN', mode:'fx_indirect' } },
-          { code:'VN', emoji:'🇻🇳', name:'越南', role:'东南亚电子 / 消费品组装承接中心',
-            eq:{ label:'VN-Index', val:'WLD_EQ_VN' }, bond:{ label:'越债 10Y', val:'WLD_BOND_VN' }, fx:{ label:'越南盾', pair:'USD/VND', val:'WLD_FX_USDVND', mode:'fx_indirect' } },
-          { code:'IN', emoji:'🇮🇳', name:'印度', role:'新兴制造替代 + 超大内需增长引擎',
-            eq:{ label:'Nifty 50', val:'WLD_EQ_IN' }, bond:{ label:'印债 10Y', val:'WLD_BOND_IN' }, fx:{ label:'印度卢比', pair:'USD/INR', val:'WLD_FX_USDINR', mode:'fx_indirect' } },
-        ],
-      },
-      {
-        id: 'demand',
-        title: '🏦 四、下游：终极消费与全球金融定价中心',
-        shortTitle: '④ 消费与金融',
-        subtitle: '全球需求终点 + 美元利率总锚与避险资金中枢',
-        countries: [
-          { code:'US', emoji:'🇺🇸', name:'美国', role:'全球终极消费 + 美元与无风险利率总锚', link:'/',
-            eq:{ label:'S&P 500', yahoo:'^GSPC' }, bond:{ label:'美债 10Y', fred:'DGS10' }, fx:{ label:'美元指数', pair:'DXY', yahoo:'DX-Y.NYB', mode:'fx_direct' } },
-          { code:'EU', emoji:'🇪🇺', name:'欧元区', role:'欧洲消费中心（债看法债 OAT 财政压力）',
-            eq:{ label:'STOXX 600', yahoo:'^STOXX' }, bond:{ label:'法债 10Y', val:'WLD_BOND_FR' }, fx:{ label:'欧元', pair:'EUR/USD', val:'WLD_FX_EURUSD', mode:'fx_direct' } },
-          { code:'UK', emoji:'🇬🇧', name:'英国', role:'全球离岸金融中心 + 英债财政警报器',
-            eq:{ label:'FTSE 100', val:'WLD_EQ_UK' }, bond:{ label:'英债 10Y', val:'WLD_BOND_UK' }, fx:{ label:'英镑', pair:'GBP/USD', val:'WLD_FX_GBPUSD', mode:'fx_direct' } },
-          { code:'CH', emoji:'🇨🇭', name:'瑞士', role:'全球避险瑞郎 + 顶级高端制造出口',
-            eq:{ label:'SMI 指数', val:'WLD_EQ_CH' }, bond:{ label:'瑞债 10Y', val:'WLD_BOND_CH' }, fx:{ label:'瑞郎', pair:'USD/CHF', val:'WLD_FX_USDCHF', mode:'fx_indirect' } },
-        ],
-      },
-    ];
-
-    const stages = STAGE_CONFIGS.map(st => {
+    // 1. 4-Stage × 18-Country Matrix (with exact daily USD-denominated equity + 2Y bond + 10Y-2Y curve)
+    const stages = WORLD_STAGE_CONFIGS.map(st => {
       const countries = st.countries.map(c => {
         const equity = buildMetricPack(c.eq, 'eq');
+        const usdVals = computeWorldUsdEquity(c);
+        const usdChartKey = c.code === 'US' ? chartKeyOf(c.eq) : ('wldusd:' + c.code);
+        const equityUsd = buildPackFromVals(usdVals, `${c.eq.label} (USD)`, usdChartKey, 'eq');
+
         const bond = buildMetricPack(c.bond, 'bond');
         if (bond.value != null && us10yCur != null && c.code !== 'US') {
           bond.spreadVsUsBp = +((bond.value - us10yCur) * 100).toFixed(0);
         }
+        let bond2y = null;
+        let curve10_2Bp = null;
+        let curveChartKey = null;
+        if (c.bond2y) {
+          bond2y = buildMetricPack(c.bond2y, 'bond');
+          if (bond.value != null && bond2y.value != null) {
+            curve10_2Bp = +((bond.value - bond2y.value) * 100).toFixed(0);
+          }
+          const cid = c.code.toLowerCase() + '_10_2';
+          if (WORLD_SPREAD_SPECS[cid]) curveChartKey = 'wldspread:' + cid;
+        }
+
         const fx = buildMetricPack(c.fx, c.fx.mode);
         return {
           code: c.code, emoji: c.emoji, name: c.name, role: c.role, link: c.link || null,
-          equity, bond, fx,
+          equity, equityUsd, bond, bond2y, curve10_2Bp, curveChartKey, fx,
         };
       });
       return { id: st.id, title: st.title, shortTitle: st.shortTitle, subtitle: st.subtitle, countries };
     });
 
-    // Global commodity & volatility macro bar
+    // 2. Credit Spreads & Bond Volatility Monitor (MOVE vs VIX + US HY / EM OAS / CDX / AI 5Y CDS)
+    const usHyBpVals = (store.fred['BAMLH0A0HYM2'] || []).map(([d, v]) => [d, +(v * 100).toFixed(1)]);
+    const movePack  = buildPackFromVals(store.valuation['WLD_MOVE'],       'MOVE 美债波动率',   'val:WLD_MOVE',        'abs', { unit:'pt', sub:'ICE BofA 美债隐含波动（>100警戒 / >120危机）', warn:100, danger:120 });
+    const vixPack   = buildPackFromVals(store.yahoo['^VIX'],               'VIX 美股恐慌指数',  '^VIX',                'abs', { unit:'pt', sub:'标普500 30日波动（对照MOVE辨别股市回调vs危机）', warn:22,  danger:30  });
+    const usHyPack  = buildPackFromVals(usHyBpVals,                        'US HY OAS 垃圾债利差','wldbp:BAMLH0A0HYM2', 'bp',  { unit:'bp', sub:'美国高收益企业债 OAS（>400bp融资紧张）', warn:400, danger:500 });
+    const emOasPack = buildPackFromVals(store.valuation['WLD_EM_OAS'],     'EM OAS 新兴市场利差', 'val:WLD_EM_OAS',     'bp',  { unit:'bp', sub:'ICE BofA 新兴市场企业+主权债 OAS（FRED 3Y日频）', warn:260, danger:350 });
+    const emHyPack  = buildPackFromVals(store.valuation['WLD_EM_HY_OAS'],  'EM HY OAS 新兴高息债','val:WLD_EM_HY_OAS',  'bp',  { unit:'bp', sub:'新兴市场高收益债利差（危机传染金丝雀）', warn:550, danger:700 });
+    const cdxIgPack = buildPackFromVals(store.valuation['AIC_CDS_CDX_IG'], 'CDX IG 5Y 投资级CDS','val:AIC_CDS_CDX_IG', 'bp',  { unit:'bp', sub:'北美投资级大企业5Y违约保险（DTCC日频）', warn:70,  danger:95  });
+    const cdxHyPack = buildPackFromVals(store.valuation['AIC_CDS_CDX_HY'], 'CDX HY 5Y 高收益CDS','val:AIC_CDS_CDX_HY', 'bp',  { unit:'bp', sub:'北美高收益5Y违约保险（DTCC日频）', warn:400, danger:500 });
+    const aiCdsPack = buildPackFromVals(store.valuation['AIC_CDS_AI_AVG'], 'AI 巨头 5Y CDS 均值','val:AIC_CDS_AI_AVG', 'bp',  { unit:'bp', sub:'AI核心龙头5Y违约保险均值（DTCC日频）', warn:90,  danger:130 });
+
+    const mv = movePack.value, vx = vixPack.value, hy = usHyPack.value, em = emOasPack.value;
+    let stressVerdict = {
+      level: 'calm',
+      badge: '🟢 信用与债市平稳 · 无系统性危机信号',
+      detail: `MOVE ${mv != null ? mv.toFixed(1) : '—'} · VIX ${vx != null ? vx.toFixed(1) : '—'} · 美高收益利差 ${hy != null ? Math.round(hy) : '—'}bp · 新兴市场利差 ${em != null ? Math.round(em) : '—'}bp — 债券流动性与企业信用均处常态区间。`,
+    };
+    if ((mv != null && mv >= 120 && vx != null && vx >= 25) || (hy != null && hy >= 500) || (em != null && em >= 350)) {
+      stressVerdict = {
+        level: 'crisis',
+        badge: '🔴 系统性流动性 / 信用危机警报',
+        detail: `MOVE(${mv?.toFixed(1) ?? '—'}) 与信用利差(US HY ${hy != null ? Math.round(hy) : '—'}bp / EM ${em != null ? Math.round(em) : '—'}bp)同步飙升，超出普通股市回调范畴，警惕流动性踩踏！`,
+      };
+    } else if ((mv != null && mv >= 100) || (hy != null && hy >= 400) || (em != null && em >= 260) || (vx != null && vx >= 25 && mv != null && mv >= 90)) {
+      stressVerdict = {
+        level: 'warn',
+        badge: '🟡 债市波动或信用利差升温 · 提高警惕',
+        detail: `债市波动(MOVE ${mv?.toFixed(1) ?? '—'})或信用利差(US HY ${hy != null ? Math.round(hy) : '—'}bp / EM ${em != null ? Math.round(em) : '—'}bp)逼近警戒线，需密切关注融资端传导。`,
+      };
+    } else if (vx != null && vx >= 22 && (mv == null || mv < 100) && (hy == null || hy < 400)) {
+      stressVerdict = {
+        level: 'equity_only',
+        badge: '🔵 仅股市去杠杆 / 估值回调 · 债市信用尚稳',
+        detail: `VIX(${vx.toFixed(1)})偏高，但 MOVE(${mv?.toFixed(1) ?? '—'})、US HY(${hy != null ? Math.round(hy) : '—'}bp)与 EM OAS(${em != null ? Math.round(em) : '—'}bp)并未失控，属于股市内部波动而非信用危机。`,
+      };
+    }
+    const creditStress = {
+      verdict: stressVerdict,
+      items: [movePack, vixPack, usHyPack, emOasPack, emHyPack, cdxIgPack, cdxHyPack, aiCdsPack],
+    };
+
+    // 3. Short-End 2Y Carry Spreads & 10Y-2Y Sovereign Curves
+    const carry2y = [];
+    const curves10_2 = [];
+    for (const [id, sp] of Object.entries(WORLD_SPREAD_SPECS)) {
+      const vals = computeWorldSpreadBp(sp.a, sp.b);
+      const aArr = getWorldSeries(sp.a), bArr = getWorldSeries(sp.b);
+      const aCur = aArr && aArr.length ? +aArr[aArr.length - 1][1].toFixed(2) : null;
+      const bCur = bArr && bArr.length ? +bArr[bArr.length - 1][1].toFixed(2) : null;
+      const pack = buildPackFromVals(vals, sp.label, 'wldspread:' + id, 'bp', {
+        id, emoji: sp.emoji, sub: sp.sub, aCur, bCur, unit: 'bp',
+      });
+      if (sp.group === 'carry2y') {
+        carry2y.push(pack);
+      } else {
+        const v = pack.value;
+        pack.curveState = v == null ? '—' : (v < 0 ? '🔴 倒挂 (紧缩/衰退信号)' : (v < 25 ? '🟡 偏平 (高息压制)' : (v > 100 ? '🟠 陡峭 (宽货币/通胀溢价)' : '🟢 正常正斜率')));
+        curves10_2.push(pack);
+      }
+    }
+    const carryAndCurves = { us2y: us2yCur, us10y: us10yCur, carry2y, curves10_2 };
+
+    // 4. Physical Supply-Chain Hard-Data Validation (4 aligned stages)
+    const buildRealMetric = (spec) => {
+      const vals = getWorldSeries(spec);
+      const chartKey = chartKeyOf(spec);
+      if (!vals || !vals.length) {
+        return { ...spec, chartKey, value: null, prevValue: null, delta: null, date: null, prevDate: null, points: 0, firstDate: null };
+      }
+      const last = vals[vals.length - 1];
+      const prev = vals.length >= 2 ? vals[vals.length - 2] : null;
+      const delta = prev != null ? +(last[1] - prev[1]).toFixed(2) : null;
+      const pctDelta = (prev != null && prev[1] > 0) ? +((last[1] / prev[1] - 1) * 100).toFixed(1) : null;
+      return {
+        label: spec.label,
+        sub: spec.sub,
+        unit: spec.unit,
+        freq: spec.freq,
+        isPmi: !!spec.isPmi,
+        isPctDelta: !!spec.isPctDelta,
+        chartKey,
+        value: +Number(last[1]).toFixed(spec.unit === 'pt' || spec.unit === '$/FEU' ? 0 : 1),
+        prevValue: prev ? +Number(prev[1]).toFixed(spec.unit === 'pt' || spec.unit === '$/FEU' ? 0 : 1) : null,
+        delta,
+        pctDelta,
+        date: last[0],
+        prevDate: prev ? prev[0] : null,
+        points: vals.length,
+        firstDate: vals[0][0],
+      };
+    };
+
+    const realEconomy = [
+      {
+        id: 'upstream', badge: '① 上游海运干散货', cls: 'stage-1',
+        items: [
+          buildRealMetric({ val:'BDI', label:'BDI 波罗的海干散货', sub:'铁矿/煤炭/粮食上游运价', unit:'pt', freq:'日频', isPctDelta:true }),
+        ],
+      },
+      {
+        id: 'chips', badge: '② 芯片与设备订单', cls: 'stage-2',
+        items: [
+          buildRealMetric({ val:'WLD_REAL_KR_EXP',  label:'韩国出口同比 YoY',   sub:'半导体/全球贸易金丝雀', unit:'%', freq:'月频' }),
+          buildRealMetric({ val:'WLD_REAL_TW_ORD',  label:'台湾外销订单 YoY',   sub:'AI 芯片代工与科技订单', unit:'%', freq:'月频' }),
+          buildRealMetric({ val:'WLD_REAL_JP_MACH', label:'日本核心机械订单 YoY', sub:'高端设备资本开支周期',  unit:'%', freq:'月频' }),
+        ],
+      },
+      {
+        id: 'factory', badge: '③ 亚洲制造与集装箱', cls: 'stage-3',
+        items: [
+          buildRealMetric({ val:'WLD_REAL_WCI',     label:'Drewry WCI 集装箱运价', sub:'全球 40 尺货柜现货运价', unit:'$/FEU', freq:'周频', isPctDelta:true }),
+          buildRealMetric({ val:'WLD_REAL_CN_EXP',  label:'中国出口同比 YoY',     sub:'世界工厂外贸实际出货',  unit:'%', freq:'月频' }),
+          buildRealMetric({ val:'WLD_REAL_CN_PMI',  label:'中国官方制造业 PMI',   sub:'50 以上为景气扩张',    unit:'PMI', freq:'月频', isPmi:true }),
+          buildRealMetric({ val:'WLD_REAL_KR_PMI',  label:'韩国制造业 PMI',       sub:'东亚出口制造景气度',   unit:'PMI', freq:'月频', isPmi:true }),
+        ],
+      },
+      {
+        id: 'demand', badge: '④ 欧美终端制造与订单', cls: 'stage-4',
+        items: [
+          buildRealMetric({ val:'WLD_REAL_US_PMI',  label:'美国 ISM 制造业 PMI',  sub:'美国制造业景气总锚',   unit:'PMI', freq:'月频', isPmi:true }),
+          buildRealMetric({ val:'WLD_REAL_US_NO',   label:'美国 ISM 新订单',      sub:'领先库存与进口需求',   unit:'PMI', freq:'月频', isPmi:true }),
+          buildRealMetric({ val:'WLD_REAL_EU_PMI',  label:'欧元区制造业 PMI',     sub:'欧洲终端制造景气度',   unit:'PMI', freq:'月频', isPmi:true }),
+        ],
+      },
+    ];
+
+    // 5. Global commodity & liquidity macro bar
     const pulseConfig = [
       { label: 'S&P 500',    key: 'sp500',  yahoo: '^GSPC',    unit: 'pt',  mode: 'eq' },
       { label: 'DXY 美元',    key: 'dxy',    yahoo: 'DX-Y.NYB', unit: 'pt',  mode: 'eq' },
       { label: '美债 10Y',    key: 'us10y',  fred:  'DGS10',    unit: '%',   mode: 'bond' },
+      { label: '美债 2Y',     key: 'us2y',   fred:  'DGS2',     unit: '%',   mode: 'bond' },
       { label: 'Copper 铜',  key: 'copper', yahoo: 'HG=F',     unit: '$',   mode: 'eq' },
       { label: 'Oil WTI 原油', key: 'oil',   yahoo: 'CL=F',     unit: '$',   mode: 'eq' },
       { label: 'Gold 黄金',   key: 'gold',   yahoo: 'GC=F',     unit: '$',   mode: 'eq' },
       { label: 'BDI 干散货',  key: 'bdi',    val:   'BDI',      unit: 'pt',  mode: 'eq' },
-      { label: 'VIX 恐慌',    key: 'vix',    yahoo: '^VIX',     unit: 'pt',  mode: 'eq' },
     ];
     const pulse = pulseConfig.map(pc => ({
       ...buildMetricPack(pc, pc.mode),
@@ -4159,7 +4407,17 @@ const server = http.createServer(async (req, res) => {
       { name: '朝鲜半岛',        status: hotspotData['korea']   || 'calm' },
     ];
 
-    res.end(JSON.stringify({ updated: new Date().toISOString(), us10y: us10yCur, stages, pulse, hotspots }));
+    res.end(JSON.stringify({
+      updated: new Date().toISOString(),
+      us10y: us10yCur,
+      us2y: us2yCur,
+      stages,
+      creditStress,
+      carryAndCurves,
+      realEconomy,
+      pulse,
+      hotspots,
+    }));
   } else if (p === '/api/sector-eps') {
     // S&P 500 sector EPS (quarterly), parsed from S&P DJI's official workbook by scripts/sector_eps/build_sector_eps.py
     try {

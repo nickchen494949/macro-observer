@@ -41,15 +41,18 @@
 
     .main { max-width:1540px; margin:0 auto; padding:22px 28px 40px; }
 
-    /* TIMEFRAME BAR */
+    /* TOOLBAR: CURRENCY + TIMEFRAME */
     .toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
     .toolbar-left { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .toolbar-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .toolbar-title { font-size:14px; font-weight:800; color:var(--text); }
-    .toolbar-sub { font-size:12px; color:var(--text2); }
+    .toolbar-sub { font-size:12px; color:var(--text2); font-family:var(--mono); }
     .tf-group { display:inline-flex; background:#fff; border:1px solid var(--border); border-radius:10px; padding:3px; gap:2px; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
-    .tf-btn { border:none; background:transparent; padding:6px 13px; border-radius:7px; font-size:12px; font-weight:700; color:var(--text2); cursor:pointer; font-family:var(--mono); transition:.15s; }
+    .tf-btn { border:none; background:transparent; padding:6px 13px; border-radius:7px; font-size:12px; font-weight:700; color:var(--text2); cursor:pointer; font-family:var(--mono); transition:.15s; white-space:nowrap; }
     .tf-btn:hover { color:var(--text); background:#f1f5f9; }
     .tf-btn.active { background:var(--accent); color:#fff; box-shadow:0 1px 4px rgba(59,130,246,0.3); }
+    .ccy-btn { font-family:var(--font); padding:6px 12px; }
+    .ccy-btn.usd-active { background:#059669; color:#fff; box-shadow:0 1px 4px rgba(5,150,105,0.28); }
 
     /* 4-STAGE SUPPLY CHAIN FLOW STRIP */
     .flow-strip { display:grid; grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr; align-items:stretch; gap:0; margin-bottom:22px; }
@@ -72,7 +75,7 @@
     /* CARDS & TABLES */
     .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:22px; overflow:hidden; }
     .card-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:15px 22px; border-bottom:1px solid var(--border); }
-    .card-head h2 { font-size:15px; font-weight:800; color:var(--text); }
+    .card-head h2 { font-size:15px; font-weight:800; color:var(--text); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .card-note { font-size:12px; color:var(--text2); }
 
     .legend-bar { display:flex; flex-wrap:wrap; gap:8px 14px; padding:10px 22px; background:#fafbfd; border-bottom:1px solid var(--border); font-size:11.5px; color:var(--text2); align-items:center; }
@@ -103,10 +106,12 @@
     .a-lbl { font-size:11px; color:var(--text2); font-weight:600; }
     .a-val { font-family:var(--mono); font-size:13.5px; font-weight:700; color:var(--text); }
     .a-bot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:3px; font-family:var(--mono); font-size:11.5px; }
+    .a-micro { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px; font-family:var(--mono); font-size:10.5px; color:var(--text2); }
     .a-sub { font-size:10.5px; color:var(--text3); font-family:var(--mono); }
 
     .pos { color:var(--pos); font-weight:700; }
     .neg { color:var(--neg); font-weight:700; }
+    .warn-txt { color:var(--warn); font-weight:700; }
     .flat { color:var(--text2); font-weight:600; }
     .na { color:var(--text3); font-style:italic; font-size:11px; }
 
@@ -119,6 +124,70 @@
     .pill-safe { background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; }
     .pill-calm { background:#f8fafc; color:#475569; border-color:#e2e8f0; }
 
+    /* CREDIT STRESS PANEL */
+    .verdict-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 22px; border-bottom:1px solid var(--border); font-size:12.5px; }
+    .verdict-calm { background:#ecfdf5; color:#065f46; }
+    .verdict-equity_only { background:#eff6ff; color:#1e40af; }
+    .verdict-warn { background:#fffbeb; color:#92400e; }
+    .verdict-crisis { background:#fff1f2; color:#9f1239; }
+    .verdict-badge { font-weight:800; font-size:13px; }
+    .verdict-detail { font-size:12px; opacity:.92; }
+
+    .stress-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; padding:16px 20px; }
+    .stress-box { background:#fafbfd; border:1px solid var(--border); border-radius:12px; padding:13px 15px; cursor:pointer; transition:.16s; display:flex; flex-direction:column; justify-content:space-between; gap:5px; }
+    .stress-box:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 6px 16px rgba(59,130,246,0.08); background:#fff; }
+    .stress-box.lv-warn { border-color:#fcd34d; background:#fffdf5; }
+    .stress-box.lv-danger { border-color:#fda4af; background:#fff5f7; }
+    .sb-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .sb-lbl { font-size:12px; font-weight:700; color:var(--text); }
+    .sb-dot { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; }
+    .dot-ok { background:#ecfdf5; color:#047857; }
+    .dot-warn { background:#fef3c7; color:#92400e; }
+    .dot-danger { background:#ffe4e6; color:#be123c; }
+    .sb-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+    .sb-val { font-family:var(--mono); font-size:18px; font-weight:800; color:var(--text); }
+    .sb-chg { font-family:var(--mono); font-size:11.5px; }
+    .sb-sub { font-size:11px; color:var(--text2); line-height:1.35; }
+    .sb-meta { font-family:var(--mono); font-size:10.5px; color:var(--text3); display:flex; justify-content:space-between; }
+
+    /* CARRY SPREADS & 10Y-2Y CURVES */
+    .carry-split { display:grid; grid-template-columns:1fr 1.15fr; gap:0; }
+    .carry-col { padding:16px 20px; }
+    .carry-col:first-child { border-right:1px solid var(--border); }
+    .sub-hd { font-size:12.5px; font-weight:800; color:#334155; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
+    .sub-hd span { font-size:11px; font-weight:500; color:var(--text3); }
+    .carry-list { display:flex; flex-direction:column; gap:9px; }
+    .carry-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 13px; background:#fafbfd; border:1px solid var(--border); border-radius:11px; cursor:pointer; transition:.15s; }
+    .carry-row:hover { border-color:var(--accent); background:#f5f8ff; transform:translateY(-1px); }
+    .cr-left { display:flex; flex-direction:column; gap:2px; }
+    .cr-name { font-size:13px; font-weight:700; color:var(--text); }
+    .cr-sub { font-size:11px; color:var(--text2); font-family:var(--mono); }
+    .cr-right { text-align:right; font-family:var(--mono); }
+    .cr-val { font-size:15px; font-weight:800; color:var(--text); }
+    .cr-chg { font-size:11px; margin-top:2px; }
+    .curve-state { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; margin-left:6px; font-family:var(--font); }
+    .cs-inv { background:#fff1f2; color:#be123c; }
+    .cs-flat { background:#fef3c7; color:#92400e; }
+    .cs-norm { background:#ecfdf5; color:#047857; }
+    .cs-steep { background:#fffbeb; color:#b45309; }
+
+    /* REAL ECONOMY HARD DATA 4-STAGE GRID */
+    .real-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; padding:16px 20px; }
+    .real-col { background:#fafbfd; border:1px solid var(--border); border-radius:13px; padding:13px 14px; display:flex; flex-direction:column; gap:10px; }
+    .real-col-hd { display:flex; align-items:center; justify-content:space-between; }
+    .real-item { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; cursor:pointer; transition:.15s; }
+    .real-item:hover { border-color:var(--accent); transform:translateY(-1px); box-shadow:0 4px 12px rgba(59,130,246,0.08); }
+    .ri-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .ri-lbl { font-size:12px; font-weight:700; color:var(--text); }
+    .ri-freq { font-size:10px; font-weight:700; padding:1px 6px; border-radius:6px; background:#f1f5f9; color:#475569; }
+    .ri-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:5px; }
+    .ri-val { font-family:var(--mono); font-size:16px; font-weight:800; color:var(--text); }
+    .ri-delta { font-family:var(--mono); font-size:11px; }
+    .ri-bot { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:4px; font-size:10.5px; color:var(--text3); }
+    .pmi-pill { font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; }
+    .pmi-exp { background:#ecfdf5; color:#047857; }
+    .pmi-con { background:#fff1f2; color:#be123c; }
+
     /* PULSE GRID */
     .pulse-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:12px; padding:16px 20px; }
     .pulse-box { background:#fafbfd; border:1px solid var(--border); border-radius:12px; padding:12px 14px; cursor:pointer; transition:.15s; }
@@ -128,21 +197,29 @@
     .p-chg { font-family:var(--mono); font-size:11.5px; margin-top:4px; display:flex; justify-content:space-between; }
 
     /* HOTSPOTS & NEWS */
-    .bottom-grid { display:grid; grid-template-columns:1fr 2fr; gap:20px; }
+    .bottom-grid { display:grid; grid-template-columns:1fr 2.2fr; gap:20px; }
     .hotspots-bar { display:flex; flex-direction:column; gap:10px; padding:16px 20px; }
     .hotspot-item { display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:600; padding:8px 12px; background:#f8fafc; border-radius:10px; border:1px solid #f1f5f9; }
     .hotspot-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:8px; }
     .hotspot-calm { background:#94a3b8; } .hotspot-elevated { background:#f59e0b; } .hotspot-critical { background:#ef4444; }
-    .news-list { padding:10px 20px 14px; }
-    .news-item { padding:8px 0; border-bottom:1px solid #f1f5f9; }
+
+    .news-filters { display:flex; flex-wrap:wrap; gap:6px; padding:10px 20px; background:#fafbfd; border-bottom:1px solid var(--border); }
+    .nf-btn { border:1px solid var(--border); background:#fff; color:var(--text2); font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; cursor:pointer; transition:.14s; }
+    .nf-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
+    .nf-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .news-list { padding:8px 20px 14px; max-height:460px; overflow-y:auto; }
+    .news-item { padding:9px 0; border-bottom:1px solid #f1f5f9; }
     .news-item:last-child { border-bottom:none; }
-    .news-title { font-size:13px; font-weight:600; color:var(--text); }
+    .news-title { font-size:13px; font-weight:600; color:var(--text); line-height:1.4; }
     .news-title a { color:var(--text); text-decoration:none; }
     .news-title a:hover { color:var(--accent-dark); }
-    .news-meta { font-size:11px; color:var(--text3); margin-top:2px; }
-    .news-badge { font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:4px; margin-right:5px; }
-    .news-high { background:#fee2e2; color:#991b1b; }
-    .news-med { background:#fef3c7; color:#92400e; }
+    .news-meta { font-size:11px; color:var(--text3); margin-top:3px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .news-cat { font-size:10px; font-weight:800; padding:2px 7px; border-radius:6px; margin-right:6px; display:inline-block; }
+    .cat-cb { background:#eff6ff; color:#1d4ed8; }
+    .cat-geo { background:#fef3c7; color:#92400e; }
+    .cat-credit { background:#f5f3ff; color:#6d28d9; }
+    .cat-macro { background:#f1f5f9; color:#475569; }
+    .news-src { font-weight:700; color:#334155; }
 
     /* CHART MODAL */
     .modal-bg { display:none; position:fixed; inset:0; z-index:999; background:rgba(15,23,42,0.48); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:20px; }
@@ -160,10 +237,17 @@
 
     .footer { text-align:center; padding:14px 28px 34px; font-size:12px; color:var(--text3); }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1180px) {
       .flow-strip { grid-template-columns:1fr; gap:10px; }
       .flow-arrow { display:none; }
+      .stress-grid { grid-template-columns:repeat(2, 1fr); }
+      .carry-split { grid-template-columns:1fr; }
+      .carry-col:first-child { border-right:none; border-bottom:1px solid var(--border); }
+      .real-grid { grid-template-columns:repeat(2, 1fr); }
       .bottom-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width: 680px) {
+      .stress-grid, .real-grid { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -175,7 +259,7 @@
   <div class="header-inner">
     <div style="display:flex;align-items:center">
       <h1 class="logo">🌍 宏观观察器</h1>
-      <span class="tagline">全球生产链 · 18 国股债汇总体观察（上游资源 → 芯片设备 → 组装工厂 → 消费金融）</span>
+      <span class="tagline">全球生产链 · 18 国股债汇（本币/USD）· 信用利差 · 2Y套息曲线 · 实体硬数据</span>
     </div>
     <div class="header-right">
       <div class="meta">更新 <span id="updateTime">—</span> · <span class="countdown" id="cd">--:--</span></div>
@@ -187,18 +271,24 @@
 
 <div class="main">
 
-  <!-- TIMEFRAME SELECTOR -->
+  <!-- TOOLBAR: CURRENCY TOGGLE + TIMEFRAME SELECTOR -->
   <div class="toolbar">
     <div class="toolbar-left">
-      <span class="toolbar-title">🔄 全球产业链传导总览（点击任意国家格子可看 20 年历史走势图）</span>
+      <span class="toolbar-title">🔄 全球产业链传导总览（点击任意格子查看 20 年历史走势）</span>
       <span class="toolbar-sub" id="us10yRef"></span>
     </div>
-    <div class="tf-group" id="tfGroup">
-      <button class="tf-btn" data-tf="1d" onclick="setTf('1d')">1D</button>
-      <button class="tf-btn" data-tf="1w" onclick="setTf('1w')">1W</button>
-      <button class="tf-btn active" data-tf="1m" onclick="setTf('1m')">1M</button>
-      <button class="tf-btn" data-tf="1q" onclick="setTf('1q')">1Q</button>
-      <button class="tf-btn" data-tf="1y" onclick="setTf('1y')">1Y</button>
+    <div class="toolbar-right">
+      <div class="tf-group" id="ccyGroup" title="切换股市回报口径：本币计价 vs 折算美元（消除汇率贬值幻觉）">
+        <button class="tf-btn ccy-btn active" data-ccy="local" onclick="setCcy('local')">本币计价</button>
+        <button class="tf-btn ccy-btn" data-ccy="usd" onclick="setCcy('usd')">💵 USD 美元计价</button>
+      </div>
+      <div class="tf-group" id="tfGroup">
+        <button class="tf-btn" data-tf="1d" onclick="setTf('1d')">1D</button>
+        <button class="tf-btn" data-tf="1w" onclick="setTf('1w')">1W</button>
+        <button class="tf-btn active" data-tf="1m" onclick="setTf('1m')">1M</button>
+        <button class="tf-btn" data-tf="1q" onclick="setTf('1q')">1Q</button>
+        <button class="tf-btn" data-tf="1y" onclick="setTf('1y')">1Y</button>
+      </div>
     </div>
   </div>
 
@@ -208,14 +298,17 @@
   <!-- 18-COUNTRY SUPPLY-CHAIN STOCK / BOND / FX MATRIX -->
   <div class="card">
     <div class="card-head">
-      <h2>🌐 全世界 18 个核心经济体 · 股 / 债 / 汇全景矩阵</h2>
-      <span class="card-note">汇率涨跌已统一换算为「本币对美元升/贬值」（绿=本币升值，红=本币贬值）；国债变动单位为基点 bp（+ = 债息上升/债价下跌）</span>
+      <h2>
+        <span>🌐 全世界 18 个核心经济体 · 股 / 债 / 汇全景矩阵</span>
+        <span class="pill pill-safe" id="ccyModePill">本币口径 · 附 USD 真实回报</span>
+      </h2>
+      <span class="card-note">汇率涨跌统一换算为「本币对美元升/贬值」（绿=升值，红=贬值）；国债变动单位为基点 bp（+ = 债息升/债价跌）</span>
     </div>
     <div class="legend-bar">
       <span style="font-weight:700;color:var(--text)">状态标签说明：</span>
       <span class="leg-item"><span class="pill pill-triple">🔴 股债汇三杀</span> 股跌 + 债息飙升 + 本币贬值（资金外逃警报）</span>
       <span class="leg-item"><span class="pill pill-strong">🟢 股汇双强</span> 股涨 + 本币升值（真金白银流入）</span>
-      <span class="leg-item"><span class="pill pill-fxrally">🟠 汇贬推股</span> 股涨但本币大贬（注意汇率缩水）</span>
+      <span class="leg-item"><span class="pill pill-fxrally">🟠 汇贬推股</span> 本币股涨但汇大贬（看 USD 真实回报！）</span>
       <span class="leg-item"><span class="pill pill-yield">🟡 利率承压</span> 10Y 债息大涨（借钱成本抬升）</span>
       <span class="leg-item"><span class="pill pill-safe">🔵 避险买债</span> 股跌但债息回落（债市缓冲）</span>
     </div>
@@ -224,8 +317,8 @@
         <thead>
           <tr>
             <th>国家 &amp; 全球产业链角色</th>
-            <th>📈 股市（指数 / 涨跌 / 4Y水位）</th>
-            <th>🏛️ 10Y 国债收益率（利息 / bp变动 / vs美债）</th>
+            <th id="eqColHeader">📈 股市（指数 / 本币涨跌 / USD回报）</th>
+            <th>🏛️ 国债收益率（10Y / bp变动 / 2Y与10-2曲线）</th>
             <th>💱 汇率（报价 / 本币升贬值）</th>
             <th class="r">🧭 股债汇状态诊断</th>
           </tr>
@@ -237,6 +330,45 @@
     </div>
   </div>
 
+  <!-- MODULE 2: CREDIT SPREADS & BOND VOLATILITY (PULLBACK VS CRISIS) -->
+  <div class="card">
+    <div class="card-head">
+      <h2>🚨 系统性风险与信用利差监测（辨别「股市回调」vs「流动性/信用危机」）</h2>
+      <span class="card-note">VIX 涨但 MOVE/信用利差稳 = 普通股市去杠杆；MOVE + US HY + EM OAS 齐飙 = 系统性危机警报（点击卡片看图）</span>
+    </div>
+    <div class="verdict-bar verdict-calm" id="stressVerdict">
+      <span class="verdict-badge">加载信用与波动率诊断中...</span>
+    </div>
+    <div class="stress-grid" id="stressGrid"></div>
+  </div>
+
+  <!-- MODULE 3: SHORT-END 2Y CARRY SPREADS & 10Y-2Y SOVEREIGN CURVES -->
+  <div class="card">
+    <div class="card-head">
+      <h2>⚖️ 短端 2Y 套息利差 &amp; 10Y−2Y 收益率曲线（汇率与央行预期的真正定价锚）</h2>
+      <span class="card-note">2Y 利差决定 USD/JPY、EUR/USD、USD/CNY 套息方向；10Y−2Y 曲线倒挂 (&lt;0bp) 反映紧缩/衰退定价（点击任意一行看 20 年图）</span>
+    </div>
+    <div class="carry-split">
+      <div class="carry-col">
+        <div class="sub-hd">💱 全球 4 大核心 2Y 套息利差（US 2Y − 他国 2Y）<span>单位: bp · 利差走阔利多美元</span></div>
+        <div class="carry-list" id="carry2yList"></div>
+      </div>
+      <div class="carry-col">
+        <div class="sub-hd">📐 5 大核心经济体 10Y − 2Y 期限曲线<span>&lt;0bp 倒挂 · 0~25bp 偏平 · &gt;100bp 陡峭</span></div>
+        <div class="carry-list" id="curvesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 4: PHYSICAL SUPPLY-CHAIN HARD DATA VALIDATION -->
+  <div class="card">
+    <div class="card-head">
+      <h2>📦 实体产业链高频硬数据验证（名实对照：金融定价 vs 真实货运 / 芯片订单 / 制造业 PMI）</h2>
+      <span class="card-note">BDI(上游干散货) → 韩台日出口与机械订单(芯片设备) → Drewry WCI集装箱与中国出口(工厂) → 欧美ISM订单(消费)，点击看数十年走势</span>
+    </div>
+    <div class="real-grid" id="realGrid"></div>
+  </div>
+
   <!-- GLOBAL MACRO PULSE STRIP -->
   <div class="card">
     <div class="card-head">
@@ -246,7 +378,7 @@
     <div class="pulse-grid" id="pulseGrid"></div>
   </div>
 
-  <!-- BOTTOM: HOTSPOTS + MACRO NEWS -->
+  <!-- MODULE 5: HOTSPOTS + CURATED GLOBAL MACRO & CENTRAL BANK NEWS -->
   <div class="bottom-grid">
     <div class="card">
       <div class="card-head"><h2>🔥 地缘与航道热点</h2></div>
@@ -254,8 +386,15 @@
     </div>
     <div class="card">
       <div class="card-head">
-        <h2>📰 全球宏观要闻 Macro News</h2>
-        <span style="font-size:11px;color:var(--text3)" id="newsCount"></span>
+        <h2>📰 全球央行与宏观要闻（已过滤行政杂讯）</h2>
+        <span style="font-size:11.5px;color:var(--text2);font-family:var(--mono)" id="newsCount"></span>
+      </div>
+      <div class="news-filters" id="newsFilters">
+        <button class="nf-btn active" data-cat="ALL" onclick="setNewsCat('ALL')">全部精选</button>
+        <button class="nf-btn" data-cat="🏛️ 央行政策" onclick="setNewsCat('🏛️ 央行政策')">🏛️ 央行政策</button>
+        <button class="nf-btn" data-cat="🛢️ 地缘/大宗" onclick="setNewsCat('🛢️ 地缘/大宗')">🛢️ 地缘/大宗</button>
+        <button class="nf-btn" data-cat="🏦 债汇/信用" onclick="setNewsCat('🏦 债汇/信用')">🏦 债汇/信用</button>
+        <button class="nf-btn" data-cat="🌍 全球宏观" onclick="setNewsCat('🌍 全球宏观')">🌍 全球宏观</button>
       </div>
       <div class="news-list" id="newsList">Loading...</div>
     </div>
@@ -287,7 +426,7 @@
   </div>
 </div>
 
-<div class="footer">宏观观察器 · Global Supply-Chain Macro Matrix · Data: Investing.com / Markets Insider / FRED / Yahoo / GDELT</div>
+<div class="footer">宏观观察器 · Global Supply-Chain Macro Matrix · Data: Investing.com / FRED / DTCC / Drewry WCI / Markets Insider / CNBC / FT / ECB / BOJ / Fed</div>
 
 <script>
 window.onerror = function(msg, src, line) {
@@ -296,19 +435,25 @@ window.onerror = function(msg, src, line) {
 };
 
 let worldData = null;
+let allNewsArticles = [];
 let currentTf = '1m';
+let currentCcy = 'local'; // 'local' | 'usd'
+let currentNewsCat = 'ALL';
 let modalChart = null;
 let modalSeries = [];
 let modalMeta = { title:'', unit:'', kind:'eq' };
 let modalYears = 5;
 
 // ── FORMATTING ──
+function safeAttr(s) {
+  return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
 function fmtNum(v, decimals) {
   if (v == null || !Number.isFinite(v)) return '—';
   if (decimals !== undefined) return v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   if (Math.abs(v) >= 10000) return v.toLocaleString('en-US', { maximumFractionDigits: 0 });
   if (Math.abs(v) >= 100) return v.toLocaleString('en-US', { maximumFractionDigits: 1 });
-  if (Math.abs(v) >= 10) return v.toFixed(2);
+  if (Math.abs(v) >= 1) return v.toFixed(2);
   return v.toFixed(4);
 }
 function fmtPct(v) {
@@ -318,19 +463,25 @@ function fmtPct(v) {
 }
 function fmtBp(v, invertColor) {
   if (v == null || !Number.isFinite(v)) return '<span class="na">—</span>';
-  // For bond yields: yield up (+) is tighter/stress (amber/red), yield down (-) is easing (green)
   let cls = 'flat';
   if (Math.abs(v) >= 1) cls = invertColor ? (v > 0 ? 'neg' : 'pos') : (v > 0 ? 'pos' : 'neg');
   return `<span class="${cls}">${v > 0 ? '+' : ''}${Math.round(v)} bp</span>`;
 }
+function fmtAbs(v, unit, invertColor) {
+  if (v == null || !Number.isFinite(v)) return '<span class="na">—</span>';
+  let cls = 'flat';
+  if (Math.abs(v) >= 0.05) cls = invertColor ? (v > 0 ? 'neg' : 'pos') : (v > 0 ? 'pos' : 'neg');
+  return `<span class="${cls}">${v > 0 ? '+' : ''}${v.toFixed(1)}${unit ? ' ' + unit : ''}</span>`;
+}
 
-// ── AUTO REGIME DIAGNOSIS (STOCK + BOND + FX) ──
+// ── AUTO REGIME DIAGNOSIS (STOCK + BOND + FX, CURRENCY-AWARE) ──
 function diagnoseCountry(c, tf) {
-  const eq = c.equity?.changes?.[tf];
+  const eqLoc = c.equity?.changes?.[tf];
+  const eqUsd = c.equityUsd?.changes?.[tf];
+  const eq = currentCcy === 'usd' ? (eqUsd ?? eqLoc) : eqLoc;
   const bp = c.bond?.changes?.[tf];
   const fx = c.fx?.mode === 'fx_peg' ? 0 : c.fx?.changes?.[tf];
 
-  // Horizon-scaled thresholds so 1D/1W/1M/1Q/1Y all stay sharp
   const th = {
     '1d': { eq: 0.8, bp: 6,  fx: 0.4 },
     '1w': { eq: 1.5, bp: 10, fx: 0.7 },
@@ -351,11 +502,13 @@ function diagnoseCountry(c, tf) {
   if (eqDn && bpUp && fxDn) {
     return { cls:'pill-triple', text:'🔴 股债汇三杀', tip:`${tf.toUpperCase()} 股市下跌、10Y 债息飙升且本币贬值，典型资金外流压力` };
   }
-  if (eqUp && fxDn) {
-    return { cls:'pill-fxrally', text:'🟠 汇贬推股', tip:`${tf.toUpperCase()} 股市上涨但本币明显贬值，折算美元涨幅打折` };
+  if (eqLoc != null && eqLoc >= th.eq && fxDn) {
+    const usdNote = eqUsd != null ? ` (USD ${eqUsd >= 0 ? '+' : ''}${eqUsd.toFixed(2)}%)` : '';
+    const tag = (eqUsd != null && eqUsd < 0) ? '🟠 汇贬吞涨幅' : '🟠 汇贬推股';
+    return { cls:'pill-fxrally', text:tag, tip:`${tf.toUpperCase()} 本币股市上涨但本币大贬，外资真实美元回报打折${usdNote}` };
   }
   if (eqUp && (fxUp || c.fx?.mode === 'fx_peg')) {
-    return { cls:'pill-strong', text:'🟢 股汇双强', tip:`${tf.toUpperCase()} 股市与本币同步走强，资金净流入格局` };
+    return { cls:'pill-strong', text:'🟢 股汇双强', tip:`${tf.toUpperCase()} 股市与本币同步走强，外资真金白银净流入` };
   }
   if (bpUp && bp >= th.bp * 1.6) {
     return { cls:'pill-yield', text:'🟡 利率承压', tip:`${tf.toUpperCase()} 10Y 国债收益率大幅抬升 (+${Math.round(bp)} bp)` };
@@ -379,9 +532,10 @@ function diagnoseCountry(c, tf) {
 function renderFlow(stages) {
   const el = document.getElementById('flowStrip');
   const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+  const isUsd = currentCcy === 'usd';
   const parts = [];
   stages.forEach((st, idx) => {
-    const eqs = st.countries.map(c => c.equity?.changes?.[currentTf]).filter(v => v != null);
+    const eqs = st.countries.map(c => (isUsd ? (c.equityUsd?.changes?.[currentTf] ?? c.equity?.changes?.[currentTf]) : c.equity?.changes?.[currentTf])).filter(v => v != null);
     const bps = st.countries.map(c => c.bond?.changes?.[currentTf]).filter(v => v != null);
     const fxs = st.countries.filter(c => c.fx?.mode !== 'fx_peg').map(c => c.fx?.changes?.[currentTf]).filter(v => v != null);
     const avgEq = mean(eqs), avgBp = mean(bps), avgFx = mean(fxs);
@@ -401,7 +555,7 @@ function renderFlow(stages) {
         </div>
         <div class="stage-metrics">
           <div class="sm-box">
-            <div class="sm-lbl">股市均值</div>
+            <div class="sm-lbl">${isUsd ? 'USD 股市均值' : '本币股市均值'}</div>
             <div class="sm-val">${fmtPct(avgEq)}</div>
           </div>
           <div class="sm-box">
@@ -427,6 +581,17 @@ function renderFlow(stages) {
 // ── RENDER 18-COUNTRY MATRIX ──
 function renderMatrix(stages) {
   const body = document.getElementById('chainBody');
+  const isUsd = currentCcy === 'usd';
+  const pillEl = document.getElementById('ccyModePill');
+  const eqHd = document.getElementById('eqColHeader');
+  if (pillEl) {
+    pillEl.textContent = isUsd ? '💵 USD 美元真实外资口径' : '本币口径 · 附 USD 真实回报';
+    pillEl.className = isUsd ? 'pill pill-strong' : 'pill pill-safe';
+  }
+  if (eqHd) {
+    eqHd.textContent = isUsd ? '📈 股市（USD 折算涨跌 / 本币对照 / 4Y水位）' : '📈 股市（本币涨跌 / USD真实回报 / 4Y水位）';
+  }
+
   let html = '';
   for (const st of stages) {
     html += `
@@ -440,25 +605,47 @@ function renderMatrix(stages) {
       </tr>
     `;
     for (const c of st.countries) {
-      const eq = c.equity || {};
+      const eqLoc = c.equity || {};
+      const eqUsd = c.equityUsd || eqLoc;
       const bd = c.bond || {};
+      const bd2 = c.bond2y || null;
       const fx = c.fx || {};
       const diag = diagnoseCountry(c, currentTf);
 
-      const eqChg = eq.changes?.[currentTf];
+      const activeEq = isUsd ? eqUsd : eqLoc;
+      const locChg = eqLoc.changes?.[currentTf];
+      const usdChg = eqUsd.changes?.[currentTf];
+      const primaryChg = isUsd ? usdChg : locChg;
+      const secondaryHtml = c.code === 'US'
+        ? '<span class="a-sub">美元本位</span>'
+        : (isUsd ? `<span>本币 ${fmtPct(locChg)}</span>` : `<span>USD ${fmtPct(usdChg)}</span>`);
+
       const bdChg = bd.changes?.[currentTf];
       const fxChg = fx.changes?.[currentTf];
       const spTxt = bd.spreadVsUsBp != null
         ? `vs美债 ${bd.spreadVsUsBp > 0 ? '+' : ''}${bd.spreadVsUsBp}bp`
         : (c.code === 'US' ? '全球基准' : '');
+
+      let bond2yHtml = '';
+      if (bd2 && bd2.value != null) {
+        const cv = c.curve10_2Bp;
+        const cvCls = cv != null && cv < 0 ? 'neg' : (cv != null && cv < 25 ? 'warn-txt' : 'flat');
+        const cvStr = cv != null ? ` · 10-2 <span class="${cvCls}">${cv >= 0 ? '+' : ''}${cv}bp</span>` : '';
+        bond2yHtml = `<div class="a-micro"><span>2Y ${bd2.value.toFixed(2)}%${cvStr}</span></div>`;
+      }
+
       const fxBot = fx.mode === 'fx_peg'
         ? '<span class="a-sub">固定盯美元 3.75</span>'
         : `<span>本币 ${fmtPct(fxChg)}</span><span class="a-sub">${fx.z4y != null ? `4Y:${fx.z4y}%` : ''}</span>`;
 
-      const safeName = (s) => String(s || '').replace(/'/g, "\\'");
       const nameHtml = c.link
         ? `<a href="${c.link}" title="进入美国详细宏观面板">${c.name} ↗</a>`
         : c.name;
+
+      const eqValDisplay = isUsd && c.code !== 'US'
+        ? '$' + fmtNum(activeEq.value)
+        : fmtNum(activeEq.value);
+      const eqUnit = isUsd && c.code !== 'US' ? '$' : 'pt';
 
       html += `
         <tr>
@@ -466,20 +653,22 @@ function renderMatrix(stages) {
             <div class="c-name"><span>${c.emoji}</span><span>${nameHtml}</span></div>
             <div class="c-role">${c.role}</div>
           </td>
-          <td class="asset-cell" onclick="openChart('${safeName(eq.chartKey)}','${safeName(c.emoji+' '+c.name+' · '+eq.label)}','pt','eq')" title="点击查看 ${eq.label} 历史走势 (最新 ${eq.date || '—'})">
-            <div class="a-top"><span class="a-lbl">${eq.label || '—'}</span><span class="a-val">${fmtNum(eq.value)}</span></div>
-            <div class="a-bot"><span>${fmtPct(eqChg)}</span><span class="a-sub">${eq.z4y != null ? `4Y:${eq.z4y}%` : ''}</span></div>
+          <td class="asset-cell" onclick="openChart('${safeAttr(activeEq.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+activeEq.label)}','${eqUnit}','eq')" title="点击查看 ${activeEq.label} 历史走势 (最新 ${activeEq.date || '—'})">
+            <div class="a-top"><span class="a-lbl">${eqLoc.label || '—'}${isUsd && c.code !== 'US' ? ' (USD)' : ''}</span><span class="a-val">${eqValDisplay}</span></div>
+            <div class="a-bot"><span>${fmtPct(primaryChg)}</span><span class="a-sub">${activeEq.z4y != null ? `4Y:${activeEq.z4y}%` : ''}</span></div>
+            <div class="a-micro">${secondaryHtml}</div>
           </td>
-          <td class="asset-cell" onclick="openChart('${safeName(bd.chartKey)}','${safeName(c.emoji+' '+c.name+' · '+bd.label)}','%','bond')" title="点击查看 ${bd.label} 收益率历史走势 (最新 ${bd.date || '—'})">
+          <td class="asset-cell" onclick="openChart('${safeAttr(bd.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+bd.label)}','%','bond')" title="点击查看 ${bd.label} 收益率历史走势 (最新 ${bd.date || '—'})">
             <div class="a-top"><span class="a-lbl">${bd.label || '—'}</span><span class="a-val">${bd.value != null ? bd.value.toFixed(2) + '%' : '—'}</span></div>
             <div class="a-bot"><span>${fmtBp(bdChg, true)}</span><span class="a-sub">${spTxt}</span></div>
+            ${bond2yHtml}
           </td>
-          <td class="asset-cell" onclick="openChart('${safeName(fx.chartKey)}','${safeName(c.emoji+' '+c.name+' · '+fx.pair)}','','fx')" title="点击查看 ${fx.pair} 汇率历史走势 (最新 ${fx.date || '—'})">
+          <td class="asset-cell" onclick="openChart('${safeAttr(fx.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+fx.pair)}','','fx')" title="点击查看 ${fx.pair} 汇率历史走势 (最新 ${fx.date || '—'})">
             <div class="a-top"><span class="a-lbl">${fx.pair || fx.label || '—'}</span><span class="a-val">${fmtNum(fx.value)}</span></div>
             <div class="a-bot">${fxBot}</div>
           </td>
           <td style="text-align:right">
-            <span class="pill ${diag.cls}" title="${diag.tip}">${diag.text}</span>
+            <span class="pill ${diag.cls}" title="${safeAttr(diag.tip)}">${diag.text}</span>
           </td>
         </tr>
       `;
@@ -488,15 +677,157 @@ function renderMatrix(stages) {
   body.innerHTML = html;
 }
 
+// ── MODULE 2: RENDER CREDIT STRESS & BOND VOLATILITY ──
+function renderCreditStress(cs) {
+  const vEl = document.getElementById('stressVerdict');
+  const gEl = document.getElementById('stressGrid');
+  if (!cs) return;
+  const v = cs.verdict || {};
+  vEl.className = 'verdict-bar verdict-' + (v.level || 'calm');
+  vEl.innerHTML = `<span class="verdict-badge">${v.badge || '—'}</span><span class="verdict-detail">${v.detail || ''}</span>`;
+
+  gEl.innerHTML = (cs.items || []).map(it => {
+    const val = it.value;
+    let lvCls = '', dotCls = 'dot-ok', dotTxt = '平稳';
+    if (val != null && it.danger != null && val >= it.danger) {
+      lvCls = 'lv-danger'; dotCls = 'dot-danger'; dotTxt = '危机区';
+    } else if (val != null && it.warn != null && val >= it.warn) {
+      lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '警戒区';
+    }
+    const valStr = val == null ? '—' : (it.unit === 'bp' ? `${Math.round(val)} bp` : `${val.toFixed(1)} pt`);
+    const chgVal = it.changes?.[currentTf];
+    // For stress indicators, rising (+) = tighter/worse (red), falling (-) = calmer (green)
+    const chgHtml = it.mode === 'bp' ? fmtBp(chgVal, true) : fmtAbs(chgVal, 'pt', true);
+    const chartKind = it.mode === 'bp' ? 'bp' : 'abs';
+    return `
+      <div class="stress-box ${lvCls}" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.label)}','${safeAttr(it.unit)}','${chartKind}')">
+        <div class="sb-top">
+          <span class="sb-lbl">${it.label}</span>
+          <span class="sb-dot ${dotCls}">${dotTxt}</span>
+        </div>
+        <div class="sb-val-row">
+          <span class="sb-val">${valStr}</span>
+          <span class="sb-chg">${currentTf.toUpperCase()} ${chgHtml}</span>
+        </div>
+        <div class="sb-sub">${it.sub || ''}</div>
+        <div class="sb-meta"><span>最新 ${it.date || '—'}</span><span>${it.z4y != null ? `4Y水位 ${it.z4y}%` : ''}</span></div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── MODULE 3: RENDER 2Y CARRY SPREADS & 10Y-2Y CURVES ──
+function renderCarryAndCurves(cc) {
+  const cEl = document.getElementById('carry2yList');
+  const cvEl = document.getElementById('curvesList');
+  if (!cc) return;
+
+  cEl.innerHTML = (cc.carry2y || []).map(it => {
+    const vStr = it.value != null ? `${it.value >= 0 ? '+' : ''}${Math.round(it.value)} bp` : '—';
+    const legStr = (it.aCur != null && it.bCur != null) ? `US ${it.aCur.toFixed(2)}% − 对方 ${it.bCur.toFixed(2)}%` : '';
+    const chgHtml = fmtBp(it.changes?.[currentTf], false);
+    return `
+      <div class="carry-row" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.emoji + ' ' + it.label)}','bp','bp')" title="点击查看 20 年 2Y 套息利差走势">
+        <div class="cr-left">
+          <div class="cr-name">${it.emoji} ${it.label}</div>
+          <div class="cr-sub">${it.sub} · ${legStr}</div>
+        </div>
+        <div class="cr-right">
+          <div class="cr-val">${vStr}</div>
+          <div class="cr-chg">${currentTf.toUpperCase()} ${chgHtml} ${it.z4y != null ? `· 4Y:${it.z4y}%` : ''}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  cvEl.innerHTML = (cc.curves10_2 || []).map(it => {
+    const v = it.value;
+    const vStr = v != null ? `${v >= 0 ? '+' : ''}${Math.round(v)} bp` : '—';
+    const stCls = v == null ? 'cs-norm' : (v < 0 ? 'cs-inv' : (v < 25 ? 'cs-flat' : (v > 100 ? 'cs-steep' : 'cs-norm')));
+    const stShort = v == null ? '—' : (v < 0 ? '倒挂' : (v < 25 ? '偏平' : (v > 100 ? '陡峭' : '正斜率')));
+    const legStr = (it.aCur != null && it.bCur != null) ? `10Y ${it.aCur.toFixed(2)}% − 2Y ${it.bCur.toFixed(2)}%` : '';
+    const chgHtml = fmtBp(it.changes?.[currentTf], false);
+    return `
+      <div class="carry-row" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.emoji + ' ' + it.label + ' 期限曲线')}','bp','bp')" title="点击查看 20 年 10Y-2Y 曲线走势">
+        <div class="cr-left">
+          <div class="cr-name">${it.emoji} ${it.label}<span class="curve-state ${stCls}">${stShort}</span></div>
+          <div class="cr-sub">${it.sub} · ${legStr}</div>
+        </div>
+        <div class="cr-right">
+          <div class="cr-val ${v != null && v < 0 ? 'neg' : ''}">${vStr}</div>
+          <div class="cr-chg">${currentTf.toUpperCase()} ${chgHtml} ${it.z4y != null ? `· 4Y:${it.z4y}%` : ''}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── MODULE 4: RENDER PHYSICAL SUPPLY-CHAIN HARD DATA ──
+function renderRealEconomy(stages) {
+  const el = document.getElementById('realGrid');
+  if (!stages || !stages.length) return;
+  el.innerHTML = stages.map(st => {
+    const rows = (st.items || []).map(it => {
+      let valStr = '—';
+      if (it.value != null) {
+        if (it.unit === '$/FEU') valStr = '$' + fmtNum(it.value, 0) + '/FEU';
+        else if (it.unit === 'pt') valStr = fmtNum(it.value, 0) + ' pt';
+        else if (it.unit === '%') valStr = `${it.value > 0 ? '+' : ''}${it.value.toFixed(1)}%`;
+        else valStr = it.value.toFixed(1);
+      }
+      let deltaHtml = '<span class="na">—</span>';
+      if (it.isPctDelta && it.pctDelta != null) {
+        deltaHtml = `较前值 ${fmtPct(it.pctDelta)}`;
+      } else if (it.delta != null) {
+        const cls = it.delta > 0.01 ? 'pos' : it.delta < -0.01 ? 'neg' : 'flat';
+        const suf = it.unit === '%' ? 'pp' : '';
+        deltaHtml = `较前值 <span class="${cls}">${it.delta > 0 ? '+' : ''}${it.delta.toFixed(1)}${suf}</span>`;
+      }
+      let pmiPill = '';
+      if (it.isPmi && it.value != null) {
+        pmiPill = it.value >= 50
+          ? '<span class="pmi-pill pmi-exp">扩张 ≥50</span>'
+          : '<span class="pmi-pill pmi-con">收缩 &lt;50</span>';
+      }
+      const chartKind = it.isPmi ? 'pmi' : (it.unit === '%' ? 'abs' : 'eq');
+      return `
+        <div class="real-item" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.label)}','${safeAttr(it.unit)}','${chartKind}')" title="点击查看历史走势 (${it.firstDate || '—'} → ${it.date || '—'}，共 ${it.points} 期)">
+          <div class="ri-top">
+            <span class="ri-lbl">${it.label}</span>
+            <span class="ri-freq">${it.freq}</span>
+          </div>
+          <div class="ri-val-row">
+            <span class="ri-val">${valStr}</span>
+            <span class="ri-delta">${deltaHtml}</span>
+          </div>
+          <div class="ri-bot">
+            <span>${it.sub}</span>
+            <span>${pmiPill || (it.date || '—')}</span>
+          </div>
+          ${pmiPill ? `<div class="ri-bot" style="margin-top:2px"><span>前值 ${it.prevValue != null ? it.prevValue.toFixed(1) : '—'}</span><span>${it.date || '—'}</span></div>` : ''}
+        </div>
+      `;
+    }).join('');
+    return `
+      <div class="real-col ${st.cls}">
+        <div class="real-col-hd">
+          <span class="stage-badge">${st.badge}</span>
+          <span class="stage-cnt">${(st.items || []).length} 项硬指标</span>
+        </div>
+        ${rows}
+      </div>
+    `;
+  }).join('');
+}
+
 // ── RENDER GLOBAL PULSE ──
 function renderPulse(pulse) {
   const el = document.getElementById('pulseGrid');
   el.innerHTML = (pulse || []).map(p => {
     const vStr = p.value == null ? '—' : (p.unit === '%' ? p.value.toFixed(2) + '%' : (p.unit === '$' ? '$' + fmtNum(p.value, 2) : fmtNum(p.value)));
     const cHtml = p.mode === 'bond' ? fmtBp(p.changes?.[currentTf], true) : fmtPct(p.changes?.[currentTf]);
-    const safe = s => String(s || '').replace(/'/g, "\\'");
     return `
-      <div class="pulse-box" onclick="openChart('${safe(p.chartKey)}','${safe(p.label)}','${safe(p.unit)}','${safe(p.mode)}')">
+      <div class="pulse-box" onclick="openChart('${safeAttr(p.chartKey)}','${safeAttr(p.label)}','${safeAttr(p.unit)}','${safeAttr(p.mode)}')">
         <div class="p-lbl">${p.label}</div>
         <div class="p-val">${vStr}</div>
         <div class="p-chg"><span>${currentTf.toUpperCase()}</span>${cHtml}</div>
@@ -505,7 +836,7 @@ function renderPulse(pulse) {
   }).join('');
 }
 
-// ── HOTSPOTS & NEWS ──
+// ── HOTSPOTS & CURATED GLOBAL MACRO NEWS ──
 function renderHotspots(hotspots) {
   const bar = document.getElementById('hotspotsBar');
   const statusMap = { calm:'hotspot-calm', elevated:'hotspot-elevated', critical:'hotspot-critical' };
@@ -518,47 +849,84 @@ function renderHotspots(hotspots) {
   `).join('');
 }
 
-const HIGH_KW = /war|attack|missile|nuclear|invasion|sanction|default|crash|recession|emergency|blackout|coup|martial law/i;
-const MED_KW = /inflation|fed |tariff|opec|rate cut|rate hike|gdp|unemployment|oil price|gold price|treasury|drone|ceasefire|nato|strike|china|japan|boj|ecb/i;
-const TOP_DOMAINS = ['reuters.com','apnews.com','bloomberg.com','ft.com','wsj.com','bbc.com','nytimes.com','cnbc.com'];
-function scoreArticle(a) {
-  let s = 0;
-  if (HIGH_KW.test(a.title || '')) s += 3;
-  if (MED_KW.test(a.title || '')) s += 2;
-  if (TOP_DOMAINS.some(d => (a.domain || '').includes(d))) s += 1;
-  const mins = a.seendate ? (Date.now() - new Date(a.seendate).getTime()) / 60000 : 9999;
-  if (mins < 120) s += 1;
-  return s;
-}
 function timeAgo(d) {
   if (!d) return '';
-  const m = Math.floor((Date.now() - new Date(d).getTime()) / 60000);
+  const m = Math.max(0, Math.floor((Date.now() - new Date(d).getTime()) / 60000));
   if (m < 60) return m + 'm ago';
   const h = Math.floor(m / 60);
   if (h < 24) return h + 'h ago';
   return Math.floor(h / 24) + 'd ago';
 }
+function catClassOf(cat) {
+  if (!cat) return 'cat-macro';
+  if (cat.includes('央行')) return 'cat-cb';
+  if (cat.includes('地缘') || cat.includes('大宗')) return 'cat-geo';
+  if (cat.includes('债汇') || cat.includes('信用')) return 'cat-credit';
+  return 'cat-macro';
+}
+function setNewsCat(cat) {
+  currentNewsCat = cat;
+  document.querySelectorAll('#newsFilters .nf-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  renderNews(allNewsArticles);
+}
 function renderNews(articles) {
   const list = document.getElementById('newsList');
   const countEl = document.getElementById('newsCount');
-  if (!articles || !articles.length) { list.innerHTML = '<div style="color:var(--text3);padding:8px 0;">暂无新闻</div>'; return; }
-  const top = articles.map(a => ({...a, score: scoreArticle(a)})).sort((a, b) => b.score - a.score).slice(0, 8);
-  countEl.textContent = `${articles.length} 篇`;
+  if (!articles || !articles.length) {
+    list.innerHTML = '<div style="color:var(--text3);padding:12px 0;">暂无新闻</div>';
+    return;
+  }
+  const filtered = currentNewsCat === 'ALL'
+    ? articles
+    : articles.filter(a => a.category === currentNewsCat);
+  const top = filtered.slice(0, 14);
+  countEl.textContent = `显示 ${top.length} / ${filtered.length} 篇（总库 ${articles.length} 篇 · 6 大宏观/央行源）`;
+  if (!top.length) {
+    list.innerHTML = '<div style="color:var(--text3);padding:12px 0;">该分类暂无最新快讯</div>';
+    return;
+  }
   list.innerHTML = top.map(a => {
-    const badge = a.score >= 3 ? '<span class="news-badge news-high">HIGH</span>' : a.score >= 2 ? '<span class="news-badge news-med">MED</span>' : '';
-    return `<div class="news-item"><div class="news-title">${badge}<a href="${a.url}" target="_blank" rel="noopener">${a.title}</a></div><div class="news-meta">${a.domain || ''} · ${timeAgo(a.seendate)}</div></div>`;
+    const cat = a.category || '🌍 全球宏观';
+    const src = a.source || a.domain || '';
+    return `
+      <div class="news-item">
+        <div class="news-title">
+          <span class="news-cat ${catClassOf(cat)}">${cat}</span>
+          <a href="${a.url}" target="_blank" rel="noopener">${a.title}</a>
+        </div>
+        <div class="news-meta">
+          <span class="news-src">${src}</span>
+          <span>·</span>
+          <span>${timeAgo(a.date || a.seendate)}</span>
+        </div>
+      </div>
+    `;
   }).join('');
 }
 
-// ── TIMEFRAME SWITCH ──
+// ── SWITCHES (TIMEFRAME & CURRENCY) ──
+function rerenderAll() {
+  if (!worldData) return;
+  renderFlow(worldData.stages || []);
+  renderMatrix(worldData.stages || []);
+  renderCreditStress(worldData.creditStress);
+  renderCarryAndCurves(worldData.carryAndCurves);
+  renderRealEconomy(worldData.realEconomy || []);
+  renderPulse(worldData.pulse || []);
+}
 function setTf(tf) {
   currentTf = tf;
   document.querySelectorAll('#tfGroup .tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
-  if (worldData) {
-    renderFlow(worldData.stages || []);
-    renderMatrix(worldData.stages || []);
-    renderPulse(worldData.pulse || []);
-  }
+  rerenderAll();
+}
+function setCcy(ccy) {
+  currentCcy = ccy;
+  document.querySelectorAll('#ccyGroup .ccy-btn').forEach(b => {
+    const active = b.dataset.ccy === ccy;
+    b.classList.toggle('active', active && ccy === 'local');
+    b.classList.toggle('usd-active', active && ccy === 'usd');
+  });
+  rerenderAll();
 }
 
 // ── CHART MODAL ──
@@ -577,7 +945,7 @@ async function openChart(key, title, unit, kind) {
       document.getElementById('modalSub').textContent = '暂无历史数据';
       return;
     }
-    document.getElementById('modalSub').textContent = `${modalSeries[0][0]} → ${modalSeries[modalSeries.length - 1][0]} (${modalSeries.length.toLocaleString()} 个交易日)`;
+    document.getElementById('modalSub').textContent = `${modalSeries[0][0]} → ${modalSeries[modalSeries.length - 1][0]} (${modalSeries.length.toLocaleString()} 期观测)`;
     drawModalChart();
   } catch (e) {
     document.getElementById('modalSub').textContent = '加载失败: ' + e.message;
@@ -605,23 +973,34 @@ function drawModalChart() {
   }
   const vals = sliced.map(p => p[1]);
   const hi = Math.max(...vals), lo = Math.min(...vals), cur = vals[vals.length - 1], first = vals[0];
-  const u = modalMeta.unit === '%' ? '%' : '';
-  const diffTxt = modalMeta.kind === 'bond'
-    ? `${cur - first >= 0 ? '+' : ''}${Math.round((cur - first) * 100)} bp`
-    : (first > 0 ? `${cur >= first ? '+' : ''}${((cur / first - 1) * 100).toFixed(1)}%` : '—');
+  const u = modalMeta.unit === '%' ? '%' : (modalMeta.unit === 'bp' ? ' bp' : (modalMeta.unit === '$/FEU' ? ' $/FEU' : ''));
+  const pre = modalMeta.unit === '$' ? '$' : '';
+  let diffTxt = '—';
+  if (modalMeta.kind === 'bond') {
+    diffTxt = `${cur - first >= 0 ? '+' : ''}${Math.round((cur - first) * 100)} bp`;
+  } else if (modalMeta.kind === 'bp') {
+    diffTxt = `${cur - first >= 0 ? '+' : ''}${Math.round(cur - first)} bp`;
+  } else if (modalMeta.kind === 'abs' || modalMeta.kind === 'pmi') {
+    diffTxt = `${cur - first >= 0 ? '+' : ''}${(cur - first).toFixed(1)}${modalMeta.unit === '%' ? 'pp' : ''}`;
+  } else if (first > 0) {
+    diffTxt = `${cur >= first ? '+' : ''}${((cur / first - 1) * 100).toFixed(1)}%`;
+  }
+
   document.getElementById('modalStats').innerHTML = `
-    <span>最新 <b>${fmtNum(cur)}${u}</b></span>
+    <span>最新 <b>${pre}${fmtNum(cur)}${u}</b></span>
     <span>区间变动 <b>${diffTxt}</b></span>
-    <span>高 <b>${fmtNum(hi)}${u}</b></span>
-    <span>低 <b>${fmtNum(lo)}${u}</b></span>
+    <span>高 <b>${pre}${fmtNum(hi)}${u}</b></span>
+    <span>低 <b>${pre}${fmtNum(lo)}${u}</b></span>
   `;
 
-  // Downsample >600 pts cleanly for fast canvas rendering
   const step = Math.max(1, Math.floor(sliced.length / 550));
   const pts = sliced.filter((_, i) => i % step === 0 || i === sliced.length - 1);
   const ctx = document.getElementById('modalCanvas').getContext('2d');
   if (modalChart) modalChart.destroy();
-  const lineCol = modalMeta.kind === 'bond' ? '#d97706' : (modalMeta.kind === 'fx' ? '#7c3aed' : '#2563eb');
+  const lineCol = modalMeta.kind === 'bond' ? '#d97706'
+    : (modalMeta.kind === 'bp' ? '#dc2626'
+    : (modalMeta.kind === 'pmi' ? '#059669'
+    : (modalMeta.kind === 'fx' ? '#7c3aed' : '#2563eb')));
   modalChart = new Chart(ctx, {
     type: 'line',
     data: {
@@ -631,7 +1010,7 @@ function drawModalChart() {
         borderColor: lineCol,
         backgroundColor: lineCol + '18',
         borderWidth: 2,
-        pointRadius: 0,
+        pointRadius: pts.length <= 80 ? 2 : 0,
         pointHoverRadius: 4,
         fill: true,
         tension: 0.12,
@@ -643,7 +1022,7 @@ function drawModalChart() {
       plugins: { legend: { display: false } },
       scales: {
         x: { grid: { display: false }, ticks: { maxTicksLimit: 8, font: { family: 'JetBrains Mono', size: 11 }, color: '#64748b' } },
-        y: { grid: { color: '#f1f5f9' }, ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#64748b', callback: v => fmtNum(v) + u } }
+        y: { grid: { color: '#f1f5f9' }, ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#64748b', callback: v => pre + fmtNum(v) + u } }
       }
     }
   });
@@ -655,12 +1034,11 @@ async function fetchWorld() {
   try {
     const res = await fetch('/api/world');
     worldData = await res.json();
-    if (worldData.us10y != null) {
-      document.getElementById('us10yRef').textContent = `锚点：美债 10Y = ${worldData.us10y.toFixed(2)}%`;
-    }
-    renderFlow(worldData.stages || []);
-    renderMatrix(worldData.stages || []);
-    renderPulse(worldData.pulse || []);
+    const parts = [];
+    if (worldData.us10y != null) parts.push(`美债 10Y = ${worldData.us10y.toFixed(2)}%`);
+    if (worldData.us2y != null) parts.push(`2Y = ${worldData.us2y.toFixed(2)}%`);
+    if (parts.length) document.getElementById('us10yRef').textContent = '锚点：' + parts.join(' · ');
+    rerenderAll();
     renderHotspots(worldData.hotspots || []);
     document.getElementById('updateTime').textContent = new Date(worldData.updated).toLocaleTimeString('en-US', { hour12: false });
   } catch (e) {
@@ -671,7 +1049,8 @@ async function fetchNews() {
   try {
     const res = await fetch('/api/news');
     const data = await res.json();
-    renderNews(data.articles || []);
+    allNewsArticles = data.articles || [];
+    renderNews(allNewsArticles);
   } catch (e) { console.error('News fetch error:', e); }
 }
 function startCountdown() {
