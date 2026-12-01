@@ -6,6 +6,7 @@ const path = require('path');
 const { execFile } = require('child_process');
 const { evaluateDiagnostics } = require('./macro_engine');
 const { fetchAllNews, loadNewsFromDisk } = require('./lib/fetch_news');
+const { createDataWatchdog } = require('./lib/data_watchdog');
 
 const Ajv = require('ajv');
 const addFormats = require('ajv-formats');
@@ -634,79 +635,69 @@ async function updateFedPath() {
 }
 
 // ============================================
-// FOMC SUMMARY OF ECONOMIC PROJECTIONS (SEP)
+// FOMC SUMMARY OF ECONOMIC PROJECTIONS (SEP) + SHILLER VALUATION + INFLATION FORECAST
 // ============================================
 async function updateSepPath() {
-  console.log('  📈 Updating FOMC SEP Dot Plot...');
+  console.log('  📈 Updating FOMC SEP Dot Plot, Core PCE & Revisions...');
   return new Promise((resolve) => {
-    const sepDir = path.join(__dirname, 'data', 'fomc_sep');
-    const pyScript = `
-import os, re, sys, json
-sys.path.insert(0, '/Users/happygolucky/Desktop/QQQ_Risk_Strategy/tools')
-sep_dir = ${JSON.stringify(sepDir)}
-try:
-    import strategy_engine as se
-    import pypdf
-    raw = se.parse_sep_pdfs(sep_dir)
-    valid = [r for r in raw if r.get('rate_by_year')]
-    valid.sort(key=lambda x: x['date'])
-    history = []
-    for r in valid:
-        dt = r['date']
-        rates_dict = r['rate_by_year']
-        curve = []
-        keys = sorted(rates_dict.keys())
-        # Check PDF Table 1 directly for exact 4-col vs 5-col (September adds 4th year + Longer Run)
-        pdf_path = os.path.join(sep_dir, f'fomc_sep_{dt}.pdf')
-        parsed_exact = None
-        if os.path.exists(pdf_path):
-            try:
-                txt = ''
-                reader = pypdf.PdfReader(pdf_path)
-                for pg in reader.pages[:4]:
-                    t = pg.extract_text() or ''
-                    if 'Federal funds rate' in t and 'Median' in t:
-                        txt = t
-                        break
-                if txt:
-                    # Extract year columns under first Median block (e.g. 2026 2027 2028 [2029] Longer run)
-                    m_hdr = re.search(r'Median.*?((?:20\\d\\d\\s+){3,4})Longer', txt, re.S)
-                    m_ff = re.search(r'Federal funds rate\\s+([\\d\\.\\s]+)', txt)
-                    if m_hdr and m_ff:
-                        yrs = re.findall(r'20\\d\\d', m_hdr.group(1))
-                        nums = [float(x) for x in re.findall(r'\\d+\\.\\d+', m_ff.group(1))]
-                        if len(nums) >= len(yrs) + 1:
-                            parsed_exact = [{'year': y, 'rate': nums[i]} for i, y in enumerate(yrs)]
-                            parsed_exact.append({'year': 'Longer Run', 'rate': nums[len(yrs)]})
-            except Exception:
-                parsed_exact = None
-        if parsed_exact:
-            curve = parsed_exact
-        else:
-            for i, y in enumerate(keys):
-                label = 'Longer Run' if i == len(keys) - 1 else str(y)
-                curve.append({'year': label, 'rate': float(rates_dict[y])})
-        history.append([dt, curve])
-    print(json.dumps(history))
-except Exception as e:
-    print(json.dumps({'error': str(e)}))
-`;
-    const child = require('child_process').spawn(PYTHON_BIN, ['-c', pyScript]);
-    let out = '';
-    child.stdout.on('data', d => out += d);
-    child.on('close', code => {
+    execFile(PYTHON_BIN, [path.join(__dirname, 'update_valuation_and_sep.py'), '--mode', 'sep'], { timeout: 60000 }, (err, stdout) => {
       try {
-        const res = JSON.parse(out);
-        if (res.error) throw new Error(res.error);
-        if (Array.isArray(res) && res.length > 0) {
-          store.valuation['SEP_HISTORY'] = res;
-          ensureDir(VALUATION_DIR);
-          fs.writeFileSync(path.join(VALUATION_DIR, 'SEP_HISTORY.json'), JSON.stringify({ id: 'SEP_HISTORY', updated: new Date().toISOString(), values: res }));
-          console.log(`  ✅ Saved SEP_HISTORY with ${res.length} meetings`);
+        if (err) throw err;
+        const res = JSON.parse((stdout || '').trim());
+        if (res?.sep?.ok) {
+          for (const key of ['SEP_HISTORY', 'SEP_CORE_PCE_HISTORY']) {
+            const p = path.join(VALUATION_DIR, `${key}.json`);
+            if (fs.existsSync(p)) {
+              const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+              if (d && Array.isArray(d.values)) store.valuation[key] = d.values;
+            }
+          }
+          store._releases = null; // refresh /api/releases SEP dates & revisions
+          console.log(`  ✅ SEP synced: ${res.sep.sepRateCount} rate / ${res.sep.sepPceCount} PCE / ${res.sep.sepRevCount} revisions (latest ${res.sep.sepRateLast})`);
+        } else if (res?.sep?.error) {
+          throw new Error(res.sep.error);
         }
-      } catch(e) {
-        console.log(`  ⚠️  Failed to parse SEP data: ${e.message}`);
+      } catch (e) {
+        console.log(`  ⚠️  Failed to update SEP data: ${e.message}`);
       }
+      resolve();
+    });
+  });
+}
+
+async function updateShillerValuation() {
+  console.log('  📈 Updating Shiller CAPE & S&P 500 PE / EPS / Yields...');
+  return new Promise((resolve) => {
+    execFile(PYTHON_BIN, [path.join(__dirname, 'update_valuation_and_sep.py'), '--mode', 'shiller'], { timeout: 90000 }, (err, stdout) => {
+      try {
+        if (err) throw err;
+        const res = JSON.parse((stdout || '').trim());
+        if (res?.shiller?.ok) {
+          for (const key of ['SHILLER_CAPE', 'SP500_PE', 'SP500_EPS', 'SP500_EARN_YIELD', 'SP500_DIV_YIELD', 'SP500_EPS_GROWTH']) {
+            const p = path.join(VALUATION_DIR, `${key}.json`);
+            if (fs.existsSync(p)) {
+              const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+              if (d && Array.isArray(d.values)) store.valuation[key] = d.values.filter(v => v[0] >= VALUATION_CUTOFF);
+            }
+          }
+          console.log(`  ✅ Shiller Valuation synced: CAPE ${res.shiller.cape?.lastDate}=${res.shiller.cape?.lastValue}, PE ${res.shiller.pe?.lastDate}=${res.shiller.pe?.lastValue}`);
+        } else if (res?.shiller?.error) {
+          throw new Error(res.shiller.error);
+        }
+      } catch (e) {
+        console.log(`  ⚠️  Shiller valuation update failed: ${e.message}`);
+      }
+      resolve();
+    });
+  });
+}
+
+async function updateInflationForecast() {
+  console.log('  📐 Re-running Core PCE 3M Inflation Forecast Ensemble...');
+  return new Promise((resolve) => {
+    execFile(PYTHON_BIN, [path.join(__dirname, 'inflation_forecast.py')], { timeout: 90000 }, (err) => {
+      if (err) console.log(`  ⚠️  Inflation forecast update failed: ${err.message}`);
+      else console.log('  ✅ Inflation forecast updated');
       resolve();
     });
   });
@@ -903,7 +894,7 @@ function dropUnfinishedBar(sym, vals) {
   return vals.filter(v => v[0] < et.date || (v[0] === et.date && et.min >= cutoff));
 }
 
-async function smartUpdate(includeYahoo = false, includeFred = true) {
+async function smartUpdate(includeYahoo = false, includeFred = true, includeExtras = true) {
   if (isUpdating) {
     console.log('  ⏭️  Update already running, skipping.');
     return;
@@ -1083,23 +1074,25 @@ async function smartUpdate(includeYahoo = false, includeFred = true) {
     lastYahooComplete = (yFail === 0 && consecutiveFails < 3);
   }
 
-  // Update Fed Path
-  await updateFedPath();
-  // Update SEP Path
-  await updateSepPath();
-  // Update BofA FMS Cash Level
-  await updateBofaFmsCash();
-  // Update FINRA Margin Debt & CFTC Futures Positioning
-  await updateFinraAndCftc();
-  // Update Luxury Secondary Watch & Swiss Watch Export Indices
-  await updateLuxuryIndices();
-  // Update AI Corporate Bonds & DTCC 5Y CDS
-  await updateAiCredit();
-  // Update Global Supply-Chain Stocks, 10Y Bonds & FX (/world)
-  await updateWorldChain();
+  if (includeExtras) {
+    // Update Fed Path
+    await updateFedPath();
+    // Update SEP Path
+    await updateSepPath();
+    // Update BofA FMS Cash Level
+    await updateBofaFmsCash();
+    // Update FINRA Margin Debt & CFTC Futures Positioning
+    await updateFinraAndCftc();
+    // Update Luxury Secondary Watch & Swiss Watch Export Indices
+    await updateLuxuryIndices();
+    // Update AI Corporate Bonds & DTCC 5Y CDS
+    await updateAiCredit();
+    // Update Global Supply-Chain Stocks, 10Y Bonds & FX (/world)
+    await updateWorldChain();
 
-  // Update macro news (GDELT + Fed RSS)
-  try { await fetchAllNews(); } catch(e) { console.log(`  ⚠️  News update failed: ${e.message}`); }
+    // Update macro news (curated RSS)
+    try { await fetchAllNews(); } catch(e) { console.log(`  ⚠️  News update failed: ${e.message}`); }
+  }
 
   dlStatus = { state:'ready', progress:0, total:0, msg:'Updated' };
   console.log('  ✅ Update done\n');
@@ -1274,6 +1267,45 @@ async function dailyTick() {
   if (needFred) updateState.lastFredDate = et.date;
   try { fs.writeFileSync(UPDATE_STATE_FILE, JSON.stringify(updateState)); } catch (e) {}
 }
+
+// Per-Component Self-Checking & Self-Healing Data Watchdog (14 components)
+const dataWatchdog = createDataWatchdog({
+  dataDir: DATA_DIR,
+  valuationDir: VALUATION_DIR,
+  store,
+  etNow,
+  isNyseDay,
+  prevNyseDay,
+  lastCompletedSession,
+  getYahooBlockedUntil: () => premarket.blockedUntil || 0,
+  updaters: {
+    fred: async () => {
+      await smartUpdate(false, true, false);
+      updateState.lastFredDate = etNow().date;
+      store._releases = null;
+      try { fs.writeFileSync(UPDATE_STATE_FILE, JSON.stringify(updateState)); } catch (_) {}
+    },
+    yahoo: async () => {
+      lastYahooOk = 0;
+      lastYahooComplete = false;
+      await smartUpdate(true, false, false);
+      if (lastYahooComplete) {
+        updateState.lastYahooSession = lastCompletedSession();
+        try { fs.writeFileSync(UPDATE_STATE_FILE, JSON.stringify(updateState)); } catch (_) {}
+      }
+    },
+    worldChain:        () => updateWorldChain(),
+    aiCredit:          () => updateAiCredit(),
+    luxury:            () => updateLuxuryIndices(),
+    fedPath:           () => updateFedPath(),
+    news:              () => fetchAllNews(),
+    finraCftc:         () => updateFinraAndCftc(),
+    bofaFms:           () => updateBofaFmsCash(),
+    shiller:           () => updateShillerValuation(),
+    sep:               () => updateSepPath(),
+    inflationForecast: () => updateInflationForecast(),
+  },
+});
 
 async function liveTick() {
   if (isUpdating || premarket.updating) return;
@@ -4051,6 +4083,32 @@ const server = http.createServer(async (req, res) => {
     res.end(flowApiSchemaV3Str);
   } else if (p === '/api/data') {
     res.end(JSON.stringify(buildDashboard()));
+  } else if (p === '/api/data-health') {
+    res.end(JSON.stringify(dataWatchdog.getReport()));
+  } else if (p === '/api/data-health/repair') {
+    const isLocal = req.socket.remoteAddress === '127.0.0.1' || req.socket.remoteAddress === '::ffff:127.0.0.1' || req.socket.remoteAddress === '::1';
+    if (!isLocal) {
+      res.writeHead(403);
+      res.end(JSON.stringify({ error: 'Access denied: Local only' }));
+      return;
+    }
+    const qId = new URL(req.url, 'http://localhost').searchParams.get('id');
+    let body = '';
+    req.on('data', d => body += d);
+    req.on('end', async () => {
+      try {
+        let targetId = qId || 'all';
+        if (body) {
+          const parsed = JSON.parse(body);
+          if (parsed && parsed.id) targetId = parsed.id;
+        }
+        const report = await dataWatchdog.repairComponent(targetId);
+        res.end(JSON.stringify(report));
+      } catch (e) {
+        res.writeHead(500);
+        res.end(JSON.stringify({ ok: false, error: e.message }));
+      }
+    });
   } else if (p === '/api/refresh') {
     const isLocal = req.socket.remoteAddress === '127.0.0.1' || req.socket.remoteAddress === '::ffff:127.0.0.1' || req.socket.remoteAddress === '::1';
     if (!isLocal) {
@@ -4117,15 +4175,35 @@ const server = http.createServer(async (req, res) => {
         { id: 53,  label: 'GDP',  tier: 'A', color: '#f59e0b', url: 'https://www.bea.gov/data/gdp/gross-domestic-product' },
         { id: 46,  label: 'PPI',  tier: 'B', color: '#3b82f6', url: 'https://www.bls.gov/ppi/' },
       ];
-      // FOMC decision dates — hardcoded from Fed published calendar
-      const FOMC_DATES = [
-        '2021-01-27','2021-03-17','2021-04-28','2021-06-16','2021-07-28','2021-09-22','2021-11-03','2021-12-15',
-        '2022-01-26','2022-03-16','2022-05-04','2022-06-15','2022-07-27','2022-09-21','2022-11-02','2022-12-14',
-        '2023-02-01','2023-03-22','2023-05-03','2023-06-14','2023-07-26','2023-09-20','2023-11-01','2023-12-13',
-        '2024-01-31','2024-03-20','2024-05-01','2024-06-12','2024-07-31','2024-09-18','2024-11-07','2024-12-18',
-        '2025-01-29','2025-03-19','2025-05-07','2025-06-18','2025-07-30','2025-09-17','2025-10-29','2025-12-17',
-        '2026-01-28','2026-03-18','2026-04-29','2026-06-17','2026-07-29','2026-09-16','2026-11-04','2026-12-16',
+      // FOMC decision dates — split strictly into SEP-release meetings (Mar/Jun/Sep/Dec) vs non-SEP meetings (Jan/Apr-May/Jul/Oct-Nov)
+      // Verified against official federalreserve.gov FOMC calendars (2021-2026) + data/fomc_sep/ PDFs
+      const FOMC_SEP_DATES = [
+        '2021-03-17','2021-06-16','2021-09-22','2021-12-15',
+        '2022-03-16','2022-06-15','2022-09-21','2022-12-14',
+        '2023-03-22','2023-06-14','2023-09-20','2023-12-13',
+        '2024-03-20','2024-06-12','2024-09-18','2024-12-18',
+        '2025-03-19','2025-06-18','2025-09-17','2025-12-10',
+        '2026-03-18','2026-06-17','2026-09-16','2026-12-09',
       ];
+      const FOMC_NO_SEP_DATES = [
+        '2021-01-27','2021-04-28','2021-07-28','2021-11-03',
+        '2022-01-26','2022-05-04','2022-07-27','2022-11-02',
+        '2023-02-01','2023-05-03','2023-07-26','2023-11-01',
+        '2024-01-31','2024-05-01','2024-07-31','2024-11-07',
+        '2025-01-29','2025-05-07','2025-07-30','2025-10-29',
+        '2026-01-28','2026-04-29','2026-07-29','2026-10-28',
+      ];
+      // Also include any historical/future SEP dates parsed in SEP_HISTORY
+      const sepDateSet = new Set(FOMC_SEP_DATES);
+      for (const [dt] of (store.valuation['SEP_HISTORY'] || [])) {
+        if (dt && dt >= '2012-01-01') sepDateSet.add(dt);
+      }
+      const sepRevByDate = {};
+      try {
+        const revRaw = JSON.parse(fs.readFileSync(path.join(VALUATION_DIR, 'sep_revisions.json'), 'utf8'));
+        for (const r of (revRaw?.values || [])) { if (r.date) sepRevByDate[r.date] = r; }
+      } catch (_) {}
+
       const apiKey = process.env.FRED_API_KEY;
       const allDates = [];
       for (const rel of RELEASE_CONFIG) {
@@ -4148,29 +4226,50 @@ const server = http.createServer(async (req, res) => {
         } catch(e) { console.log(`  ⚠️ Release ${rel.label} fetch failed: ${e.message}`); }
         await sleep(200);
       }
-      // Add FOMC meeting dates
-      for (const fd of FOMC_DATES) {
-        allDates.push({ date: fd, label: 'FOMC', tier: 'S', color: '#dc3545', url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm' });
+      // Add FOMC + SEP (purple) and FOMC Rate-Only (red) as separate distinct markers
+      for (const fd of Array.from(sepDateSet).sort()) {
+        allDates.push({ date: fd, label: 'FOMC + SEP', tier: 'S', color: '#9333ea', url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm' });
+      }
+      for (const fd of FOMC_NO_SEP_DATES) {
+        if (sepDateSet.has(fd)) continue;
+        allDates.push({ date: fd, label: 'FOMC (No SEP)', tier: 'S', color: '#dc3545', url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm' });
       }
 
       // Look up actual released values from FRED store
       const RELEASE_SERIES = {
-        'CPI':  { series: 'MEDCPIM159SFRBCLE', transform: null, suffix: '% (Median YoY)' },
-        'NFP':  { series: 'PAYEMS', transform: 'mom_abs', suffix: 'k jobs' },
-        'PCE':  { series: 'PCEPILFE', transform: 'yoy', suffix: '% YoY' },
-        'GDP':  { series: 'GDPNOW', transform: null, suffix: '%' },
-        'PPI':  { series: 'PPIFIS', transform: 'yoy', suffix: '% YoY' },
-        'FOMC': { series: 'DFF', transform: null, suffix: '%' },
+        'CPI':           { series: 'MEDCPIM159SFRBCLE', transform: null, suffix: '% (Median YoY)' },
+        'NFP':           { series: 'PAYEMS', transform: 'mom_abs', suffix: 'k jobs' },
+        'PCE':           { series: 'PCEPILFE', transform: 'yoy', suffix: '% YoY' },
+        'GDP':           { series: 'GDPNOW', transform: null, suffix: '%' },
+        'PPI':           { series: 'PPIFIS', transform: 'yoy', suffix: '% YoY' },
+        'FOMC + SEP':    { series: 'DFF', transform: 'fomc_eff', suffix: '%' },
+        'FOMC (No SEP)': { series: 'DFF', transform: 'fomc_eff', suffix: '%' },
       };
+      const todayIso = etNow().date;
       for (const item of allDates) {
+        if (item.date > todayIso) continue; // never attach realized figures to future scheduled dates
         const cfg = RELEASE_SERIES[item.label];
         if (!cfg) continue;
         const vals = store.fred[cfg.series];
         if (!vals || vals.length < 2) continue;
-        // Find latest value on or before release date
+        // For FOMC decisions (2pm ET Wed), rate changes take effect on Thursday (> item.date)
         let val = null;
-        for (let i = vals.length - 1; i >= 0; i--) {
-          if (vals[i][0] <= item.date) { val = vals[i][1]; break; }
+        if (cfg.transform === 'fomc_eff') {
+          const maxNext = new Date(item.date + 'T00:00:00Z');
+          maxNext.setUTCDate(maxNext.getUTCDate() + 5);
+          const maxNextStr = maxNext.toISOString().slice(0, 10);
+          for (let i = 0; i < vals.length; i++) {
+            if (vals[i][0] > item.date && vals[i][0] <= maxNextStr) { val = vals[i][1]; break; }
+          }
+          if (val == null) {
+            for (let i = vals.length - 1; i >= 0; i--) {
+              if (vals[i][0] <= item.date) { val = vals[i][1]; break; }
+            }
+          }
+        } else {
+          for (let i = vals.length - 1; i >= 0; i--) {
+            if (vals[i][0] <= item.date) { val = vals[i][1]; break; }
+          }
         }
         if (val == null) continue;
         if (cfg.transform === 'yoy') {
@@ -4199,6 +4298,15 @@ const server = http.createServer(async (req, res) => {
             item.figure = val - prev;
             item.figureStr = (item.figure >= 0 ? '+' : '') + item.figure.toFixed(0) + cfg.suffix;
           }
+        } else if (cfg.transform === 'fomc_eff') {
+          item.figure = val;
+          let s = `EFFR ${val.toFixed(2)}%`;
+          if (item.label === 'FOMC + SEP' && sepRevByDate[item.date]) {
+            const rv = sepRevByDate[item.date];
+            const fmtRev = x => x == null ? '—' : `${x >= 0 ? '+' : ''}${Number(x).toFixed(1)}pp`;
+            s += ` · SEP Core PCE ${fmtRev(rv.pce_rev)} / Dot ${fmtRev(rv.rate_rev)}`;
+          }
+          item.figureStr = s;
         } else {
           item.figure = val;
           item.figureStr = val.toFixed(2) + cfg.suffix;
@@ -4750,6 +4858,10 @@ server.listen(PORT, '127.0.0.1', async () => {
   setInterval(() => {
     fetchAllNews().catch(e => console.error('[News] Hourly refresh error:', e));
   }, HOUR);
+
+  // Per-Component Daily Data Health Watchdog: audits all 14 components every 15 min & self-heals stale/failed updaters
+  setTimeout(() => dataWatchdog.tick().catch(e => console.error('[Watchdog] Initial check error:', e)), 25000);
+  setInterval(() => dataWatchdog.tick().catch(e => console.error('[Watchdog] Tick error:', e)), 15 * 60 * 1000);
 
   // Live prices: the scheduler checks every 5 min; liveTick() decides what (if anything) is due.
   setTimeout(() => liveTick().catch(e => console.error('Live error:', e)), 20000);
