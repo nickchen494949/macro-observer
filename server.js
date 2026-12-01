@@ -1523,9 +1523,9 @@ function computeLuxuryKShape() {
 const WORLD_STAGE_CONFIGS = [
   {
     id: 'upstream',
-    title: '⛏️ 一、上游：能源与矿产资源国',
-    shortTitle: '① 上游资源',
-    subtitle: '铁矿 / 铜 / 石油 / 锂 / 农产品源头 · 最先感知全球通胀与补库周期',
+    title: '⛏️ 一、资源国：能源、矿产与大宗原材料',
+    shortTitle: '① 资源国',
+    subtitle: '铁矿 / 铜 / 石油 / 锂 / 农产品出口核心 · 最先感知全球通胀与补库周期',
     countries: [
       { code:'AU', emoji:'🇦🇺', name:'澳大利亚', role:'铁矿 / 锂 / 煤 · 亚洲资源晴雨表',
         eq:{ label:'ASX 200', val:'WLD_EQ_AU' }, bond:{ label:'澳债 10Y', val:'WLD_BOND_AU' }, bond2y:{ label:'澳债 2Y', val:'WLD_BOND2Y_AU' }, fx:{ label:'澳元', pair:'AUD/USD', val:'WLD_FX_AUDUSD', mode:'fx_direct' },
@@ -1549,7 +1549,7 @@ const WORLD_STAGE_CONFIGS = [
   },
   {
     id: 'chips',
-    title: '🔬 二、中上游：高端芯片与精密设备国',
+    title: '🔬 二、芯片与设备国：高端算力、存储与工业母机',
     shortTitle: '② 芯片与设备',
     subtitle: 'AI 算力代工 + HBM 存储 + 工业母机心脏 · 全球资本开支最灵敏温度计',
     countries: [
@@ -1569,9 +1569,9 @@ const WORLD_STAGE_CONFIGS = [
   },
   {
     id: 'factory',
-    title: '🏭 三、中下游：世界工厂与近岸代工国',
+    title: '🏭 三、制造与组装国：世界工厂与近岸代工',
     shortTitle: '③ 制造与组装',
-    subtitle: '把上游矿产与中游芯片组装成商品 · 盯紧全球外贸订单与关税冲击',
+    subtitle: '把资源矿产与高端芯片组装成终端商品 · 盯紧全球外贸订单与关税冲击',
     countries: [
       { code:'CN', emoji:'🇨🇳', name:'中国大陆', role:'世界第一制造中心 + 大宗商品最大买家',
         eq:{ label:'上证综指', yahoo:'000001.SS' }, bond:{ label:'中债 10Y', val:'WLD_BOND_CN' }, bond2y:{ label:'中债 2Y', val:'WLD_BOND2Y_CN' }, fx:{ label:'人民币', pair:'USD/CNY', val:'WLD_FX_USDCNY', mode:'fx_indirect' },
@@ -1589,7 +1589,7 @@ const WORLD_STAGE_CONFIGS = [
   },
   {
     id: 'demand',
-    title: '🏦 四、下游：终极消费与全球金融定价中心',
+    title: '🏦 四、消费与金融中心：终端需求与全球定价锚',
     shortTitle: '④ 消费与金融',
     subtitle: '全球需求终点 + 美元利率总锚与避险资金中枢',
     countries: [
@@ -4497,9 +4497,9 @@ const server = http.createServer(async (req, res) => {
 
     const realEconomy = [
       {
-        id: 'upstream', badge: '① 上游海运干散货', cls: 'stage-1',
+        id: 'upstream', badge: '① 资源与干散货海运', cls: 'stage-1',
         items: [
-          buildRealMetric({ val:'BDI', label:'BDI 波罗的海干散货', sub:'铁矿/煤炭/粮食上游运价', unit:'pt', freq:'日频', isPctDelta:true }),
+          buildRealMetric({ val:'BDI', label:'BDI 波罗的海干散货', sub:'铁矿/煤炭/粮食大宗资源运价', unit:'pt', freq:'日频', isPctDelta:true }),
         ],
       },
       {
