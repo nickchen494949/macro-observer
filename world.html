@@ -190,6 +190,15 @@
     .pmi-exp { background:#ecfdf5; color:#047857; }
     .pmi-con { background:#fff1f2; color:#be123c; }
 
+    /* 18-COUNTRY MACRO FUNDAMENTALS SUMMARY BAR */
+    .macro-strip { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:12px 22px; background:#fafbfd; border-bottom:1px solid var(--border); }
+    .ms-box { background:#fff; border:1px solid var(--border); border-radius:10px; padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .ms-nums { display:flex; gap:12px; font-family:var(--mono); font-size:11.5px; color:var(--text2); }
+    .ms-nums b { color:var(--text); }
+    .freq-tag { font-size:9.5px; font-weight:700; padding:1px 5px; border-radius:5px; background:#f1f5f9; color:#475569; margin-left:4px; }
+    @media (max-width: 1180px) { .macro-strip { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width: 680px) { .macro-strip { grid-template-columns:1fr; } }
+
     /* PULSE GRID */
     .pulse-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:12px; padding:16px 20px; }
     .pulse-box { background:#fafbfd; border:1px solid var(--border); border-radius:12px; padding:12px 14px; cursor:pointer; transition:.15s; }
@@ -394,6 +403,39 @@
       <span class="card-note">BDI(上游干散货) → 韩台日出口与机械订单(芯片设备) → Drewry WCI集装箱与中国出口(工厂) → 欧美ISM订单(消费)，点击看数十年走势</span>
     </div>
     <div class="real-grid" id="realGrid"></div>
+  </div>
+
+  <!-- MODULE 4B: 18-COUNTRY MACRO FUNDAMENTALS (PMI / CPI YoY / UNEMPLOYMENT) -->
+  <div class="card">
+    <div class="card-head">
+      <h2>📊 全球 18 国宏观基本面全景（制造业 PMI · 通胀 CPI YoY · 失业率）</h2>
+      <span class="card-note">点击任意格子查看 10–56 年历史走势图（智利无官方制造业 PMI；印尼失业率为半年频，沙特/越南为季频）</span>
+    </div>
+    <div class="macro-strip" id="macroStrip"></div>
+    <div class="legend-bar">
+      <span style="font-weight:700;color:var(--text)">基本面象限说明：</span>
+      <span class="leg-item"><span class="pill pill-strong">🟢 温和扩张</span> PMI ≥ 50 且 CPI &lt; 3.0%</span>
+      <span class="leg-item"><span class="pill pill-fxrally">🟠 扩张+高通胀</span> PMI ≥ 50 且 CPI ≥ 3.0%（难降息）</span>
+      <span class="leg-item"><span class="pill pill-triple">🔴 滞胀承压</span> PMI &lt; 50 且 CPI ≥ 3.5%（央行两难）</span>
+      <span class="leg-item"><span class="pill pill-safe">🔵 偏弱/低通胀</span> PMI &lt; 50 且 CPI &lt; 2.0%</span>
+      <span class="leg-item"><span class="pill pill-yield">🟡 收缩观察</span> PMI &lt; 50 且通胀温和</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>国家 &amp; 全球产业链角色</th>
+            <th>🏭 制造业 PMI（最新 / 荣枯线 / 较前值）</th>
+            <th>🔥 通胀 CPI YoY（同比 / 较前值 / 日期）</th>
+            <th>👥 失业率（最新 / 较前值 / 频率）</th>
+            <th class="r">🧭 基本面象限诊断</th>
+          </tr>
+        </thead>
+        <tbody id="macroBody">
+          <tr><td colspan="5" style="text-align:center;padding:28px;color:#94a3b8">正在加载 18 国 PMI / CPI / 失业率数据...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <!-- GLOBAL MACRO PULSE STRIP -->
@@ -967,6 +1009,148 @@ function renderNews(articles) {
   }).join('');
 }
 
+// ── MODULE 4B: 18-COUNTRY MACRO FUNDAMENTALS TABLE (PMI / CPI YoY / UNEMPLOYMENT) ──
+function diagnoseMacroQuadrant(m) {
+  const pmi = m?.pmi?.value;
+  const cpi = m?.cpi?.value;
+  const un = m?.unemp?.value;
+  if (pmi == null && cpi == null) return { cls:'pill-calm', text:'⚪ 待更新', tip:'暂无宏观基本面数据' };
+  if (pmi == null) {
+    if (cpi >= 4.0) return { cls:'pill-fxrally', text:'🟠 高通胀观察', tip:`无官方 PMI；CPI 同比 ${cpi.toFixed(2)}%${un != null ? ' · 失业率 ' + un.toFixed(1) + '%' : ''}` };
+    return { cls:'pill-calm', text:'⚪ 无PMI参照', tip:`无官方制造业 PMI；CPI ${cpi.toFixed(2)}%` };
+  }
+  if (pmi >= 50 && cpi != null && cpi >= 3.0) {
+    return { cls:'pill-fxrally', text:'🟠 扩张+高通胀', tip:`制造业扩张 (PMI ${pmi.toFixed(1)}) 但通胀偏粘 (CPI ${cpi.toFixed(2)}%)，央行降息受限` };
+  }
+  if (pmi >= 50) {
+    return { cls:'pill-strong', text:'🟢 温和扩张', tip:`制造业扩张 (PMI ${pmi.toFixed(1)}) 且通胀可控 (CPI ${cpi != null ? cpi.toFixed(2) + '%' : '—'})` };
+  }
+  if (pmi < 50 && cpi != null && cpi >= 3.5) {
+    return { cls:'pill-triple', text:'🔴 滞胀承压', tip:`制造业收缩 (PMI ${pmi.toFixed(1)}) 叠加高通胀 (CPI ${cpi.toFixed(2)}%)，政策两难` };
+  }
+  if (pmi < 50 && cpi != null && cpi < 2.0) {
+    return { cls:'pill-safe', text:'🔵 偏弱/低通胀', tip:`制造业收缩 (PMI ${pmi.toFixed(1)}) 且通胀偏低 (CPI ${cpi.toFixed(2)}%)，内需不足/具备宽松空间` };
+  }
+  return { cls:'pill-yield', text:'🟡 收缩观察', tip:`制造业低于荣枯线 (PMI ${pmi.toFixed(1)})，通胀 ${cpi != null ? cpi.toFixed(2) + '%' : '—'}` };
+}
+
+function renderMacroTable(stages) {
+  const stripEl = document.getElementById('macroStrip');
+  const bodyEl = document.getElementById('macroBody');
+  if (!stripEl || !bodyEl || !stages || !stages.length) return;
+
+  const med = arr => {
+    if (!arr.length) return null;
+    const s = [...arr].sort((a, b) => a - b);
+    const m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  };
+  const fmtDelta = (d, suf, invertColor) => {
+    if (d == null || !Number.isFinite(d)) return '<span class="na">—</span>';
+    let cls = 'flat';
+    if (Math.abs(d) >= 0.01) cls = invertColor ? (d > 0 ? 'neg' : 'pos') : (d > 0 ? 'pos' : 'neg');
+    const dec = Math.abs(d) < 0.1 && d !== 0 ? 2 : 1;
+    return `<span class="${cls}">${d > 0 ? '+' : ''}${d.toFixed(dec)}${suf}</span>`;
+  };
+
+  // Top 4-stage median summary pills
+  stripEl.innerHTML = stages.map((st, idx) => {
+    const pmis = st.countries.map(c => c.macro?.pmi?.value).filter(v => v != null);
+    const cpis = st.countries.map(c => c.macro?.cpi?.value).filter(v => v != null);
+    const uns  = st.countries.map(c => c.macro?.unemp?.value).filter(v => v != null);
+    const mPmi = med(pmis), mCpi = med(cpis), mUn = med(uns);
+    const pmiCls = mPmi == null ? '' : (mPmi >= 50 ? 'pos' : 'neg');
+    const cpiCls = mCpi == null ? '' : (mCpi >= 3.5 ? 'neg' : (mCpi < 1.5 ? 'flat' : ''));
+    return `
+      <div class="ms-box stage-${idx + 1}">
+        <span class="stage-badge">${st.shortTitle}</span>
+        <div class="ms-nums">
+          <span>PMI <b class="${pmiCls}">${mPmi != null ? mPmi.toFixed(1) : '—'}</b></span>
+          <span>CPI <b class="${cpiCls}">${mCpi != null ? mCpi.toFixed(1) + '%' : '—'}</b></span>
+          <span>失业 <b>${mUn != null ? mUn.toFixed(1) + '%' : '—'}</b></span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  let html = '';
+  for (const st of stages) {
+    html += `
+      <tr class="stage-group-row">
+        <td colspan="5">
+          <div class="sg-wrap">
+            <span class="sg-title">${st.title}</span>
+            <span class="sg-sub">点击任一数字可弹出 10–56 年宏观历史走势图</span>
+          </div>
+        </td>
+      </tr>
+    `;
+    for (const c of st.countries) {
+      const m = c.macro || {};
+      const pmi = m.pmi, cpi = m.cpi, un = m.unemp;
+      const diag = diagnoseMacroQuadrant(m);
+
+      // PMI cell
+      let pmiCell;
+      if (pmi && pmi.value != null) {
+        const pill = pmi.value >= 50
+          ? '<span class="pmi-pill pmi-exp">扩张 ≥50</span>'
+          : '<span class="pmi-pill pmi-con">收缩 &lt;50</span>';
+        pmiCell = `
+          <td class="asset-cell" onclick="openChart('${safeAttr(pmi.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · 制造业 PMI (' + pmi.sub + ')')}','pt','pmi')" title="点击查看历史走势 (${pmi.firstDate || '—'} → ${pmi.date || '—'}，共 ${pmi.points} 期)">
+            <div class="a-top"><span class="a-lbl">${pmi.sub}</span><span class="a-val ${pmi.value >= 50 ? 'pos' : 'neg'}">${pmi.value.toFixed(1)}</span></div>
+            <div class="a-bot"><span>${pill} ${fmtDelta(pmi.delta, '', false)}</span><span class="a-sub">${pmi.date ? pmi.date.slice(0, 7) : '—'}</span></div>
+          </td>`;
+      } else {
+        pmiCell = `<td><span class="na">—（无官方制造业 PMI）</span></td>`;
+      }
+
+      // CPI YoY cell
+      let cpiCell;
+      if (cpi && cpi.value != null) {
+        const vCls = cpi.value >= 4.0 ? 'neg' : (cpi.value >= 3.0 ? 'warn-txt' : (cpi.value < 1.0 ? 'flat' : ''));
+        cpiCell = `
+          <td class="asset-cell" onclick="openChart('${safeAttr(cpi.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · 通胀 CPI YoY (' + cpi.sub + ')')}','%','abs')" title="点击查看历史走势 (${cpi.firstDate || '—'} → ${cpi.date || '—'}，共 ${cpi.points} 期)">
+            <div class="a-top"><span class="a-lbl">${cpi.sub}</span><span class="a-val ${vCls}">${cpi.value.toFixed(2)}%</span></div>
+            <div class="a-bot"><span>较前值 ${fmtDelta(cpi.delta, 'pp', true)}</span><span class="a-sub">${cpi.date ? cpi.date.slice(0, 7) : '—'}</span></div>
+          </td>`;
+      } else {
+        cpiCell = `<td><span class="na">—</span></td>`;
+      }
+
+      // Unemployment cell
+      let unCell;
+      if (un && un.value != null) {
+        const fTag = un.freq && un.freq !== '月频' ? `<span class="freq-tag">${un.freq}</span>` : '';
+        unCell = `
+          <td class="asset-cell" onclick="openChart('${safeAttr(un.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · 失业率 (' + un.sub + ')')}','%','abs')" title="点击查看历史走势 (${un.firstDate || '—'} → ${un.date || '—'}，共 ${un.points} 期)">
+            <div class="a-top"><span class="a-lbl">${un.sub}${fTag}</span><span class="a-val">${un.value.toFixed(2)}%</span></div>
+            <div class="a-bot"><span>较前值 ${fmtDelta(un.delta, 'pp', true)}</span><span class="a-sub">${un.date ? un.date.slice(0, 7) : '—'}</span></div>
+          </td>`;
+      } else {
+        unCell = `<td><span class="na">—</span></td>`;
+      }
+
+      const nameHtml = c.link ? `<a href="${c.link}" title="进入美国详细宏观面板">${c.name} ↗</a>` : c.name;
+      html += `
+        <tr>
+          <td class="country-cell">
+            <div class="c-name"><span>${c.emoji}</span><span>${nameHtml}</span></div>
+            <div class="c-role">${c.role}</div>
+          </td>
+          ${pmiCell}
+          ${cpiCell}
+          ${unCell}
+          <td style="text-align:right">
+            <span class="pill ${diag.cls}" title="${safeAttr(diag.tip)}">${diag.text}</span>
+          </td>
+        </tr>
+      `;
+    }
+  }
+  bodyEl.innerHTML = html;
+}
+
 // ── SWITCHES (TIMEFRAME & CURRENCY) ──
 function rerenderAll() {
   if (!worldData) return;
@@ -975,6 +1159,7 @@ function rerenderAll() {
   renderCreditStress(worldData.creditStress);
   renderCarryAndCurves(worldData.carryAndCurves);
   renderRealEconomy(worldData.realEconomy || []);
+  renderMacroTable(worldData.stages || []);
   renderPulse(worldData.pulse || []);
 }
 function setTf(tf) {

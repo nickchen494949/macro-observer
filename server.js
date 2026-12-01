@@ -1528,17 +1528,23 @@ const WORLD_STAGE_CONFIGS = [
     subtitle: '铁矿 / 铜 / 石油 / 锂 / 农产品源头 · 最先感知全球通胀与补库周期',
     countries: [
       { code:'AU', emoji:'🇦🇺', name:'澳大利亚', role:'铁矿 / 锂 / 煤 · 亚洲资源晴雨表',
-        eq:{ label:'ASX 200', val:'WLD_EQ_AU' }, bond:{ label:'澳债 10Y', val:'WLD_BOND_AU' }, bond2y:{ label:'澳债 2Y', val:'WLD_BOND2Y_AU' }, fx:{ label:'澳元', pair:'AUD/USD', val:'WLD_FX_AUDUSD', mode:'fx_direct' } },
+        eq:{ label:'ASX 200', val:'WLD_EQ_AU' }, bond:{ label:'澳债 10Y', val:'WLD_BOND_AU' }, bond2y:{ label:'澳债 2Y', val:'WLD_BOND2Y_AU' }, fx:{ label:'澳元', pair:'AUD/USD', val:'WLD_FX_AUDUSD', mode:'fx_direct' },
+        macro:{ pmi:{ val:'WLD_MACRO_AU_PMI', sub:'S&P Global' }, cpi:{ val:'WLD_MACRO_AU_CPI', sub:'ABS 月度CPI' }, unemp:{ val:'WLD_MACRO_AU_UNEMP', sub:'ABS 失业率' } } },
       { code:'BR', emoji:'🇧🇷', name:'巴西', role:'铁矿 / 大豆 / 原油 · 拉美高息龙头',
-        eq:{ label:'Bovespa', val:'WLD_EQ_BR' }, bond:{ label:'巴西 10Y', val:'WLD_BOND_BR' }, bond2y:{ label:'巴西 2Y', val:'WLD_BOND2Y_BR' }, fx:{ label:'雷亚尔', pair:'USD/BRL', val:'WLD_FX_USDBRL', mode:'fx_indirect' } },
+        eq:{ label:'Bovespa', val:'WLD_EQ_BR' }, bond:{ label:'巴西 10Y', val:'WLD_BOND_BR' }, bond2y:{ label:'巴西 2Y', val:'WLD_BOND2Y_BR' }, fx:{ label:'雷亚尔', pair:'USD/BRL', val:'WLD_FX_USDBRL', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_MACRO_BR_PMI', sub:'S&P Global' }, cpi:{ val:'WLD_MACRO_BR_CPI', sub:'IBGE IPCA' }, unemp:{ val:'WLD_MACRO_BR_UNEMP', sub:'IBGE PNAD' } } },
       { code:'CL', emoji:'🇨🇱', name:'智利', role:'全球铜矿心脏 · 工业金属风向标',
-        eq:{ label:'IPSA', val:'WLD_EQ_CL' }, bond:{ label:'智利 10Y', val:'WLD_BOND_CL' }, fx:{ label:'智利比索', pair:'USD/CLP', val:'WLD_FX_USDCLP', mode:'fx_indirect' } },
+        eq:{ label:'IPSA', val:'WLD_EQ_CL' }, bond:{ label:'智利 10Y', val:'WLD_BOND_CL' }, fx:{ label:'智利比索', pair:'USD/CLP', val:'WLD_FX_USDCLP', mode:'fx_indirect' },
+        macro:{ pmi:null, cpi:{ val:'WLD_MACRO_CL_CPI', sub:'INE 官方CPI' }, unemp:{ val:'WLD_MACRO_CL_UNEMP', sub:'INE 失业率' } } },
       { code:'CA', emoji:'🇨🇦', name:'加拿大', role:'油砂 / 木材 / 北美资源出口',
-        eq:{ label:'S&P/TSX', val:'WLD_EQ_CA' }, bond:{ label:'加债 10Y', val:'WLD_BOND_CA' }, fx:{ label:'加元', pair:'USD/CAD', val:'WLD_FX_USDCAD', mode:'fx_indirect' } },
+        eq:{ label:'S&P/TSX', val:'WLD_EQ_CA' }, bond:{ label:'加债 10Y', val:'WLD_BOND_CA' }, fx:{ label:'加元', pair:'USD/CAD', val:'WLD_FX_USDCAD', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_MACRO_CA_PMI', sub:'S&P Global' }, cpi:{ val:'WLD_MACRO_CA_CPI', sub:'StatCan CPI' }, unemp:{ val:'WLD_MACRO_CA_UNEMP', sub:'StatCan 失业率' } } },
       { code:'ID', emoji:'🇮🇩', name:'印尼', role:'镍 / 动力煤 · 新能源金属大户',
-        eq:{ label:'IDX 综指', val:'WLD_EQ_ID' }, bond:{ label:'印尼 10Y', val:'WLD_BOND_ID' }, fx:{ label:'印尼盾', pair:'USD/IDR', val:'WLD_FX_USDIDR', mode:'fx_indirect' } },
+        eq:{ label:'IDX 综指', val:'WLD_EQ_ID' }, bond:{ label:'印尼 10Y', val:'WLD_BOND_ID' }, fx:{ label:'印尼盾', pair:'USD/IDR', val:'WLD_FX_USDIDR', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_MACRO_ID_PMI', sub:'S&P Global' }, cpi:{ val:'WLD_MACRO_ID_CPI', sub:'BPS 官方CPI' }, unemp:{ val:'WLD_MACRO_ID_UNEMP', sub:'BPS 半年频', freq:'半年频' } } },
       { code:'SA', emoji:'🇸🇦', name:'沙特', role:'全球原油定价权 · 美元主权债 2035',
-        eq:{ label:'Tadawul', val:'WLD_EQ_SA' }, bond:{ label:'沙特美元 10Y', val:'WLD_BOND_SA' }, fx:{ label:'里亚尔 (盯美元)', pair:'USD/SAR', val:'WLD_FX_USDSAR', mode:'fx_peg' } },
+        eq:{ label:'Tadawul', val:'WLD_EQ_SA' }, bond:{ label:'沙特美元 10Y', val:'WLD_BOND_SA' }, fx:{ label:'里亚尔 (盯美元)', pair:'USD/SAR', val:'WLD_FX_USDSAR', mode:'fx_peg' },
+        macro:{ pmi:{ val:'WLD_MACRO_SA_PMI', sub:'非石油 PMI' }, cpi:{ val:'WLD_MACRO_SA_CPI', sub:'GASTAT CPI' }, unemp:{ val:'WLD_MACRO_SA_UNEMP', sub:'GASTAT 季频', freq:'季频' } } },
     ],
   },
   {
@@ -1548,13 +1554,17 @@ const WORLD_STAGE_CONFIGS = [
     subtitle: 'AI 算力代工 + HBM 存储 + 工业母机心脏 · 全球资本开支最灵敏温度计',
     countries: [
       { code:'TW', emoji:'🇹🇼', name:'中国台湾', role:'台积电 · AI 芯片代工绝对心脏',
-        eq:{ label:'加权 TAIEX', val:'WLD_EQ_TW' }, bond:{ label:'台债 10Y', val:'WLD_BOND_TW' }, fx:{ label:'新台币', pair:'USD/TWD', val:'WLD_FX_USDTWD', mode:'fx_indirect' } },
+        eq:{ label:'加权 TAIEX', val:'WLD_EQ_TW' }, bond:{ label:'台债 10Y', val:'WLD_BOND_TW' }, fx:{ label:'新台币', pair:'USD/TWD', val:'WLD_FX_USDTWD', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_MACRO_TW_PMI', sub:'S&P Global' }, cpi:{ val:'WLD_MACRO_TW_CPI', sub:'主计总处 CPI' }, unemp:{ val:'WLD_MACRO_TW_UNEMP', sub:'主计总处 失业率' } } },
       { code:'KR', emoji:'🇰🇷', name:'韩国', role:'HBM 存储芯片 + 全球出口金丝雀',
-        eq:{ label:'KOSPI', val:'WLD_EQ_KR' }, bond:{ label:'韩债 10Y', val:'WLD_BOND_KR' }, bond2y:{ label:'韩债 2Y', val:'WLD_BOND2Y_KR' }, fx:{ label:'韩元', pair:'USD/KRW', val:'WLD_FX_USDKRW', mode:'fx_indirect' } },
+        eq:{ label:'KOSPI', val:'WLD_EQ_KR' }, bond:{ label:'韩债 10Y', val:'WLD_BOND_KR' }, bond2y:{ label:'韩债 2Y', val:'WLD_BOND2Y_KR' }, fx:{ label:'韩元', pair:'USD/KRW', val:'WLD_FX_USDKRW', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_REAL_KR_PMI', sub:'S&P Global' }, cpi:{ val:'WLD_MACRO_KR_CPI', sub:'KOSTAT CPI' }, unemp:{ val:'WLD_MACRO_KR_UNEMP', sub:'KOSTAT 失业率' } } },
       { code:'JP', emoji:'🇯🇵', name:'日本', role:'精密设备/光刻胶 + 全球套息资金总闸门',
-        eq:{ label:'日经 225', yahoo:'^N225' }, bond:{ label:'日债 10Y', val:'WLD_BOND_JP' }, bond2y:{ label:'日债 2Y', val:'WLD_BOND2Y_JP' }, fx:{ label:'日元', pair:'USD/JPY', yahoo:'JPY=X', mode:'fx_indirect' } },
+        eq:{ label:'日经 225', yahoo:'^N225' }, bond:{ label:'日债 10Y', val:'WLD_BOND_JP' }, bond2y:{ label:'日债 2Y', val:'WLD_BOND2Y_JP' }, fx:{ label:'日元', pair:'USD/JPY', yahoo:'JPY=X', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_MACRO_JP_PMI', sub:'au Jibun/S&P' }, cpi:{ val:'WLD_MACRO_JP_CPI', sub:'全国 CPI YoY' }, unemp:{ val:'WLD_MACRO_JP_UNEMP', sub:'总务省 失业率' } } },
       { code:'DE', emoji:'🇩🇪', name:'德国', role:'欧洲工业母机与高端制造核心',
-        eq:{ label:'DAX 40', val:'WLD_EQ_DE' }, bond:{ label:'德债 10Y', val:'WLD_BOND_DE' }, bond2y:{ label:'德债 2Y', val:'WLD_BOND2Y_DE' }, fx:{ label:'欧元', pair:'EUR/USD', val:'WLD_FX_EURUSD', mode:'fx_direct' } },
+        eq:{ label:'DAX 40', val:'WLD_EQ_DE' }, bond:{ label:'德债 10Y', val:'WLD_BOND_DE' }, bond2y:{ label:'德债 2Y', val:'WLD_BOND2Y_DE' }, fx:{ label:'欧元', pair:'EUR/USD', val:'WLD_FX_EURUSD', mode:'fx_direct' },
+        macro:{ pmi:{ val:'WLD_MACRO_DE_PMI', sub:'HCOB 制造业' }, cpi:{ val:'WLD_MACRO_DE_CPI', sub:'Destatis CPI' }, unemp:{ val:'WLD_MACRO_DE_UNEMP', sub:'联邦劳工局' } } },
     ],
   },
   {
@@ -1564,13 +1574,17 @@ const WORLD_STAGE_CONFIGS = [
     subtitle: '把上游矿产与中游芯片组装成商品 · 盯紧全球外贸订单与关税冲击',
     countries: [
       { code:'CN', emoji:'🇨🇳', name:'中国大陆', role:'世界第一制造中心 + 大宗商品最大买家',
-        eq:{ label:'上证综指', yahoo:'000001.SS' }, bond:{ label:'中债 10Y', val:'WLD_BOND_CN' }, bond2y:{ label:'中债 2Y', val:'WLD_BOND2Y_CN' }, fx:{ label:'人民币', pair:'USD/CNY', val:'WLD_FX_USDCNY', mode:'fx_indirect' } },
+        eq:{ label:'上证综指', yahoo:'000001.SS' }, bond:{ label:'中债 10Y', val:'WLD_BOND_CN' }, bond2y:{ label:'中债 2Y', val:'WLD_BOND2Y_CN' }, fx:{ label:'人民币', pair:'USD/CNY', val:'WLD_FX_USDCNY', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_REAL_CN_PMI', sub:'统计局官方' }, cpi:{ val:'WLD_MACRO_CN_CPI', sub:'统计局 CPI' }, unemp:{ val:'WLD_MACRO_CN_UNEMP', sub:'城镇调查失业率' } } },
       { code:'MX', emoji:'🇲🇽', name:'墨西哥', role:'美国近岸外包前哨 + 关税晴雨表',
-        eq:{ label:'BMV IPC', val:'WLD_EQ_MX' }, bond:{ label:'墨债 10Y', val:'WLD_BOND_MX' }, fx:{ label:'墨比索', pair:'USD/MXN', val:'WLD_FX_USDMXN', mode:'fx_indirect' } },
+        eq:{ label:'BMV IPC', val:'WLD_EQ_MX' }, bond:{ label:'墨债 10Y', val:'WLD_BOND_MX' }, fx:{ label:'墨比索', pair:'USD/MXN', val:'WLD_FX_USDMXN', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_MACRO_MX_PMI', sub:'S&P Global' }, cpi:{ val:'WLD_MACRO_MX_CPI', sub:'INEGI CPI' }, unemp:{ val:'WLD_MACRO_MX_UNEMP', sub:'INEGI 失业率' } } },
       { code:'VN', emoji:'🇻🇳', name:'越南', role:'东南亚电子 / 消费品组装承接中心',
-        eq:{ label:'VN-Index', val:'WLD_EQ_VN' }, bond:{ label:'越债 10Y', val:'WLD_BOND_VN' }, fx:{ label:'越南盾', pair:'USD/VND', val:'WLD_FX_USDVND', mode:'fx_indirect' } },
+        eq:{ label:'VN-Index', val:'WLD_EQ_VN' }, bond:{ label:'越债 10Y', val:'WLD_BOND_VN' }, fx:{ label:'越南盾', pair:'USD/VND', val:'WLD_FX_USDVND', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_MACRO_VN_PMI', sub:'S&P Global' }, cpi:{ val:'WLD_MACRO_VN_CPI', sub:'统计总局 CPI' }, unemp:{ val:'WLD_MACRO_VN_UNEMP', sub:'统计总局 季频', freq:'季频' } } },
       { code:'IN', emoji:'🇮🇳', name:'印度', role:'新兴制造替代 + 超大内需增长引擎',
-        eq:{ label:'Nifty 50', val:'WLD_EQ_IN' }, bond:{ label:'印债 10Y', val:'WLD_BOND_IN' }, fx:{ label:'印度卢比', pair:'USD/INR', val:'WLD_FX_USDINR', mode:'fx_indirect' } },
+        eq:{ label:'Nifty 50', val:'WLD_EQ_IN' }, bond:{ label:'印债 10Y', val:'WLD_BOND_IN' }, fx:{ label:'印度卢比', pair:'USD/INR', val:'WLD_FX_USDINR', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_MACRO_IN_PMI', sub:'HSBC 制造业' }, cpi:{ val:'WLD_MACRO_IN_CPI', sub:'MOSPI CPI' }, unemp:{ val:'WLD_MACRO_IN_UNEMP', sub:'PLFS 失业率' } } },
     ],
   },
   {
@@ -1580,13 +1594,17 @@ const WORLD_STAGE_CONFIGS = [
     subtitle: '全球需求终点 + 美元利率总锚与避险资金中枢',
     countries: [
       { code:'US', emoji:'🇺🇸', name:'美国', role:'全球终极消费 + 美元与无风险利率总锚', link:'/',
-        eq:{ label:'S&P 500', yahoo:'^GSPC' }, bond:{ label:'美债 10Y', fred:'DGS10' }, bond2y:{ label:'美债 2Y', fred:'DGS2' }, fx:{ label:'美元指数', pair:'DXY', yahoo:'DX-Y.NYB', mode:'fx_direct' } },
+        eq:{ label:'S&P 500', yahoo:'^GSPC' }, bond:{ label:'美债 10Y', fred:'DGS10' }, bond2y:{ label:'美债 2Y', fred:'DGS2' }, fx:{ label:'美元指数', pair:'DXY', yahoo:'DX-Y.NYB', mode:'fx_direct' },
+        macro:{ pmi:{ val:'WLD_REAL_US_PMI', sub:'ISM 制造业' }, cpi:{ fredYoy:'CPIAUCSL', chartKey:'wldyoy:CPIAUCSL', sub:'BLS 官方 CPI' }, unemp:{ fred:'UNRATE', sub:'BLS 官方失业率' } } },
       { code:'EU', emoji:'🇪🇺', name:'欧元区', role:'欧洲消费中心（债看法债 OAT 财政压力）',
-        eq:{ label:'STOXX 600', yahoo:'^STOXX' }, bond:{ label:'法债 10Y', val:'WLD_BOND_FR' }, fx:{ label:'欧元', pair:'EUR/USD', val:'WLD_FX_EURUSD', mode:'fx_direct' } },
+        eq:{ label:'STOXX 600', yahoo:'^STOXX' }, bond:{ label:'法债 10Y', val:'WLD_BOND_FR' }, fx:{ label:'欧元', pair:'EUR/USD', val:'WLD_FX_EURUSD', mode:'fx_direct' },
+        macro:{ pmi:{ val:'WLD_REAL_EU_PMI', sub:'HCOB 制造业' }, cpi:{ val:'WLD_MACRO_EU_CPI', sub:'Eurostat CPI' }, unemp:{ val:'WLD_MACRO_EU_UNEMP', sub:'Eurostat 失业率' } } },
       { code:'UK', emoji:'🇬🇧', name:'英国', role:'全球离岸金融中心 + 英债财政警报器',
-        eq:{ label:'FTSE 100', val:'WLD_EQ_UK' }, bond:{ label:'英债 10Y', val:'WLD_BOND_UK' }, bond2y:{ label:'英债 2Y', val:'WLD_BOND2Y_UK' }, fx:{ label:'英镑', pair:'GBP/USD', val:'WLD_FX_GBPUSD', mode:'fx_direct' } },
+        eq:{ label:'FTSE 100', val:'WLD_EQ_UK' }, bond:{ label:'英债 10Y', val:'WLD_BOND_UK' }, bond2y:{ label:'英债 2Y', val:'WLD_BOND2Y_UK' }, fx:{ label:'英镑', pair:'GBP/USD', val:'WLD_FX_GBPUSD', mode:'fx_direct' },
+        macro:{ pmi:{ val:'WLD_MACRO_UK_PMI', sub:'S&P Global' }, cpi:{ val:'WLD_MACRO_UK_CPI', sub:'ONS CPI' }, unemp:{ val:'WLD_MACRO_UK_UNEMP', sub:'ONS 失业率' } } },
       { code:'CH', emoji:'🇨🇭', name:'瑞士', role:'全球避险瑞郎 + 顶级高端制造出口',
-        eq:{ label:'SMI 指数', val:'WLD_EQ_CH' }, bond:{ label:'瑞债 10Y', val:'WLD_BOND_CH' }, fx:{ label:'瑞郎', pair:'USD/CHF', val:'WLD_FX_USDCHF', mode:'fx_indirect' } },
+        eq:{ label:'SMI 指数', val:'WLD_EQ_CH' }, bond:{ label:'瑞债 10Y', val:'WLD_BOND_CH' }, fx:{ label:'瑞郎', pair:'USD/CHF', val:'WLD_FX_USDCHF', mode:'fx_indirect' },
+        macro:{ pmi:{ val:'WLD_MACRO_CH_PMI', sub:'procure.ch' }, cpi:{ val:'WLD_MACRO_CH_CPI', sub:'FSO 官方 CPI' }, unemp:{ val:'WLD_MACRO_CH_UNEMP', sub:'SECO 失业率' } } },
     ],
   },
 ];
@@ -1605,8 +1623,23 @@ const WORLD_SPREAD_SPECS = {
   uk_10_2:  { group:'curve', code:'UK', emoji:'🇬🇧', label:'英国 10Y−2Y', sub:'英债财政与通胀斜率', a:{ val:'WLD_BOND_UK' }, b:{ val:'WLD_BOND2Y_UK' } },
 };
 
+function computeFredYoYSeries(fid) {
+  const raw = store.fred[fid];
+  if (!raw || raw.length < 13) return null;
+  const out = [];
+  for (let i = 12; i < raw.length; i++) {
+    const prev = raw[i - 12][1];
+    const cur = raw[i][1];
+    if (prev && prev > 0 && cur != null) {
+      out.push([raw[i][0], +((cur / prev - 1) * 100).toFixed(2)]);
+    }
+  }
+  return out.length >= 2 ? out : null;
+}
+
 function getWorldSeries(spec) {
   if (!spec) return null;
+  if (spec.fredYoy) return computeFredYoYSeries(spec.fredYoy);
   if (spec.yahoo) return store.yahoo[spec.yahoo] || null;
   if (spec.fred) return store.fred[spec.fred] || null;
   if (spec.val) return store.valuation[spec.val] || null;
@@ -3570,6 +3603,9 @@ const server = http.createServer(async (req, res) => {
       const fid = key.slice(6);
       const raw = store.fred[fid] || null;
       data = raw ? raw.map(([d, v]) => [d, +(v * 100).toFixed(1)]) : null;
+    } else if (key.startsWith('wldyoy:')) {
+      const fid = key.slice(7);
+      data = computeFredYoYSeries(fid);
     } else {
       const y = store.yahoo[key];
       const f = store.fred[key];
@@ -4233,7 +4269,39 @@ const server = http.createServer(async (req, res) => {
     const us2yVals = store.fred['DGS2'];
     const us2yCur = us2yVals && us2yVals.length ? us2yVals[us2yVals.length - 1][1] : null;
 
-    // 1. 4-Stage × 18-Country Matrix (with exact daily USD-denominated equity + 2Y bond + 10Y-2Y curve)
+    const buildMacroPoint = (spec, dec = 1) => {
+      if (!spec) return null;
+      const vals = getWorldSeries(spec);
+      const ck = chartKeyOf(spec);
+      if (!vals || !vals.length) {
+        return { value: null, prevValue: null, delta: null, date: null, sub: spec.sub || '', freq: spec.freq || '月频', chartKey: ck, points: 0 };
+      }
+      const last = vals[vals.length - 1];
+      const lastTs = Date.parse(last[0] + 'T00:00:00Z');
+      let prev = vals.length >= 2 ? vals[vals.length - 2] : null;
+      // Skip same-month flash/final duplicate (< 15 days gap) when finding prior month's print
+      for (let i = vals.length - 2; i >= 0; i--) {
+        const gap = (lastTs - Date.parse(vals[i][0] + 'T00:00:00Z')) / 86400000;
+        if (gap >= 15) { prev = vals[i]; break; }
+      }
+      const val = +Number(last[1]).toFixed(dec);
+      const prevVal = prev != null ? +Number(prev[1]).toFixed(dec) : null;
+      const delta = prevVal != null ? +(val - prevVal).toFixed(dec) : null;
+      return {
+        value: val,
+        prevValue: prevVal,
+        delta,
+        date: last[0],
+        prevDate: prev ? prev[0] : null,
+        sub: spec.sub || '',
+        freq: spec.freq || '月频',
+        chartKey: ck,
+        points: vals.length,
+        firstDate: vals[0][0],
+      };
+    };
+
+    // 1. 4-Stage × 18-Country Matrix (with exact daily USD-denominated equity + 2Y bond + 10Y-2Y curve + PMI/CPI/Unemployment)
     const stages = WORLD_STAGE_CONFIGS.map(st => {
       const countries = st.countries.map(c => {
         const equity = buildMetricPack(c.eq, 'eq');
@@ -4258,9 +4326,14 @@ const server = http.createServer(async (req, res) => {
         }
 
         const fx = buildMetricPack(c.fx, c.fx.mode);
+        const macro = {
+          pmi:   buildMacroPoint(c.macro?.pmi, 1),
+          cpi:   buildMacroPoint(c.macro?.cpi, 2),
+          unemp: buildMacroPoint(c.macro?.unemp, 2),
+        };
         return {
           code: c.code, emoji: c.emoji, name: c.name, role: c.role, link: c.link || null,
-          equity, equityUsd, bond, bond2y, curve10_2Bp, curveChartKey, fx,
+          equity, equityUsd, bond, bond2y, curve10_2Bp, curveChartKey, fx, macro,
         };
       });
       return { id: st.id, title: st.title, shortTitle: st.shortTitle, subtitle: st.subtitle, countries };

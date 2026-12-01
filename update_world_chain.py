@@ -116,17 +116,72 @@ INVESTING_SERIES = [
     ("WLD_FX_USDCHF", "4",    "https://www.investing.com/currencies/usd-chf-historical-data", "USD/CHF"),
 ]
 
-# Verified Investing.com Economic Event JSON Charts (Physical Supply-Chain Hard Data)
+# Verified Investing.com Economic Event JSON Charts (Physical Supply-Chain + 18-Country PMI / CPI YoY / Unemployment)
 INVESTING_ECON_EVENTS = [
-    ("WLD_REAL_KR_EXP",  "1316", "South Korea Exports YoY (%)",             "%"),
-    ("WLD_REAL_TW_ORD",  "1317", "Taiwan Export Orders YoY (%)",            "%"),
-    ("WLD_REAL_JP_MACH", "1003", "Japan Core Machinery Orders YoY (%)",     "%"),
-    ("WLD_REAL_CN_EXP",  "595",  "China Exports YoY (%)",                   "%"),
-    ("WLD_REAL_CN_PMI",  "594",  "China Official NBS Manufacturing PMI",    "pt"),
-    ("WLD_REAL_KR_PMI",  "785",  "South Korea Manufacturing PMI",           "pt"),
-    ("WLD_REAL_US_PMI",  "173",  "US ISM Manufacturing PMI",                "pt"),
-    ("WLD_REAL_US_NO",   "1483", "US ISM Manufacturing New Orders",         "pt"),
-    ("WLD_REAL_EU_PMI",  "201",  "Eurozone Manufacturing PMI",              "pt"),
+    # Physical Trade & Orders
+    ("WLD_REAL_KR_EXP",     "1316", "South Korea Exports YoY (%)",             "%"),
+    ("WLD_REAL_TW_ORD",     "1317", "Taiwan Export Orders YoY (%)",            "%"),
+    ("WLD_REAL_JP_MACH",    "1003", "Japan Core Machinery Orders YoY (%)",     "%"),
+    ("WLD_REAL_CN_EXP",     "595",  "China Exports YoY (%)",                   "%"),
+    ("WLD_REAL_US_NO",      "1483", "US ISM Manufacturing New Orders",         "pt"),
+    # 18-Country Manufacturing PMIs (17/18; Chile has no official S&P Global Mfg PMI)
+    ("WLD_MACRO_AU_PMI",    "1838", "Australia S&P Global Manufacturing PMI",  "pt"),
+    ("WLD_MACRO_BR_PMI",    "1476", "Brazil S&P Global Manufacturing PMI",     "pt"),
+    ("WLD_MACRO_CA_PMI",    "1029", "Canada S&P Global Manufacturing PMI",     "pt"),
+    ("WLD_MACRO_ID_PMI",    "1096", "Indonesia S&P Global Manufacturing PMI",  "pt"),
+    ("WLD_MACRO_SA_PMI",    "1636", "Saudi Arabia Riyad Bank Non-Oil PMI",     "pt"),
+    ("WLD_MACRO_TW_PMI",    "1121", "Taiwan S&P Global Manufacturing PMI",     "pt"),
+    ("WLD_REAL_KR_PMI",     "785",  "South Korea S&P Global Manufacturing PMI","pt"),
+    ("WLD_MACRO_JP_PMI",    "202",  "Japan S&P Global Manufacturing PMI",      "pt"),
+    ("WLD_MACRO_DE_PMI",    "136",  "Germany HCOB Manufacturing PMI",          "pt"),
+    ("WLD_REAL_CN_PMI",     "594",  "China Official NBS Manufacturing PMI",    "pt"),
+    ("WLD_MACRO_MX_PMI",    "1303", "Mexico S&P Global Manufacturing PMI",     "pt"),
+    ("WLD_MACRO_VN_PMI",    "1855", "Vietnam S&P Global Manufacturing PMI",    "pt"),
+    ("WLD_MACRO_IN_PMI",    "754",  "India HSBC Manufacturing PMI",            "pt"),
+    ("WLD_REAL_US_PMI",     "173",  "US ISM Manufacturing PMI",                "pt"),
+    ("WLD_REAL_EU_PMI",     "201",  "Eurozone HCOB Manufacturing PMI",         "pt"),
+    ("WLD_MACRO_UK_PMI",    "204",  "UK S&P Global Manufacturing PMI",         "pt"),
+    ("WLD_MACRO_CH_PMI",    "278",  "Switzerland procure.ch Manufacturing PMI","pt"),
+    # 18-Country Headline CPI Inflation YoY (%) (US uses local FRED CPIAUCSL YoY; CL uses TE)
+    ("WLD_MACRO_AU_CPI",    "2215", "Australia ABS Monthly CPI YoY (%)",       "%"),
+    ("WLD_MACRO_BR_CPI",    "410",  "Brazil IBGE IPCA CPI YoY (%)",            "%"),
+    ("WLD_MACRO_CA_CPI",    "741",  "Canada StatCan CPI YoY (%)",              "%"),
+    ("WLD_MACRO_ID_CPI",    "778",  "Indonesia BPS CPI YoY (%)",               "%"),
+    ("WLD_MACRO_SA_CPI",    "1631", "Saudi Arabia GASTAT CPI YoY (%)",         "%"),
+    ("WLD_MACRO_TW_CPI",    "538",  "Taiwan DGBAS CPI YoY (%)",                "%"),
+    ("WLD_MACRO_KR_CPI",    "467",  "South Korea KOSTAT CPI YoY (%)",          "%"),
+    ("WLD_MACRO_JP_CPI",    "992",  "Japan National CPI YoY (%)",              "%"),
+    ("WLD_MACRO_DE_CPI",    "737",  "Germany Destatis CPI YoY (%)",            "%"),
+    ("WLD_MACRO_CN_CPI",    "459",  "China NBS CPI YoY (%)",                   "%"),
+    ("WLD_MACRO_MX_CPI",    "417",  "Mexico INEGI CPI YoY (%)",                "%"),
+    ("WLD_MACRO_VN_CPI",    "1851", "Vietnam GSO CPI YoY (%)",                 "%"),
+    ("WLD_MACRO_IN_CPI",    "973",  "India MOSPI CPI YoY (%)",                 "%"),
+    ("WLD_MACRO_EU_CPI",    "68",   "Eurozone Eurostat CPI YoY (%)",           "%"),
+    ("WLD_MACRO_UK_CPI",    "67",   "UK ONS CPI YoY (%)",                      "%"),
+    ("WLD_MACRO_CH_CPI",    "956",  "Switzerland FSO CPI YoY (%)",             "%"),
+    # 18-Country Unemployment Rate (%) (US uses local FRED UNRATE; ID/SA/VN/IN use TE)
+    ("WLD_MACRO_AU_UNEMP",  "302",  "Australia ABS Unemployment Rate (%)",     "%"),
+    ("WLD_MACRO_BR_UNEMP",  "411",  "Brazil IBGE PNAD Unemployment Rate (%)",  "%"),
+    ("WLD_MACRO_CL_UNEMP",  "488",  "Chile INE Unemployment Rate (%)",         "%"),
+    ("WLD_MACRO_CA_UNEMP",  "301",  "Canada StatCan Unemployment Rate (%)",    "%"),
+    ("WLD_MACRO_TW_UNEMP",  "799",  "Taiwan DGBAS Unemployment Rate (%)",      "%"),
+    ("WLD_MACRO_KR_UNEMP",  "469",  "South Korea KOSTAT Unemployment Rate (%)","%"),
+    ("WLD_MACRO_JP_UNEMP",  "298",  "Japan MIC Unemployment Rate (%)",         "%"),
+    ("WLD_MACRO_DE_UNEMP",  "142",  "Germany BA Unemployment Rate (%)",        "%"),
+    ("WLD_MACRO_CN_UNEMP",  "1793", "China NBS Urban Unemployment Rate (%)",   "%"),
+    ("WLD_MACRO_MX_UNEMP",  "418",  "Mexico INEGI Unemployment Rate (%)",      "%"),
+    ("WLD_MACRO_EU_UNEMP",  "299",  "Eurozone Eurostat Unemployment Rate (%)", "%"),
+    ("WLD_MACRO_UK_UNEMP",  "297",  "UK ONS Unemployment Rate (%)",            "%"),
+    ("WLD_MACRO_CH_UNEMP",  "959",  "Switzerland SECO Unemployment Rate (%)",  "%"),
+]
+
+# 5 Monthly/Quarterly/Semi-Annual Macro Series Not Carried on Investing CDN (fetched from TradingEconomics Highcharts only when stale > 25d)
+TE_MACRO_SERIES = [
+    ("WLD_MACRO_CL_CPI",   "https://tradingeconomics.com/chile/inflation-cpi",           "Chile INE CPI YoY (%)",                        "%", 25),
+    ("WLD_MACRO_ID_UNEMP", "https://tradingeconomics.com/indonesia/unemployment-rate",   "Indonesia BPS Unemployment Rate (%, Semi-Annual)", "%", 60),
+    ("WLD_MACRO_SA_UNEMP", "https://tradingeconomics.com/saudi-arabia/unemployment-rate","Saudi Arabia GASTAT Unemployment Rate (%, Quarterly)","%", 45),
+    ("WLD_MACRO_VN_UNEMP", "https://tradingeconomics.com/vietnam/unemployment-rate",     "Vietnam GSO Unemployment Rate (%, Quarterly)", "%", 45),
+    ("WLD_MACRO_IN_UNEMP", "https://tradingeconomics.com/india/unemployment-rate",       "India MOSPI PLFS Unemployment Rate (%)",       "%", 25),
 ]
 
 # FRED EM Credit Spread Series (converted to bp * 100 on save so units match CDS/spread panels!)
@@ -598,9 +653,102 @@ def update_us_treasury_official():
     return out
 
 
+def update_te_macro_series():
+    """Fetch 5 official EM macro series (CL CPI, ID/SA/VN/IN Unemp) from TradingEconomics Highcharts only when missing or stale."""
+    out = {}
+    need = []
+    today = datetime.now(timezone.utc).date()
+    for fid, url, desc, unit, refresh_days in TE_MACRO_SERIES:
+        by_date = load_series(fid)
+        if len(by_date) >= 8:
+            last_dt = datetime.strptime(max(by_date.keys()), "%Y-%m-%d").date()
+            # Check file mtime too so quarterly/semi-annual series don't re-open Chrome daily once checked within 7d
+            fp = os.path.join(VAL_DIR, f"{fid}.json")
+            mtime_age = (time.time() - os.path.getmtime(fp)) / 86400.0 if os.path.exists(fp) else 999
+            if (today - last_dt).days <= refresh_days or mtime_age < 7.0:
+                vals = sorted(by_date.items())
+                out[fid] = {
+                    "ok": True, "points": len(vals), "added": 0,
+                    "firstDate": vals[0][0], "lastDate": vals[-1][0], "lastValue": vals[-1][1],
+                }
+                continue
+        need.append((fid, url, desc, unit, by_date))
+
+    if not need:
+        return out
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as e:
+        for fid, _, _, _, by_date in need:
+            out[fid] = {"ok": bool(by_date), "error": f"playwright_unavailable:{e}", "points": len(by_date)}
+        return out
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(channel="chrome", headless=True)
+            ctx = browser.new_context(user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+            page = ctx.new_page()
+            for fid, url, desc, unit, by_date in need:
+                try:
+                    page.goto(url, wait_until="domcontentloaded", timeout=22000)
+                    page.wait_for_timeout(3000)
+                    # Try clicking '10Y' or 'MAX' chart span button for full multi-year history!
+                    for lbl in ["10Y", "MAX", "5Y"]:
+                        btn = page.locator(f"a:has-text('{lbl}'), button:has-text('{lbl}')").first
+                        if btn.count() and btn.is_visible():
+                            try:
+                                btn.click(timeout=1500)
+                                page.wait_for_timeout(2200)
+                                break
+                            except Exception:
+                                pass
+                    pts = page.evaluate("""() => {
+                        if (!window.Highcharts || !window.Highcharts.charts) return [];
+                        const ch = window.Highcharts.charts.find(c => c && c.series && c.series.length && c.series[0].data && c.series[0].data.length);
+                        if (!ch) return [];
+                        const raw = ch.series[0].options.data || ch.series[0].data.map(p => ({x:p.x, y:p.y}));
+                        return raw.map(pt => {
+                            if (Array.isArray(pt)) return [pt[0], pt[1]];
+                            return [pt.date || pt.x, pt.y];
+                        });
+                    }""")
+                    added = 0
+                    for x, y in pts:
+                        if x is None or y is None:
+                            continue
+                        try:
+                            if isinstance(x, str) and len(x) >= 10 and x[4] == "-":
+                                dt_s = x[:10]
+                            else:
+                                dt_s = datetime.fromtimestamp(float(x) / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
+                            val = float(y)
+                            if dt_s not in by_date:
+                                added += 1
+                            by_date[dt_s] = val
+                        except Exception:
+                            continue
+                    if by_date:
+                        vals = save_series(fid, by_date, {"source": f"TradingEconomics ({url})", "description": desc, "unit": unit})
+                        out[fid] = {
+                            "ok": True, "points": len(vals), "added": added,
+                            "firstDate": vals[0][0], "lastDate": vals[-1][0], "lastValue": vals[-1][1],
+                        }
+                    else:
+                        out[fid] = {"ok": False, "error": "no_te_points"}
+                except Exception as e:
+                    out[fid] = {"ok": bool(by_date), "error": str(e), "points": len(by_date)}
+            browser.close()
+    except Exception as e:
+        for fid, _, _, _, by_date in need:
+            if fid not in out:
+                out[fid] = {"ok": bool(by_date), "error": str(e), "points": len(by_date)}
+    return out
+
+
 def main():
     results = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         for fid, res in ex.map(update_one_investing, INVESTING_SERIES):
             results[fid] = res
         for fid, res in ex.map(update_one_econ_event, INVESTING_ECON_EVENTS):
@@ -608,10 +756,11 @@ def main():
     results["WLD_BOND_SA"] = update_saudi_bond()
     results["WLD_REAL_WCI"] = update_drewry_wci()
     results.update(update_fred_em_oas())
+    results.update(update_te_macro_series())
     treasury_res = update_us_treasury_official()
 
     ok_cnt = sum(1 for v in results.values() if v.get("ok"))
-    out = {"ok": ok_cnt >= 55, "okCount": ok_cnt, "total": len(results), "series": results, "treasury": treasury_res}
+    out = {"ok": ok_cnt >= 90, "okCount": ok_cnt, "total": len(results), "series": results, "treasury": treasury_res}
     print(json.dumps(out))
 
 
