@@ -11,10 +11,8 @@
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     :root {
       --bg: #f4f3ee;
-      --surface: #fafaf7;
       --card: #ffffff;
       --slate: #152a32;
-      --slate-2: #1f3b46;
       --row-hover: #f5f9f8;
       --row-sel: #f0fdfa;
       --text: #152a32;
@@ -39,79 +37,132 @@
 
     #errBanner { display:none; background:#fef2f2; color:#991b1b; border-bottom:2px solid #fecaca; padding:10px 24px; font-size:13px; font-weight:600; }
 
-    /* EDITORIAL DEEP-SLATE MASTHEAD */
-    .masthead { position:sticky; top:0; z-index:100; background:var(--slate); color:#fff; border-bottom:1px solid rgba(255,255,255,0.08); box-shadow:0 4px 16px rgba(15,23,42,0.12); }
-    .mh-inner { max-width:1440px; margin:0 auto; padding:12px 26px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
-    .mh-left { display:flex; flex-direction:column; gap:2px; }
-    .mh-kicker { font-size:11px; color:#94b3bd; font-weight:600; letter-spacing:.4px; }
-    .mh-title { font-size:20px; font-weight:800; letter-spacing:-0.3px; color:#ffffff; line-height:1.2; }
-    .mh-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-    .mh-meta { font-family:var(--mono); font-size:11.5px; color:#cbd8dc; white-space:nowrap; }
+    /* BAND 0: COMPACT EDITORIAL MASTHEAD */
+    .masthead { position:sticky; top:0; z-index:100; background:var(--slate); color:#fff; border-bottom:1px solid rgba(255,255,255,0.08); box-shadow:0 3px 14px rgba(15,23,42,0.12); }
+    .mh-inner { max-width:1440px; margin:0 auto; padding:9px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .mh-left { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+    .mh-title { font-size:18px; font-weight:800; letter-spacing:-0.3px; color:#fff; }
+    .mh-kicker { font-size:11.5px; color:#94b3bd; font-weight:600; }
+    .mh-right { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+    .mh-meta { font-family:var(--mono); font-size:11px; color:#cbd8dc; white-space:nowrap; }
     .mh-meta .countdown { color:#5eead4; font-weight:700; }
 
-    .tf-group { display:inline-flex; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.12); border-radius:9px; padding:3px; gap:2px; }
-    .tf-btn { border:none; background:transparent; padding:5px 11px; border-radius:6px; font-size:11.5px; font-weight:700; color:#cbd8dc; cursor:pointer; font-family:var(--mono); transition:.14s; white-space:nowrap; }
+    .tf-group { display:inline-flex; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:2px; gap:2px; }
+    .tf-btn { border:none; background:transparent; padding:4px 10px; border-radius:6px; font-size:11.5px; font-weight:700; color:#cbd8dc; cursor:pointer; font-family:var(--mono); transition:.14s; white-space:nowrap; }
     .tf-btn:hover { color:#fff; background:rgba(255,255,255,0.10); }
     .tf-btn.active { background:#ffffff; color:var(--slate); box-shadow:0 1px 4px rgba(0,0,0,0.18); }
 
-    .nav-btn { padding:6px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.20); background:rgba(255,255,255,0.07); color:#eef5f7; cursor:pointer; font-size:12px; font-weight:600; font-family:var(--font); transition:.14s; text-decoration:none; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
-    .nav-btn:hover { background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.38); color:#fff; transform:translateY(-1px); }
+    .nav-btn { padding:5px 11px; border-radius:7px; border:1px solid rgba(255,255,255,0.20); background:rgba(255,255,255,0.07); color:#eef5f7; cursor:pointer; font-size:11.5px; font-weight:600; font-family:var(--font); transition:.14s; text-decoration:none; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+    .nav-btn:hover { background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.38); color:#fff; }
     .nav-btn.primary { background:#0f766e; border-color:#14b8a6; color:#fff; }
-    .nav-btn.primary:hover { background:#0d9488; border-color:#2dd4bf; }
+    .nav-btn.primary:hover { background:#0d9488; }
 
-    /* TOP SUMMARY BAND (VERDICT + 1-LINE RISK + FRESH TICKER) */
-    .summary-band { background:#ffffff; border-bottom:1px solid var(--border); }
-    .summary-inner { max-width:1440px; margin:0 auto; padding:14px 26px 13px; }
-    .hero-title { font-size:17px; font-weight:800; color:#13232a; line-height:1.4; letter-spacing:-0.2px; }
+    /* BAND 1 + BAND 2: COMPACT TOP STATUS STRIP + 1-LINE VERDICT */
+    .top-band { background:#ffffff; border-bottom:1px solid var(--border); }
+    .top-inner { max-width:1440px; margin:0 auto; padding:10px 24px 11px; display:flex; flex-direction:column; gap:9px; }
 
-    /* COMPACT 1-LINE RECENT RISK & RATES STRIP */
-    .recent-strip { margin-top:9px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:8px 14px; border-radius:10px; border:1px solid transparent; font-size:12.5px; }
-    .recent-strip.lv-calm        { background:#f0fdfa; border-color:#99f6e4; color:#115e59; }
-    .recent-strip.lv-equity_only { background:#eff6ff; border-color:#bfdbfe; color:#1e40af; }
-    .recent-strip.lv-warn        { background:#fff9eb; border-color:#f7dfa3; color:#854d0e; }
-    .recent-strip.lv-crisis      { background:#fff1f2; border-color:#fecdd3; color:#9f1239; }
-    .recent-msg { font-weight:700; line-height:1.45; }
-    .recent-link { color:inherit; text-decoration:none; border-bottom:1px dashed currentColor; cursor:pointer; }
-    .recent-link:hover { opacity:.82; }
-    .recent-actions { display:inline-flex; align-items:center; gap:7px; flex-wrap:wrap; }
-    .strip-btn { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:700; padding:4px 11px; border-radius:999px; background:rgba(255,255,255,0.92); border:1px solid rgba(21,42,50,0.16); color:var(--text); cursor:pointer; font-family:var(--font); transition:.14s; white-space:nowrap; }
-    .strip-btn:hover { background:#fff; border-color:var(--accent); color:var(--accent-dark); }
-    .strip-btn.open { background:var(--slate); border-color:var(--slate); color:#fff; }
+    .status-strip { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; }
+    .st-chip { background:#fafaf8; border:1px solid #e6e7e1; border-radius:10px; padding:7px 11px; cursor:pointer; transition:.14s; display:flex; flex-direction:column; justify-content:center; gap:2px; min-width:0; }
+    .st-chip:hover { border-color:var(--accent); background:#f5faf9; transform:translateY(-1px); }
+    .st-chip.open { border-color:var(--slate); background:#f0fdfa; box-shadow:0 0 0 1px var(--slate); }
+    .st-chip.lv-warn { background:#fffbeb; border-color:#f3d284; }
+    .st-chip.lv-warn:hover { border-color:#d97706; background:#fef6d8; }
+    .st-chip.lv-danger { background:#fff5f5; border-color:#fca5a5; }
+    .st-chip.lv-danger:hover { border-color:#dc2626; background:#feecec; }
+    .st-top { display:flex; align-items:baseline; justify-content:space-between; gap:6px; white-space:nowrap; }
+    .st-lbl { font-size:11px; font-weight:700; color:#546970; overflow:hidden; text-overflow:ellipsis; }
+    .st-val { font-family:var(--mono); font-size:13px; font-weight:800; color:var(--slate); }
+    .st-sub { font-family:var(--mono); font-size:10.5px; color:#6b7f86; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; justify-content:space-between; gap:4px; }
+    .st-caret { font-family:var(--font); font-size:10px; font-weight:800; color:var(--slate); opacity:.72; }
 
-    .drawer-body { display:none; margin-top:10px; border:1px solid var(--border); border-radius:12px; background:#fafaf8; overflow:hidden; }
+    /* EXPANDABLE DRAWERS (CREDIT 8-GRID & RATES 2Y/CURVES) */
+    .drawer-body { display:none; border:1px solid var(--border); border-radius:11px; background:#fafaf8; overflow:hidden; }
     .drawer-body.open { display:block; }
+    .drawer-hd { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:#f2f4f2; border-bottom:1px solid #e4e6e2; font-size:11.5px; font-weight:800; color:var(--slate); }
+    .drawer-close { border:1px solid #d5dbd8; background:#fff; color:var(--text2); border-radius:6px; padding:2px 9px; font-size:11px; font-weight:700; cursor:pointer; }
+    .drawer-close:hover { border-color:var(--slate); color:var(--slate); }
 
-    /* LIVE MACRO RELEASE TICKER */
-    .ticker-line { margin-top:8px; display:flex; align-items:center; gap:10px; padding:6px 12px; border-radius:8px; background:#f1f5f4; font-size:11.5px; color:#334850; overflow-x:auto; white-space:nowrap; }
-    .tk-badge { background:var(--slate); color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:5px; flex-shrink:0; letter-spacing:.2px; }
-    .tk-list { display:inline-flex; align-items:center; gap:6px; flex-wrap:nowrap; }
-    .tk-item { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:6px; cursor:pointer; transition:background .12s; }
-    .tk-item:hover { background:#e2ecea; color:var(--slate); }
-    .tk-prev { color:#6f858d; font-family:var(--mono); font-size:10.5px; }
-    .tk-sep { color:#b8c7cc; user-select:none; }
+    .verdict-row { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .hero-title { font-size:15.5px; font-weight:800; color:#13232a; line-height:1.35; letter-spacing:-0.2px; }
+    .verdict-fn { font-size:11px; color:var(--text3); white-space:nowrap; }
 
-    /* MAIN CONTENT AREA */
-    .main { max-width:1440px; margin:0 auto; padding:18px 26px 40px; display:flex; flex-direction:column; gap:18px; }
+    /* MAIN PURE-DATA AREA */
+    .main { max-width:1440px; margin:0 auto; padding:14px 24px 36px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
 
-    /* FLOATING CARDS & HERO 58/42 SPLIT */
-    .hero-grid { display:grid; grid-template-columns:1.38fr 1fr; gap:16px; align-items:stretch; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column; }
-    .card-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:13px 18px; border-bottom:1px solid #ecece6; }
-    .card-head h2 { font-size:14.5px; font-weight:800; color:var(--slate); display:flex; align-items:center; gap:7px; }
-    .card-head-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-    .card-note { font-size:11.5px; color:var(--text3); }
-    .subtle-btn { border:1px solid #dfe3e0; background:#fff; color:var(--text2); font-size:11px; font-weight:700; padding:3px 9px; border-radius:7px; cursor:pointer; font-family:var(--font); transition:.14s; white-space:nowrap; }
-    .subtle-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
-    .subtle-btn.active { background:var(--slate); border-color:var(--slate); color:#fff; }
+    /* CREDIT STRESS INSIDE DRAWER */
+    .stress-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:12px 14px; }
+    .stress-box { background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px 12px; cursor:pointer; transition:.15s; display:flex; flex-direction:column; justify-content:space-between; gap:4px; }
+    .stress-box:hover { border-color:var(--accent); transform:translateY(-1px); box-shadow:0 5px 14px rgba(15,118,110,0.08); }
+    .stress-box.lv-warn { border-color:#f5d078; background:#fffdf6; }
+    .stress-box.lv-danger { border-color:#fca5a5; background:#fff6f6; }
+    .sb-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .sb-lbl { font-size:11.5px; font-weight:700; color:var(--text); }
+    .sb-dot { font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:999px; white-space:nowrap; }
+    .dot-ok { background:#f0fdfa; color:#0f766e; }
+    .dot-warn { background:#fef3c7; color:#92400e; }
+    .dot-danger { background:#fee2e2; color:#b91c1c; }
+    .sb-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+    .sb-val { font-family:var(--mono); font-size:16px; font-weight:800; color:var(--text); }
+    .sb-chg { font-family:var(--mono); font-size:11px; }
+    .sb-sub { font-size:10.5px; color:var(--text2); line-height:1.35; }
+    .sb-meta { font-family:var(--mono); font-size:9.5px; color:var(--text3); display:flex; justify-content:space-between; }
 
-    /* TABLES */
+    /* CARRY SPREADS & 10Y-2Y CURVES INSIDE DRAWER */
+    .carry-split { display:grid; grid-template-columns:1fr 1.15fr; }
+    .carry-col { padding:12px 16px; }
+    .carry-col:first-child { border-right:1px solid var(--border); }
+    .sub-hd { font-size:11.5px; font-weight:800; color:var(--slate); margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; }
+    .sub-hd span { font-size:10.5px; font-weight:500; color:var(--text3); }
+    .carry-list { display:flex; flex-direction:column; gap:6px; }
+    .carry-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 11px; background:#fff; border:1px solid var(--border); border-radius:9px; cursor:pointer; transition:.14s; }
+    .carry-row:hover { border-color:var(--accent); background:var(--row-hover); }
+    .cr-name { font-size:12px; font-weight:700; color:var(--text); }
+    .cr-sub { font-size:10px; color:var(--text2); font-family:var(--mono); margin-top:1px; }
+    .cr-right { text-align:right; font-family:var(--mono); }
+    .cr-val { font-size:13.5px; font-weight:800; color:var(--text); }
+    .cr-chg { font-size:10px; margin-top:1px; }
+    .curve-state { display:inline-block; font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:999px; margin-left:5px; font-family:var(--font); }
+    .cs-inv { background:#fee2e2; color:#b91c1c; }
+    .cs-flat { background:#fef3c7; color:#92400e; }
+    .cs-norm { background:#f0fdfa; color:#0f766e; }
+    .cs-steep { background:#fffbeb; color:#b45309; }
+
+    /* MATRIX HEADER BAR (4 TABS + MOVERS TOGGLE + 4-GROUP COLLAPSE + PILLS) */
+    .tab-hd { padding:10px 16px; border-bottom:1px solid #ecece6; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#fff; }
+    .tabs { display:inline-flex; background:#f0f2f0; padding:3px; border-radius:9px; gap:2px; flex-wrap:wrap; }
+    .tab-btn { border:none; background:transparent; padding:5px 12px; border-radius:7px; font-size:12px; font-weight:700; color:#5a6e75; cursor:pointer; font-family:var(--font); transition:.14s; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; }
+    .tab-btn:hover { color:var(--slate); }
+    .tab-btn.active { background:#fff; color:var(--slate); box-shadow:0 1px 3px rgba(15,23,42,0.09); }
+    .tab-badge { font-family:var(--mono); font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; background:#0f766e; color:#fff; }
+    .tab-badge.crit { background:#dc2626; }
+    .tab-badge.warn { background:#d97706; }
+
+    .ctrl-right { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .mover-btn { border:1px solid #d5dbd8; background:#fff; color:#334850; font-size:11.5px; font-weight:800; padding:4px 11px; border-radius:999px; cursor:pointer; font-family:var(--font); transition:.14s; white-space:nowrap; display:inline-flex; align-items:center; gap:4px; }
+    .mover-btn:hover { border-color:var(--warn); color:var(--warn); background:#fffbeb; }
+    .mover-btn.active { background:#b45309; border-color:#b45309; color:#fff; box-shadow:0 1px 4px rgba(180,83,9,0.28); }
+    .mover-btn.active:hover { background:#92400e; border-color:#92400e; color:#fff; }
+    .fold-btn { border:1px solid #dfe3e0; background:#fff; color:#4f6269; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; cursor:pointer; font-family:var(--font); transition:.14s; white-space:nowrap; }
+    .fold-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
+    .fold-btn.active { background:var(--slate); border-color:var(--slate); color:#fff; }
+    .ctrl-sep { width:1px; height:18px; background:#e2e6e3; }
+
+    .pills { display:flex; flex-wrap:wrap; gap:5px; }
+    .fp-btn { font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; border:1px solid #dfe3e0; color:#4f6269; background:#fff; cursor:pointer; font-family:var(--font); transition:.14s; white-space:nowrap; }
+    .fp-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
+    .fp-btn.active { background:var(--slate); color:#fff; border-color:var(--slate); }
+
+    /* TABLES + ZERO-AXIS DIVERGING BARS */
     .tbl-wrap { overflow-x:auto; }
-    .ed-table { width:100%; border-collapse:collapse; font-size:13px; }
-    .ed-table thead th { background:#fafaf8; padding:9px 14px; font-size:11px; font-weight:700; color:#647880; border-bottom:1px solid #ecece6; text-align:right; white-space:nowrap; }
-    .ed-table thead th:first-child { text-align:left; }
-    .ed-table tbody td { padding:11px 14px; border-bottom:1px solid var(--border-soft); text-align:right; vertical-align:middle; }
-    .ed-table tbody td:first-child { text-align:left; }
-    .ed-table tbody tr:last-child td { border-bottom:none; }
+    .mkt-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .mkt-table thead th { position:sticky; top:0; background:#fafaf8; padding:8.5px 16px; text-align:right; font-size:11px; font-weight:700; color:#647880; border-bottom:1px solid #e2e6e4; z-index:2; white-space:nowrap; }
+    .mkt-table thead th:first-child { text-align:left; }
+    .mkt-table tbody td { padding:9.5px 16px; border-bottom:1px solid var(--border-soft); vertical-align:middle; text-align:right; }
+    .mkt-table tbody td:first-child { text-align:left; }
+    .mkt-table tbody tr.data-row:hover td { background:var(--row-hover); }
+    .mkt-table tbody tr.data-row.expanded td { background:var(--row-sel); border-bottom-color:#99f6e4; }
+    .mkt-table tbody tr:last-child td { border-bottom:none; }
 
     .num { font-family:var(--mono); font-weight:700; white-space:nowrap; }
     .pos { color:var(--pos); font-weight:700; }
@@ -120,107 +171,32 @@
     .flat { color:#64748b; font-weight:600; }
     .na { color:var(--text3); font-style:italic; font-size:11.5px; font-family:var(--font); font-weight:500; }
 
-    /* DIVERGING INLINE BARS (NEVER FLEX DIRECTLY ON <td>!) */
     .bar-td { white-space:nowrap; }
     .bar-wrap { display:inline-flex; align-items:center; justify-content:flex-end; gap:7px; }
     .bar-val { min-width:56px; text-align:right; font-family:var(--mono); font-weight:700; }
-    .bar-val-s { min-width:52px; text-align:right; font-family:var(--mono); font-weight:700; font-size:12.5px; }
     .dbar { position:relative; display:inline-block; height:10px; background:#eff2f1; border-radius:3px; flex-shrink:0; }
     .dbar-axis { position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:#94a3b8; }
     .dbar-fill { position:absolute; top:1px; height:8px; border-radius:2px; }
 
-    /* LEFT HERO: 4-GROUP HORIZONTAL COMPARISON */
-    .cmp-row { cursor:pointer; transition:background .12s; }
-    .cmp-row:hover td { background:var(--row-hover); }
-    .cmp-row.active-grp td { background:var(--row-sel); }
-    .grp-cell { display:flex; align-items:center; gap:7px; flex-wrap:nowrap; white-space:nowrap; }
-    .grp-pill { font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+    /* PIVOT-STYLE STAGE GROUP HEADER ROW (MEDIAN ALIGNED DIRECTLY UNDER DATA COLUMNS!) */
+    .stage-group-row { cursor:pointer; transition:background .12s; }
+    .stage-group-row td { background:#f3f5f4 !important; border-top:1px solid #e2e6e4; border-bottom:1px solid #d9e0dd !important; padding:8.5px 16px !important; font-family:var(--mono); font-size:12.5px; }
+    .stage-group-row:hover td { background:#ebf0ee !important; }
+    .stage-group-row td:first-child { font-family:var(--font); }
+    .sg-left { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .sg-caret { display:inline-block; width:12px; font-size:11px; color:#5a7078; text-align:center; }
+    .grp-pill { font-size:11.5px; font-weight:800; padding:2.5px 9px; border-radius:999px; white-space:nowrap; }
     .grp-chips    { background:#ede9fe; color:#5b21b6; }
     .grp-demand   { background:#e0f2fe; color:#075985; }
     .grp-upstream { background:#fef3c7; color:#92400e; }
     .grp-factory  { background:#dcfce7; color:#166534; }
     .lead-pill { font-size:9.5px; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--pos); color:#fff; }
-    .grp-flags { font-size:11.5px; letter-spacing:1px; }
-    .fn-m { color:#94a3b8; font-size:10px; margin-left:2px; font-weight:700; }
-    .cmp-mean-row td { background:#fafaf8 !important; padding:7px 14px !important; font-size:11.5px !important; color:var(--text2); border-bottom:1px solid #ecece6 !important; font-family:var(--mono); }
-    .cmp-mean-row td:first-child { font-family:var(--font); padding-left:26px !important; }
+    .sg-cnt { font-size:11px; color:#6d8289; font-weight:600; font-family:var(--mono); }
+    .sg-outlier { font-size:10.5px; font-weight:600; color:#854d0e; background:#fef9e7; border:1px solid #f5dfa2; padding:1.5px 7px; border-radius:6px; white-space:nowrap; }
+    .med-tag { font-family:var(--font); font-size:9.5px; font-weight:600; color:#83979e; margin-right:4px; }
+    .fn-m { color:#83979e; font-size:10px; margin-left:2px; font-weight:700; }
 
-    .panel-foot { padding:10px 18px 11px; background:#fffdf5; border-top:1px solid #f5e6bd; font-size:11.5px; color:#784512; line-height:1.48; margin-top:auto; display:flex; flex-direction:column; gap:4px; }
-    .panel-foot.plain { background:#fafaf8; border-top:1px solid #ecece6; color:var(--text2); }
-    .fn-small { color:#7c8c92; font-size:10.5px; }
-
-    /* RIGHT HERO: US GLOBAL ANCHOR (1M vs 1Y) */
-    .anchor-row { cursor:pointer; transition:background .12s; }
-    .anchor-row:hover td { background:var(--row-hover); }
-    .a-name { font-weight:700; color:#1e293b; font-size:12.5px; white-space:nowrap; }
-    .a-cur { color:#0f172a; font-size:13px; }
-    .a-foot { padding:10px 18px 11px; background:#fafaf8; border-top:1px solid #ecece6; font-size:11px; color:#647880; line-height:1.48; margin-top:auto; }
-
-    /* CREDIT STRESS INSIDE DRAWER */
-    .stress-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:11px; padding:14px 16px; }
-    .stress-box { background:#fff; border:1px solid var(--border); border-radius:11px; padding:11px 13px; cursor:pointer; transition:.16s; display:flex; flex-direction:column; justify-content:space-between; gap:5px; }
-    .stress-box:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 6px 16px rgba(15,118,110,0.09); }
-    .stress-box.lv-warn { border-color:#f5d078; background:#fffdf6; }
-    .stress-box.lv-danger { border-color:#fca5a5; background:#fff6f6; }
-    .sb-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-    .sb-lbl { font-size:12px; font-weight:700; color:var(--text); }
-    .sb-dot { font-size:10px; font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap; }
-    .dot-ok { background:#f0fdfa; color:#0f766e; }
-    .dot-warn { background:#fef3c7; color:#92400e; }
-    .dot-danger { background:#fee2e2; color:#b91c1c; }
-    .sb-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
-    .sb-val { font-family:var(--mono); font-size:16.5px; font-weight:800; color:var(--text); }
-    .sb-chg { font-family:var(--mono); font-size:11px; }
-    .sb-sub { font-size:11px; color:var(--text2); line-height:1.38; }
-    .sb-meta { font-family:var(--mono); font-size:10px; color:var(--text3); display:flex; justify-content:space-between; }
-
-    /* CARRY SPREADS & 10Y-2Y CURVES INSIDE DRAWER */
-    .carry-split { display:grid; grid-template-columns:1fr 1.15fr; }
-    .carry-col { padding:14px 18px; }
-    .carry-col:first-child { border-right:1px solid var(--border); }
-    .sub-hd { font-size:12px; font-weight:800; color:var(--slate); margin-bottom:9px; display:flex; align-items:center; justify-content:space-between; }
-    .sub-hd span { font-size:11px; font-weight:500; color:var(--text3); }
-    .carry-list { display:flex; flex-direction:column; gap:7px; }
-    .carry-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; background:#fff; border:1px solid var(--border); border-radius:9px; cursor:pointer; transition:.14s; }
-    .carry-row:hover { border-color:var(--accent); background:var(--row-hover); transform:translateY(-1px); }
-    .cr-name { font-size:12.5px; font-weight:700; color:var(--text); }
-    .cr-sub { font-size:10.5px; color:var(--text2); font-family:var(--mono); margin-top:2px; }
-    .cr-right { text-align:right; font-family:var(--mono); }
-    .cr-val { font-size:14px; font-weight:800; color:var(--text); }
-    .cr-chg { font-size:10.5px; margin-top:2px; }
-    .curve-state { display:inline-block; font-size:10px; font-weight:700; padding:1px 7px; border-radius:999px; margin-left:6px; font-family:var(--font); }
-    .cs-inv { background:#fee2e2; color:#b91c1c; }
-    .cs-flat { background:#fef3c7; color:#92400e; }
-    .cs-norm { background:#f0fdfa; color:#0f766e; }
-    .cs-steep { background:#fffbeb; color:#b45309; }
-
-    /* UNIFIED 18-COUNTRY MATRIX */
-    .tab-hd { padding:12px 18px; border-bottom:1px solid #ecece6; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    .tab-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-    .tab-left h2 { font-size:14.5px; font-weight:800; color:var(--slate); }
-    .tabs { display:inline-flex; background:#f0f2f0; padding:3px; border-radius:9px; gap:2px; }
-    .tab-btn { border:none; background:transparent; padding:5px 12px; border-radius:7px; font-size:12px; font-weight:700; color:#5a6e75; cursor:pointer; font-family:var(--font); transition:.14s; white-space:nowrap; }
-    .tab-btn:hover { color:var(--slate); }
-    .tab-btn.active { background:#fff; color:var(--slate); box-shadow:0 1px 3px rgba(15,23,42,0.08); }
-    .pills { display:flex; flex-wrap:wrap; gap:6px; }
-    .fp-btn { font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; border:1px solid #dfe3e0; color:#4f6269; background:#fff; cursor:pointer; font-family:var(--font); transition:.14s; white-space:nowrap; }
-    .fp-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
-    .fp-btn.active { background:var(--slate); color:#fff; border-color:var(--slate); }
-
-    .mkt-table { width:100%; border-collapse:collapse; font-size:13px; }
-    .mkt-table thead th { position:sticky; top:0; background:#fafaf8; padding:9px 16px; text-align:right; font-size:11px; font-weight:700; color:#647880; border-bottom:1px solid #e2e6e4; z-index:2; white-space:nowrap; }
-    .mkt-table thead th:first-child { text-align:left; }
-    .mkt-table tbody td { padding:10.5px 16px; border-bottom:1px solid var(--border-soft); vertical-align:middle; text-align:right; }
-    .mkt-table tbody td:first-child { text-align:left; }
-    .mkt-table tbody tr.data-row:hover td { background:var(--row-hover); }
-    .mkt-table tbody tr.data-row.expanded td { background:var(--row-sel); border-bottom-color:#99f6e4; }
-
-    .stage-group-row td { background:#f3f5f4 !important; border-top:1px solid #e6eae8; border-bottom:1px solid #dfe5e2; padding:7px 16px !important; text-align:left !important; }
-    .sg-wrap { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
-    .sg-title { font-size:12px; font-weight:800; color:#2b4048; }
-    .sg-sub { font-size:10.5px; color:#6d8289; font-weight:500; }
-
-    .country-cell { min-width:210px; cursor:pointer; }
+    .country-cell { min-width:225px; cursor:pointer; }
     .c-line { display:flex; align-items:center; gap:6px; white-space:nowrap; }
     .c-caret { display:inline-block; width:12px; font-size:11px; color:#80969e; transition:transform .16s; text-align:center; }
     .expanded .c-caret { transform:rotate(90deg); color:var(--accent); }
@@ -236,17 +212,16 @@
     .n-sub { font-size:10.5px; color:#7a8e95; margin-top:2px; font-weight:500; }
 
     /* EXPANDED COUNTRY INLINE 4-CARD ARCHIVE DRAWER */
-    .detail-row td { background:#f7faf9 !important; padding:12px 18px 14px !important; border-bottom:2px solid #cbd5e1 !important; text-align:left !important; }
+    .detail-row td { background:#f7faf9 !important; padding:11px 18px 13px !important; border-bottom:2px solid #cbd5e1 !important; text-align:left !important; }
     .detail-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
-    .dg-card { background:#fff; border:1px solid #e2e8e6; border-radius:10px; padding:10px 12px; cursor:pointer; transition:.14s; }
+    .dg-card { background:#fff; border:1px solid #e2e8e6; border-radius:10px; padding:9px 12px; cursor:pointer; transition:.14s; }
     .dg-card:hover { border-color:var(--accent); transform:translateY(-1px); box-shadow:0 4px 10px rgba(15,118,110,0.08); }
-    .dg-hd { font-size:10.5px; font-weight:700; color:#6b7f86; margin-bottom:4px; display:flex; justify-content:space-between; gap:6px; }
+    .dg-hd { font-size:10px; font-weight:700; color:#6b7f86; margin-bottom:3px; display:flex; justify-content:space-between; gap:6px; }
     .dg-val { font-family:var(--mono); font-size:13px; font-weight:800; color:var(--slate); }
     .dg-meta { font-size:10.5px; color:#5b7078; margin-top:3px; font-family:var(--mono); line-height:1.4; }
-    .detail-foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:9px; padding-top:8px; border-top:1px solid #e4ece9; font-size:11px; color:#5b7078; }
 
     /* PILLS & TAGS */
-    .pill { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:700; white-space:nowrap; border:1px solid transparent; font-family:var(--font); }
+    .pill { display:inline-flex; align-items:center; gap:3px; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:700; white-space:nowrap; border:1px solid transparent; font-family:var(--font); }
     .pill-triple  { background:#fee2e2; color:#b91c1c; border-color:#fecaca; }
     .pill-strong  { background:#dcfce7; color:#166534; border-color:#bbf7d0; }
     .pill-fxrally { background:#fef3c7; color:#92400e; border-color:#fde68a; }
@@ -258,38 +233,50 @@
     .pmi-con { background:#fee2e2; color:#b91c1c; }
     .freq-tag { font-size:9.5px; font-weight:700; padding:1px 5px; border-radius:5px; background:#eff2f1; color:#4f636b; margin-left:4px; font-family:var(--font); }
 
-    /* TAB 2 MACRO SUMMARY STRIP */
-    .macro-strip { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:12px 18px; background:#fafaf8; border-bottom:1px solid #ecece6; }
-    .ms-box { background:#fff; border:1px solid var(--border); border-radius:10px; padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; transition:.14s; }
+    /* TAB 2: LIVE FRESH RELEASE TICKER (MOVED INSIDE MACRO TAB!) + SUMMARY STRIP */
+    .ticker-line { display:flex; align-items:center; gap:10px; padding:8px 16px; background:#f1f5f4; border-bottom:1px solid #e2e8e6; font-size:11.5px; color:#334850; overflow-x:auto; white-space:nowrap; }
+    .tk-badge { background:var(--slate); color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:5px; flex-shrink:0; }
+    .tk-list { display:inline-flex; align-items:center; gap:6px; }
+    .tk-item { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:6px; cursor:pointer; transition:background .12s; }
+    .tk-item:hover { background:#e2ecea; color:var(--slate); }
+    .tk-prev { color:#6f858d; font-family:var(--mono); font-size:10.5px; }
+    .tk-sep { color:#b8c7cc; user-select:none; }
+
+    .macro-strip { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:11px 16px; background:#fafaf8; border-bottom:1px solid #ecece6; }
+    .ms-box { background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; transition:.14s; }
     .ms-box:hover { border-color:var(--accent); transform:translateY(-1px); }
-    .ms-nums { display:flex; gap:10px; font-family:var(--mono); font-size:11.5px; color:var(--text2); }
+    .ms-nums { display:flex; gap:9px; font-family:var(--mono); font-size:11.5px; color:var(--text2); }
     .ms-nums b { color:var(--slate); }
 
-    /* TAB 3 PHYSICAL HARD DATA + COMMODITIES */
-    .real-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; padding:16px 18px; }
-    .real-col { background:#fafaf8; border:1px solid var(--border); border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:9px; }
+    /* TAB 3: PHYSICAL HARD DATA + COMMODITIES */
+    .real-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; padding:14px 16px; }
+    .real-col { background:#fafaf8; border:1px solid var(--border); border-radius:11px; padding:11px 12px; display:flex; flex-direction:column; gap:8px; }
     .real-col-hd { display:flex; align-items:center; justify-content:space-between; }
-    .real-item { background:#fff; border:1px solid #e6e8e4; border-radius:10px; padding:10px 12px; cursor:pointer; transition:.15s; }
-    .real-item:hover { border-color:var(--accent); transform:translateY(-1px); box-shadow:0 4px 12px rgba(15,118,110,0.08); }
+    .real-item { background:#fff; border:1px solid #e6e8e4; border-radius:9px; padding:9px 11px; cursor:pointer; transition:.14s; }
+    .real-item:hover { border-color:var(--accent); transform:translateY(-1px); }
     .ri-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
     .ri-lbl { font-size:12px; font-weight:700; color:var(--slate); }
-    .ri-freq { font-size:10px; font-weight:700; padding:1px 6px; border-radius:6px; background:#eff2f1; color:#4f636b; }
-    .ri-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:5px; }
-    .ri-val { font-family:var(--mono); font-size:15px; font-weight:800; color:var(--slate); }
+    .ri-freq { font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:6px; background:#eff2f1; color:#4f636b; }
+    .ri-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:4px; }
+    .ri-val { font-family:var(--mono); font-size:14.5px; font-weight:800; color:var(--slate); }
     .ri-delta { font-family:var(--mono); font-size:11px; }
-    .ri-bot { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:4px; font-size:10.5px; color:var(--text3); }
-    .pulse-sep { padding:12px 18px 6px; border-top:1px solid #ecece6; font-size:12.5px; font-weight:800; color:var(--slate); }
-    .pulse-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:10px; padding:8px 18px 18px; }
-    .pulse-box { background:#fafaf8; border:1px solid var(--border); border-radius:10px; padding:10px 12px; cursor:pointer; transition:.15s; }
-    .pulse-box:hover { border-color:var(--accent); background:#fff; transform:translateY(-2px); box-shadow:0 4px 12px rgba(15,118,110,0.08); }
-    .p-lbl { font-size:11px; font-weight:700; color:var(--text2); margin-bottom:4px; }
-    .p-val { font-family:var(--mono); font-size:14.5px; font-weight:800; color:var(--slate); }
-    .p-chg { font-family:var(--mono); font-size:11px; margin-top:4px; display:flex; justify-content:space-between; }
+    .ri-bot { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:3px; font-size:10px; color:var(--text3); }
+    .pulse-sep { padding:11px 16px 6px; border-top:1px solid #ecece6; font-size:12px; font-weight:800; color:var(--slate); }
+    .pulse-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(155px, 1fr)); gap:9px; padding:6px 16px 16px; }
+    .pulse-box { background:#fafaf8; border:1px solid var(--border); border-radius:10px; padding:9px 11px; cursor:pointer; transition:.14s; }
+    .pulse-box:hover { border-color:var(--accent); background:#fff; transform:translateY(-1px); }
+    .p-lbl { font-size:11px; font-weight:700; color:var(--text2); margin-bottom:3px; }
+    .p-val { font-family:var(--mono); font-size:14px; font-weight:800; color:var(--slate); }
+    .p-chg { font-family:var(--mono); font-size:10.5px; margin-top:3px; display:flex; justify-content:space-between; }
 
-    /* SECTION 4: HOTSPOTS + CURATED NEWS */
-    .bottom-grid { display:grid; grid-template-columns:1fr 2.15fr; gap:16px; }
-    .hotspots-bar { display:flex; flex-direction:column; gap:9px; padding:14px 18px; }
-    .hotspot-item { display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:600; padding:10px 13px; background:#fafaf8; border-radius:10px; border:1px solid #ecece6; }
+    /* TAB 4: GEOPOLITICAL HOTSPOTS + CURATED NEWS */
+    .geo-grid { display:grid; grid-template-columns:1fr 2.15fr; }
+    .geo-col { display:flex; flex-direction:column; }
+    .geo-col:first-child { border-right:1px solid #ecece6; background:#fafaf8; }
+    .geo-subhd { display:flex; align-items:center; justify-content:space-between; padding:11px 16px; border-bottom:1px solid #ecece6; font-size:13px; font-weight:800; color:var(--slate); background:#fafaf8; }
+    .geo-subhd span { font-size:11px; font-weight:500; color:var(--text3); }
+    .hotspots-bar { display:flex; flex-direction:column; gap:8px; padding:12px 16px 16px; }
+    .hotspot-item { display:flex; flex-direction:column; gap:4px; font-size:12.5px; font-weight:600; padding:9px 12px; background:#fff; border-radius:10px; border:1px solid #e6e8e4; }
     .hotspot-item.hs-elevated { background:#fffdf5; border-color:#f5d078; }
     .hotspot-item.hs-critical { background:#fff5f5; border-color:#fecaca; }
     .hotspot-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -297,22 +284,22 @@
     .hotspot-hl a { color:#b91c1c; text-decoration:none; font-weight:600; }
     .hotspot-item.hs-elevated .hotspot-hl a { color:#92400e; }
     .hotspot-hl a:hover { text-decoration:underline; }
-    .hotspot-hl-meta { font-size:10.5px; color:var(--text3); margin-left:6px; font-family:var(--mono); }
-    .hotspot-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:8px; }
+    .hotspot-hl-meta { font-size:10px; color:var(--text3); margin-left:6px; font-family:var(--mono); }
+    .hotspot-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:7px; }
     .hotspot-calm { background:#94a3b8; } .hotspot-elevated { background:#d97706; } .hotspot-critical { background:#dc2626; box-shadow:0 0 0 3px rgba(220,38,38,0.18); }
 
-    .news-filters { display:flex; flex-wrap:wrap; gap:6px; padding:10px 18px; background:#fafaf8; border-bottom:1px solid #ecece6; }
-    .nf-btn { border:1px solid #dfe3e0; background:#fff; color:var(--text2); font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; cursor:pointer; font-family:var(--font); transition:.14s; }
+    .news-filters { display:flex; flex-wrap:wrap; gap:6px; padding:9px 16px; background:#fff; border-bottom:1px solid #ecece6; }
+    .nf-btn { border:1px solid #dfe3e0; background:#fff; color:var(--text2); font-size:11px; font-weight:700; padding:3.5px 10px; border-radius:999px; cursor:pointer; font-family:var(--font); transition:.14s; }
     .nf-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
     .nf-btn.active { background:var(--slate); border-color:var(--slate); color:#fff; }
-    .news-list { padding:8px 18px 14px; max-height:430px; overflow-y:auto; }
-    .news-item { padding:9px 0; border-bottom:1px solid var(--border-soft); }
+    .news-list { padding:6px 16px 14px; max-height:540px; overflow-y:auto; }
+    .news-item { padding:8.5px 0; border-bottom:1px solid var(--border-soft); }
     .news-item:last-child { border-bottom:none; }
-    .news-title { font-size:13px; font-weight:600; color:var(--text); line-height:1.42; }
+    .news-title { font-size:13px; font-weight:600; color:var(--text); line-height:1.4; }
     .news-title a { color:var(--slate); text-decoration:none; }
     .news-title a:hover { color:var(--accent); }
-    .news-meta { font-size:11px; color:var(--text3); margin-top:3px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .news-cat { font-size:10px; font-weight:800; padding:2px 7px; border-radius:6px; margin-right:6px; display:inline-block; }
+    .news-meta { font-size:11px; color:var(--text3); margin-top:2px; display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .news-cat { font-size:10px; font-weight:800; padding:1.5px 6px; border-radius:5px; margin-right:6px; display:inline-block; }
     .cat-cb { background:#e0f2fe; color:#075985; }
     .cat-geo { background:#fef3c7; color:#92400e; }
     .cat-credit { background:#ede9fe; color:#5b21b6; }
@@ -323,12 +310,12 @@
     .modal-bg { display:none; position:fixed; inset:0; z-index:999; background:rgba(21,42,50,0.52); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:20px; }
     .modal-bg.open { display:flex; }
     .modal-card { background:#fff; border-radius:16px; width:min(920px, 96vw); max-height:92vh; box-shadow:0 24px 60px rgba(15,23,42,0.24); overflow:hidden; display:flex; flex-direction:column; border:1px solid var(--border); }
-    .modal-head { display:flex; align-items:center; justify-content:space-between; padding:15px 22px; background:var(--slate); color:#fff; gap:12px; }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; padding:14px 22px; background:var(--slate); color:#fff; gap:12px; }
     .modal-title { font-size:15.5px; font-weight:800; color:#fff; }
     .modal-sub { font-size:11.5px; color:#94b3bd; font-family:var(--mono); margin-top:2px; }
-    .modal-close { border:none; background:rgba(255,255,255,0.12); color:#fff; width:32px; height:32px; border-radius:8px; font-size:18px; cursor:pointer; font-weight:700; }
+    .modal-close { border:none; background:rgba(255,255,255,0.12); color:#fff; width:30px; height:30px; border-radius:8px; font-size:18px; cursor:pointer; font-weight:700; }
     .modal-close:hover { background:rgba(255,255,255,0.24); }
-    .modal-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 22px; background:#fafaf8; border-bottom:1px solid #ecece6; }
+    .modal-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:9px 22px; background:#fafaf8; border-bottom:1px solid #ecece6; }
     .modal-ranges { display:inline-flex; background:#eef1ef; border-radius:8px; padding:3px; gap:2px; }
     .mr-btn { border:none; background:transparent; padding:4px 10px; border-radius:6px; font-size:11.5px; font-weight:700; color:#5a6e75; cursor:pointer; font-family:var(--mono); transition:.14s; }
     .mr-btn:hover { color:var(--slate); }
@@ -345,7 +332,7 @@
     .cds-sec-lbl { font-size:11px; font-weight:800; color:#4f636b; margin:10px 0 6px; }
     .cds-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:8px; }
     .cds-chip { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 11px; background:#fff; border:1px solid var(--border); border-radius:9px; cursor:pointer; transition:.14s; }
-    .cds-chip:hover { border-color:var(--accent); background:var(--row-hover); transform:translateY(-1px); }
+    .cds-chip:hover { border-color:var(--accent); background:var(--row-hover); }
     .cds-chip.active-chip { border-color:var(--accent); background:#f0fdfa; box-shadow:0 0 0 2px rgba(15,118,110,0.16); }
     .cds-chip-name { font-size:12px; font-weight:700; color:var(--slate); }
     .cds-chip-sub { font-size:10px; color:var(--text3); font-family:var(--mono); }
@@ -353,16 +340,17 @@
     .cds-chip-val { font-size:13px; font-weight:800; color:var(--slate); }
     .cds-chip-chg { font-size:10px; }
 
-    .footer { text-align:center; padding:6px 26px 32px; font-size:11.5px; color:var(--text3); }
+    .footer { text-align:center; padding:6px 24px 28px; font-size:11px; color:var(--text3); }
 
-    @media (max-width: 1180px) {
-      .hero-grid { grid-template-columns:1fr; }
+    @media (max-width: 1220px) {
+      .status-strip { grid-template-columns:repeat(3, 1fr); }
       .stress-grid, .detail-grid, .real-grid, .macro-strip { grid-template-columns:repeat(2, 1fr); }
-      .carry-split, .bottom-grid { grid-template-columns:1fr; }
-      .carry-col:first-child { border-right:none; border-bottom:1px solid var(--border); }
+      .carry-split, .geo-grid { grid-template-columns:1fr; }
+      .carry-col:first-child, .geo-col:first-child { border-right:none; border-bottom:1px solid var(--border); }
     }
     @media (max-width: 680px) {
-      .mh-inner, .summary-inner, .main { padding-left:14px; padding-right:14px; }
+      .mh-inner, .top-inner, .main { padding-left:12px; padding-right:12px; }
+      .status-strip { grid-template-columns:repeat(2, 1fr); }
       .stress-grid, .detail-grid, .real-grid, .macro-strip { grid-template-columns:1fr; }
     }
   </style>
@@ -371,12 +359,12 @@
 
 <div id="errBanner"></div>
 
-<!-- EDITORIAL DEEP-SLATE MASTHEAD -->
+<!-- BAND 0: COMPACT DEEP-SLATE MASTHEAD -->
 <header class="masthead">
   <div class="mh-inner">
     <div class="mh-left">
-      <div class="mh-kicker">宏观观察器 / 全球 18 个市场</div>
       <h1 class="mh-title">全球产业链股债汇与宏观全景</h1>
+      <span class="mh-kicker">宏观观察器 · 18 国终端视图</span>
     </div>
     <div class="mh-right">
       <span class="mh-meta">更新 <span id="updateTime">—</span> · <span class="countdown" id="cd">--:--</span></span>
@@ -393,28 +381,33 @@
   </div>
 </header>
 
-<!-- TOP SUMMARY BAND: 1-LINE VERDICT + 1-LINE RECENT RISK + LIVE RELEASE TICKER -->
-<section class="summary-band">
-  <div class="summary-inner">
-    <div class="hero-title" id="heroHeadline">正在汇总全球四大产业组表现...</div>
+<!-- BAND 1 (SINGLE-ROW GLOBAL STATUS TICKER + INLINE DRAWERS) + BAND 2 (1-LINE VERDICT) -->
+<section class="top-band">
+  <div class="top-inner">
 
-    <!-- EXPLICIT-HORIZON RECENT RISK STRIP (EXPANDS INLINE ON CLICK) -->
-    <div class="recent-strip lv-calm" id="recentStrip">
-      <span class="recent-msg" id="creditHeadline">近期风险｜加载中...</span>
-      <span class="recent-actions">
-        <button class="strip-btn" id="creditToggle" onclick="toggleDrawer('credit')">查看 8 项风险指标 ▾</button>
-        <button class="strip-btn" id="carryToggle" onclick="toggleDrawer('carry')">2Y 套息与曲线 ▾</button>
-      </span>
+    <!-- 6-CHIP GLOBAL VITAL SIGNS TICKER (1M vs 1Y ANCHORS + CREDIT LIGHTS + LIVE HOTSPOT) -->
+    <div class="status-strip" id="statusStrip">
+      <div class="st-chip"><div class="st-top"><span class="st-lbl">加载全球总锚...</span></div></div>
     </div>
 
+    <!-- EXPANDABLE DRAWER A: 8 CREDIT & VOLATILITY STRESS INDICATORS -->
     <div class="drawer-body" id="creditDrawerBody">
+      <div class="drawer-hd">
+        <span id="creditDrawerTitle">🛡️ 近期信用与波动率压力监控（8 项核心指标 · 点击弹历史图）</span>
+        <button class="drawer-close" onclick="toggleDrawer('credit')">收起 ▴</button>
+      </div>
       <div class="stress-grid" id="stressGrid"></div>
     </div>
 
+    <!-- EXPANDABLE DRAWER B: 2Y CARRY SPREADS & 10Y-2Y CURVES -->
     <div class="drawer-body" id="carryDrawerBody">
+      <div class="drawer-hd">
+        <span>🏛️ 跨国 2Y 套息利差与 10Y − 2Y 期限曲线（点击弹 20 年图）</span>
+        <button class="drawer-close" onclick="toggleDrawer('carry')">收起 ▴</button>
+      </div>
       <div class="carry-split">
         <div class="carry-col">
-          <div class="sub-hd">💱 4 大核心 2Y 套息利差（US 2Y − 他国 2Y）<span>单位: bp · 点看 20 年图</span></div>
+          <div class="sub-hd">💱 4 大核心 2Y 套息利差（US 2Y − 他国 2Y）<span>单位: bp</span></div>
           <div class="carry-list" id="carry2yList"></div>
         </div>
         <div class="carry-col">
@@ -424,99 +417,47 @@
       </div>
     </div>
 
-    <!-- LIVE RECENT MACRO RELEASE TICKER -->
-    <div class="ticker-line" id="releaseTickerWrap">
-      <span class="tk-badge">📢 近日新公布</span>
-      <span class="tk-list" id="releaseTicker">加载各国最新宏观读数...</span>
+    <!-- BAND 2: 1-LINE MACRO VERDICT + INLINE FOOTNOTE -->
+    <div class="verdict-row">
+      <div class="hero-title" id="heroHeadline">正在汇总全球 18 国产业链表现...</div>
+      <span class="verdict-fn" title="点击分组标题行可折叠/展开该组个股；消费组汇率仅计欧/英/瑞（美国为美元本位）；资源组汇率仅计5种浮动货币（剔除沙特里亚尔）。">分组行示中位数（点击可折叠）· *非美3币 · †5浮动币</span>
     </div>
+
   </div>
 </section>
 
+<!-- BAND 3: PURE-DATA UNIFIED MATRIX (4 TABS + MOVERS FILTER + 4-GROUP FOLD) -->
 <div class="main">
-
-  <!-- TOP HERO SPLIT (58% / 42%): 4-GROUP MEDIAN TABLE + US 1M vs 1Y GLOBAL ANCHOR -->
-  <div class="hero-grid">
-
-    <!-- LEFT: 4-GROUP HORIZONTAL COMPARISON WITH DIVERGING USD BARS -->
-    <div class="card" id="stageCompareCard">
-      <div class="card-head">
-        <h2>四大产业组横向对比（组内中位数）</h2>
-        <div class="card-head-right">
-          <span class="card-note">点击任一组筛选下方明细</span>
-          <button class="subtle-btn" id="meanToggleBtn" onclick="toggleAllMeans()">对照均值 ▾</button>
-        </div>
-      </div>
-      <div class="tbl-wrap">
-        <table class="ed-table">
-          <thead>
-            <tr>
-              <th>产业组</th>
-              <th>本币股市</th>
-              <th>折美元涨跌</th>
-              <th>10Y 债息</th>
-              <th>浮动货币</th>
-            </tr>
-          </thead>
-          <tbody id="stageCompareBody">
-            <tr><td colspan="5" style="text-align:center;padding:24px;color:#7c8f96">加载中...</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div id="outlierNotes"></div>
-    </div>
-
-    <!-- RIGHT: GLOBAL PRICING ANCHORS (US EQUITY / DXY / 2Y / 10Y — 1M vs 1Y SIDE BY SIDE) -->
-    <div class="card" id="usAnchorCard">
-      <div class="card-head">
-        <h2>全球定价总锚（美国股 · 债 · 美元）</h2>
-        <span class="card-note">同一行情，近 1 个月 vs 近 1 年并排</span>
-      </div>
-      <div class="tbl-wrap">
-        <table class="ed-table">
-          <thead>
-            <tr>
-              <th>指标</th>
-              <th>最新值</th>
-              <th>近 1 个月</th>
-              <th>近 1 年</th>
-            </tr>
-          </thead>
-          <tbody id="usAnchorBody">
-            <tr><td colspan="4" style="text-align:center;padding:24px;color:#7c8f96">加载中...</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="a-foot" id="usAnchorFoot">短长周期同屏对照 · 点击任意行弹出 20 年历史走势图。</div>
-    </div>
-
-  </div>
-
-  <!-- DIRECTLY BELOW HERO: UNIFIED 18-COUNTRY MATRIX (3 TABS + GROUP PILLS + INLINE EXPAND) -->
   <div class="card" id="unifiedMatrixCard">
+
     <div class="tab-hd">
-      <div class="tab-left">
-        <h2>🌐 18 国明细 <span style="font-size:11.5px;font-weight:500;color:var(--text3)">（点击国家展开全维档案 · 点击数字弹历史图）</span></h2>
-        <div class="tabs" id="matrixTabs">
-          <button class="tab-btn active" data-tab="market" onclick="setMatrixTab('market')">📈 市场表现</button>
-          <button class="tab-btn" data-tab="macro" onclick="setMatrixTab('macro')">📊 经济基本面 (PMI/CPI/失业率)</button>
-          <button class="tab-btn" data-tab="hard" onclick="setMatrixTab('hard')">📦 货运与订单</button>
-        </div>
+      <div class="tabs" id="matrixTabs">
+        <button class="tab-btn active" data-tab="market" onclick="setMatrixTab('market')">📈 市场表现</button>
+        <button class="tab-btn" data-tab="macro" onclick="setMatrixTab('macro')">📊 经济基本面 <span class="tab-badge" id="macroFreshBadge" style="display:none"></span></button>
+        <button class="tab-btn" data-tab="hard" onclick="setMatrixTab('hard')">📦 货运与订单</button>
+        <button class="tab-btn" data-tab="geo" onclick="setMatrixTab('geo')">🌍 地缘与要闻 <span class="tab-badge" id="geoTabBadge" style="display:none"></span></button>
       </div>
-      <div class="pills" id="groupFilterPills">
-        <button class="fp-btn active" data-grp="all" onclick="setGroupFilter('all')">全部 18 国</button>
-        <button class="fp-btn" data-grp="chips" onclick="setGroupFilter('chips')">🔬 芯片</button>
-        <button class="fp-btn" data-grp="demand" onclick="setGroupFilter('demand')">🏦 消费</button>
-        <button class="fp-btn" data-grp="upstream" onclick="setGroupFilter('upstream')">⛏️ 资源</button>
-        <button class="fp-btn" data-grp="factory" onclick="setGroupFilter('factory')">🏭 制造</button>
+
+      <div class="ctrl-right" id="matrixControls">
+        <button class="mover-btn" id="moverToggleBtn" onclick="toggleMoversOnly()" title="只保留当前周期出现明显异动（三杀/双强/汇贬吞涨/极端涨跌或债息急升）的市场">⚡ 仅看异动</button>
+        <button class="fold-btn" id="foldAllBtn" onclick="toggleCollapseAll()" title="折叠所有国家行，直接横向对比四大产业组中位数">⊞ 仅看 4 组</button>
+        <span class="ctrl-sep"></span>
+        <div class="pills" id="groupFilterPills">
+          <button class="fp-btn active" data-grp="all" onclick="setGroupFilter('all')">全部</button>
+          <button class="fp-btn" data-grp="chips" onclick="setGroupFilter('chips')">🔬 芯片</button>
+          <button class="fp-btn" data-grp="demand" onclick="setGroupFilter('demand')">🏦 消费</button>
+          <button class="fp-btn" data-grp="upstream" onclick="setGroupFilter('upstream')">⛏️ 资源</button>
+          <button class="fp-btn" data-grp="factory" onclick="setGroupFilter('factory')">🏭 制造</button>
+        </div>
       </div>
     </div>
 
-    <!-- TAB 1: MARKET PERFORMANCE (5 CLEAN COLUMNS + DIVERGING USD BARS + EXPANDABLE DRAWER) -->
+    <!-- TAB 1: MARKET PERFORMANCE (GROUP MEDIAN SUBTOTAL ROWS + 18 COUNTRIES / MOVERS) -->
     <div id="tabPanelMarket" class="tbl-wrap">
       <table class="mkt-table">
         <thead>
           <tr>
-            <th>市场</th>
+            <th>市场 / 产业组中位数（点击国家展开档案 · 点击分组折叠）</th>
             <th>股市 · 本币</th>
             <th>股市 · 折美元（双向横条）</th>
             <th>10 年债息变动</th>
@@ -529,8 +470,12 @@
       </table>
     </div>
 
-    <!-- TAB 2: MACRO FUNDAMENTALS (SAME 18 COUNTRIES + PRESERVED FILTER & EXPANSION) -->
+    <!-- TAB 2: MACRO FUNDAMENTALS (FRESH RELEASES TICKER + 4-GROUP STRIP + 18 COUNTRIES) -->
     <div id="tabPanelMacro" style="display:none">
+      <div class="ticker-line" id="releaseTickerWrap">
+        <span class="tk-badge">📢 近日新公布</span>
+        <span class="tk-list" id="releaseTicker">加载各国最新宏观读数...</span>
+      </div>
       <div class="macro-strip" id="macroStrip"></div>
       <div class="tbl-wrap">
         <table class="mkt-table">
@@ -554,33 +499,29 @@
       <div class="pulse-sep">⚡ 全球大宗商品与流动性总锚（点击看历史走势）</div>
       <div class="pulse-grid" id="pulseGrid"></div>
     </div>
-  </div>
 
-  <!-- BOTTOM: GEOPOLITICAL HOTSPOTS + CURATED MACRO & CENTRAL BANK NEWS -->
-  <div class="bottom-grid">
-    <div class="card" id="hotspotsCard">
-      <div class="card-head">
-        <h2>🔥 地缘与航道热点</h2>
-        <span class="card-note">实时联动新闻流预警</span>
+    <!-- TAB 4: GEOPOLITICAL HOTSPOTS + 6-SOURCE CURATED MACRO & CB NEWS -->
+    <div id="tabPanelGeo" style="display:none">
+      <div class="geo-grid">
+        <div class="geo-col">
+          <div class="geo-subhd">🔥 地缘与航道热点 <span>实时联动新闻流预警</span></div>
+          <div class="hotspots-bar" id="hotspotsBar"></div>
+        </div>
+        <div class="geo-col">
+          <div class="geo-subhd">📰 全球央行与宏观要闻 <span id="newsCount" style="font-family:var(--mono)"></span></div>
+          <div class="news-filters" id="newsFilters">
+            <button class="nf-btn active" data-cat="ALL" onclick="setNewsCat('ALL')">全部精选</button>
+            <button class="nf-btn" data-cat="🏛️ 央行政策" onclick="setNewsCat('🏛️ 央行政策')">🏛️ 央行政策</button>
+            <button class="nf-btn" data-cat="🛢️ 地缘/大宗" onclick="setNewsCat('🛢️ 地缘/大宗')">🛢️ 地缘/大宗</button>
+            <button class="nf-btn" data-cat="🏦 债汇/信用" onclick="setNewsCat('🏦 债汇/信用')">🏦 债汇/信用</button>
+            <button class="nf-btn" data-cat="🌍 全球宏观" onclick="setNewsCat('🌍 全球宏观')">🌍 全球宏观</button>
+          </div>
+          <div class="news-list" id="newsList">Loading...</div>
+        </div>
       </div>
-      <div class="hotspots-bar" id="hotspotsBar"></div>
     </div>
-    <div class="card">
-      <div class="card-head">
-        <h2>📰 全球央行与宏观要闻</h2>
-        <span style="font-size:11.5px;color:var(--text2);font-family:var(--mono)" id="newsCount"></span>
-      </div>
-      <div class="news-filters" id="newsFilters">
-        <button class="nf-btn active" data-cat="ALL" onclick="setNewsCat('ALL')">全部精选</button>
-        <button class="nf-btn" data-cat="🏛️ 央行政策" onclick="setNewsCat('🏛️ 央行政策')">🏛️ 央行政策</button>
-        <button class="nf-btn" data-cat="🛢️ 地缘/大宗" onclick="setNewsCat('🛢️ 地缘/大宗')">🛢️ 地缘/大宗</button>
-        <button class="nf-btn" data-cat="🏦 债汇/信用" onclick="setNewsCat('🏦 债汇/信用')">🏦 债汇/信用</button>
-        <button class="nf-btn" data-cat="🌍 全球宏观" onclick="setNewsCat('🌍 全球宏观')">🌍 全球宏观</button>
-      </div>
-      <div class="news-list" id="newsList">Loading...</div>
-    </div>
-  </div>
 
+  </div>
 </div>
 
 <!-- CHART MODAL (+ AI CDS 12-COMPANY BREAKDOWN) -->
@@ -608,7 +549,7 @@
   </div>
 </div>
 
-<div class="footer">宏观观察器 · Global Supply-Chain Macro Matrix · Data: US Treasury / Investing.com / FRED / DTCC / Drewry WCI / TradingEconomics / CNBC / FT / ECB / BOJ / Fed</div>
+<div class="footer">宏观观察器 · Global Supply-Chain Terminal · US Treasury / Investing.com / FRED / DTCC / Drewry WCI / TradingEconomics / CNBC / FT / ECB / BOJ / Fed</div>
 
 <script>
 window.onerror = function(msg, src, line) {
@@ -619,11 +560,13 @@ window.onerror = function(msg, src, line) {
 let worldData = null;
 let allNewsArticles = [];
 let currentTf = '1y';
-let currentTab = 'market';      // 'market' | 'macro' | 'hard'
+let currentTab = 'market';      // 'market' | 'macro' | 'hard' | 'geo'
 let currentGroup = 'all';       // 'all' | 'upstream' | 'chips' | 'factory' | 'demand'
 let expandedCountry = null;     // e.g. 'KR' — preserved across tab switches
-let showCompareMeans = false;   // toggle arithmetic mean comparison rows
-let sortedStageIds = [];        // keeps 18-country matrix aligned with 4-group leaderboard order
+let moversOnly = false;         // persisted in localStorage
+try { moversOnly = localStorage.getItem('world_movers_only') === '1'; } catch (_) {}
+let collapsedGroups = {};       // stageId -> bool (true = show only median header row)
+let stageStatsCache = [];       // sorted stage stats with medians, means & outlier callouts
 let drawerOpen = { credit: false, carry: false };
 let currentNewsCat = 'ALL';
 
@@ -676,7 +619,7 @@ function fmtBp(v, invertColor) {
 function fmtPlainBp(v) {
   if (v == null || !Number.isFinite(v)) return '—';
   const sign = v > 0 ? '+' : (v < 0 ? '−' : '');
-  return `${sign}${Math.round(Math.abs(v))} bp`;
+  return `${sign}${Math.round(Math.abs(v))}bp`;
 }
 function fmtAbs(v, unit, invertColor) {
   if (v == null || !Number.isFinite(v)) return '<span class="na">—</span>';
@@ -694,8 +637,8 @@ function fmtDelta(d, suf, invertColor) {
   return `<span class="${cls}">${sign}${Math.abs(d).toFixed(dec)}${suf}</span>`;
 }
 
-// ── ZERO-AXIS DIVERGING BAR HELPER (ALWAYS WRAPPED INSIDE <span class="bar-wrap">!) ──
-function buildDivergingBar(val, maxAbs, widthPx, mode) {
+// ── ZERO-AXIS DIVERGING BAR HELPER (ALWAYS WRAPPED IN <span class="bar-wrap">!) ──
+function buildDivergingBar(val, maxAbs, widthPx) {
   if (val == null || !Number.isFinite(val)) {
     return `<span class="dbar" style="width:${widthPx}px"><span class="dbar-axis"></span></span>`;
   }
@@ -704,16 +647,11 @@ function buildDivergingBar(val, maxAbs, widthPx, mode) {
   const frac = Math.min(1, Math.abs(val) / scale);
   const barW = frac > 0.004 ? Math.max(1.5, frac * (half - 2)) : 0;
   const left = val >= 0 ? half : (half - barW);
-  let color = '#64748b';
-  if (mode === 'bond') {
-    color = val >= 0 ? '#b45309' : '#0f766e'; // amber for yield rise, teal for yield drop
-  } else {
-    color = val >= 0 ? '#0f766e' : '#c2410c'; // teal for positive, terracotta for negative
-  }
+  const color = val >= 0 ? '#0f766e' : '#c2410c';
   return `<span class="dbar" style="width:${widthPx}px"><span class="dbar-axis"></span><span class="dbar-fill" style="left:${left.toFixed(1)}px;width:${barW.toFixed(1)}px;background:${color}"></span></span>`;
 }
 
-// ── REGIME DIAGNOSES ──
+// ── REGIME & MOVER DETECTION (ADAPTIVE TO 1D/1W/1M/1Q/1Y) ──
 function diagnoseCountry(c, tf) {
   const eqLoc = c.equity?.changes?.[tf];
   const eqUsd = c.equityUsd?.changes?.[tf];
@@ -728,7 +666,7 @@ function diagnoseCountry(c, tf) {
     '1y': { eq: 6.0, bp: 35, fx: 3.0 },
   }[tf] || { eq: 2.0, bp: 15, fx: 1.0 };
 
-  if (eqLoc == null && bp == null) return { cls:'pill-calm', text:'⚪ 待更新' };
+  if (eqLoc == null && bp == null) return { cls:'pill-calm', text:'⚪ 待更新', key:'calm' };
   const eqUp = eqLoc != null && eqLoc >= th.eq;
   const eqDn = eqLoc != null && eqLoc <= -th.eq;
   const bpUp = bp != null && bp >= th.bp;
@@ -736,19 +674,68 @@ function diagnoseCountry(c, tf) {
   const fxUp = isNonUsdFx && fx != null && fx >= th.fx * 0.5;
   const fxDn = isNonUsdFx && fx != null && fx <= -th.fx;
 
-  if (eqDn && bpUp && fxDn) return { cls:'pill-triple', text:'🔴 股债汇三杀' };
+  if (eqDn && bpUp && fxDn) return { cls:'pill-triple', text:'🔴 股债汇三杀', key:'triple' };
   if (eqUp && fxDn) {
     const fxAte = (eqUsd != null && eqLoc > 0) ? (eqLoc - eqUsd) / eqLoc : 0;
-    if (eqUsd != null && eqUsd <= 0) return { cls:'pill-fxrally', text:'🟠 汇贬吞涨幅' };
-    if (fxAte >= 0.50) return { cls:'pill-fxrally', text:'🟠 汇贬推股' };
+    if (eqUsd != null && eqUsd <= 0) return { cls:'pill-fxrally', text:'🟠 汇贬吞涨幅', key:'fxate' };
+    if (fxAte >= 0.50) return { cls:'pill-fxrally', text:'🟠 汇贬推股', key:'fxrally' };
   }
-  if (eqUp && (fxUp || !isNonUsdFx)) return { cls:'pill-strong', text:'🟢 股汇双强' };
-  if (bpUp && bp >= th.bp * 1.6) return { cls:'pill-yield', text:'🟡 利率承压' };
-  if (eqDn && bpDn) return { cls:'pill-safe', text:'🔵 避险买债' };
-  if (eqDn && fxDn) return { cls:'pill-triple', text:'🔴 股汇双弱' };
-  if (eqUp) return { cls:'pill-strong', text:'🟢 股市偏强' };
-  if (eqDn) return { cls:'pill-yield', text:'🟡 股市偏弱' };
-  return { cls:'pill-calm', text:'⚪ 震荡中性' };
+  if (eqUp && (fxUp || !isNonUsdFx)) return { cls:'pill-strong', text:'🟢 股汇双强', key:'strong' };
+  if (bpUp && bp >= th.bp * 1.6) return { cls:'pill-yield', text:'🟡 利率承压', key:'yield' };
+  if (eqDn && bpDn) return { cls:'pill-safe', text:'🔵 避险买债', key:'safe' };
+  if (eqDn && fxDn) return { cls:'pill-triple', text:'🔴 股汇双弱', key:'weak2' };
+  if (eqUp) return { cls:'pill-strong', text:'🟢 股市偏强', key:'up' };
+  if (eqDn) return { cls:'pill-yield', text:'🟡 股市偏弱', key:'dn' };
+  return { cls:'pill-calm', text:'⚪ 震荡中性', key:'calm' };
+}
+
+function buildMoversMap(stages, tf) {
+  const all = (stages || []).flatMap(s => s.countries || []);
+  const usdSorted = all
+    .map(c => ({ code: c.code, v: c.equityUsd?.changes?.[tf] }))
+    .filter(x => x.v != null)
+    .sort((a, b) => b.v - a.v);
+  const thr = {
+    '1d': { eq: 1.5, bp: 8,  fx: 0.8 },
+    '1w': { eq: 3.0, bp: 15, fx: 1.5 },
+    '1m': { eq: 5.5, bp: 28, fx: 3.0 },
+    '1q': { eq: 10,  bp: 45, fx: 5.0 },
+    '1y': { eq: 22,  bp: 90, fx: 8.5 },
+  }[tf] || { eq: 5.5, bp: 28, fx: 3.0 };
+
+  const topLeaders = new Set(usdSorted.slice(0, 2).filter(x => x.v >= thr.eq).map(x => x.code));
+  const botLaggards = new Set(usdSorted.slice(-2).filter(x => x.v <= -thr.eq * 0.5).map(x => x.code));
+
+  const map = {};
+  for (const c of all) {
+    const diag = diagnoseCountry(c, tf);
+    const usd = c.equityUsd?.changes?.[tf];
+    const bp = c.bond?.changes?.[tf];
+    const isFloat = c.code !== 'US' && c.fx?.mode !== 'fx_peg';
+    const fx = isFloat ? c.fx?.changes?.[tf] : null;
+
+    if (diag.key === 'triple') { map[c.code] = { cls:'pill-triple', text:'🔴 股债汇三杀' }; continue; }
+    if (diag.key === 'weak2')  { map[c.code] = { cls:'pill-triple', text:'🔴 股汇双弱' }; continue; }
+    if (diag.key === 'fxate')  { map[c.code] = { cls:'pill-fxrally', text:'🟠 汇贬吞涨幅' }; continue; }
+    if (diag.key === 'safe')   { map[c.code] = { cls:'pill-safe', text:'🔵 避险买债' }; continue; }
+    if (topLeaders.has(c.code)) {
+      map[c.code] = { cls:'pill-strong', text: diag.key === 'strong' ? '🟢 领涨+汇强' : '🔥 领涨居前' };
+      continue;
+    }
+    if (botLaggards.has(c.code)) { map[c.code] = { cls:'pill-triple', text:'📉 跌幅居前' }; continue; }
+    if (bp != null && Math.abs(bp) >= thr.bp) {
+      map[c.code] = { cls: bp > 0 ? 'pill-yield' : 'pill-safe', text: bp > 0 ? '⚠️ 债息急升' : '🔵 债息骤降' };
+      continue;
+    }
+    if (fx != null && Math.abs(fx) >= thr.fx) {
+      map[c.code] = { cls: fx > 0 ? 'pill-strong' : 'pill-fxrally', text: fx > 0 ? '💱 汇率大升' : '💱 汇率承压' };
+      continue;
+    }
+    if (usd != null && Math.abs(usd) >= thr.eq * 1.15) {
+      map[c.code] = { cls: usd > 0 ? 'pill-strong' : 'pill-triple', text: usd > 0 ? '🟢 显著走强' : '📉 显著走弱' };
+    }
+  }
+  return map;
 }
 
 function diagnoseMacroQuadrant(m) {
@@ -765,157 +752,32 @@ function diagnoseMacroQuadrant(m) {
   return { cls:'pill-yield', text:'🟡 收缩观察', tip:`PMI ${pmi.toFixed(1)} 低于荣枯线，通胀 ${cpi != null ? cpi.toFixed(2) + '%' : '—'}` };
 }
 
-// ── LIVE FRESH MACRO RELEASE TICKER ──
-function renderReleaseTicker(stages) {
-  const el = document.getElementById('releaseTicker');
-  if (!el || !stages) return;
-  const releases = [];
-  for (const st of stages) {
-    for (const c of (st.countries || [])) {
-      const m = c.macro || {};
-      for (const def of [
-        { k:'pmi', lbl:'PMI', unit:'', kind:'pmi', dec:1 },
-        { k:'cpi', lbl:'CPI', unit:'%', kind:'abs', dec:1 },
-        { k:'unemp', lbl:'失业率', unit:'%', kind:'abs', dec:1 },
-      ]) {
-        const x = m[def.k];
-        if (x && x.value != null && x.date) {
-          releases.push({
-            date: x.date,
-            emoji: c.emoji,
-            name: c.name,
-            lbl: def.lbl,
-            val: x.value,
-            prev: x.prevValue,
-            delta: x.delta,
-            unit: def.unit,
-            dec: def.dec,
-            kind: def.kind,
-            sub: x.sub || '',
-            chartKey: x.chartKey,
-          });
-        }
-      }
-    }
-  }
-  // Sort by freshest date descending; tie-break by PMI first then largest move
-  releases.sort((a, b) => {
-    if (b.date !== a.date) return b.date.localeCompare(a.date);
-    const pa = a.lbl === 'PMI' ? 1 : 0, pb = b.lbl === 'PMI' ? 1 : 0;
-    if (pb !== pa) return pb - pa;
-    return Math.abs(b.delta || 0) - Math.abs(a.delta || 0);
-  });
-
-  const top = releases.slice(0, 6);
-  if (!top.length) {
-    el.innerHTML = '<span class="na">暂无近期宏观公布</span>';
-    return;
-  }
-  el.innerHTML = top.map((r, i) => {
-    const prevTxt = r.prev != null ? ` <span class="tk-prev">(前值 ${r.prev.toFixed(r.dec)}${r.unit})</span>` : '';
-    const title = `${r.emoji} ${r.name} · ${r.lbl}${r.sub ? ' (' + r.sub + ')' : ''}`;
-    const tip = `最新公布日 ${r.date} · 点击查看数十年历史走势`;
-    const sep = i > 0 ? '<span class="tk-sep">·</span>' : '';
-    return `${sep}<span class="tk-item" title="${safeAttr(tip)}" onclick="openChart('${safeAttr(r.chartKey)}','${safeAttr(title)}','${safeAttr(r.unit || 'pt')}','${r.kind}')">${r.emoji} <b>${r.name}</b> ${r.lbl} <b>${r.val.toFixed(r.dec)}${r.unit}</b>${prevTxt}</span>`;
-  }).join('');
-}
-
-// ── RIGHT HERO CARD: GLOBAL PRICING ANCHORS (US EQUITY / DXY / 2Y / 10Y — 1M vs 1Y) ──
-function renderUsAnchorCard() {
-  const bodyEl = document.getElementById('usAnchorBody');
-  const footEl = document.getElementById('usAnchorFoot');
-  const pulse = worldData?.pulse || [];
-  const spx  = pulse.find(p => p.key === 'sp500');
-  const dxy  = pulse.find(p => p.key === 'dxy');
-  const us2  = pulse.find(p => p.key === 'us2y');
-  const us10 = pulse.find(p => p.key === 'us10y');
-
-  const rows = [
-    { item: spx,  name: '标普 500',      kind: 'eq',   unit: 'pt', fmtCur: v => fmtNum(v, 0),            isBp: false, max1m: 10, max1y: 25 },
-    { item: dxy,  name: '美元指数 DXY',  kind: 'eq',   unit: 'pt', fmtCur: v => fmtNum(v, 2),            isBp: false, max1m: 5,  max1y: 12 },
-    { item: us2,  name: '美债 2Y 收益率', kind: 'bond', unit: '%',  fmtCur: v => v.toFixed(2) + '%',      isBp: true,  max1m: 35, max1y: 150 },
-    { item: us10, name: '美债 10Y 收益率', kind: 'bond', unit: '%', fmtCur: v => v.toFixed(2) + '%',      isBp: true,  max1m: 35, max1y: 150 },
-  ].filter(r => r.item);
-
-  bodyEl.innerHTML = rows.map(r => {
-    const it = r.item;
-    const c1m = it.changes?.['1m'];
-    const c1y = it.changes?.['1y'];
-    const curStr = it.value != null ? r.fmtCur(it.value) : '—';
-    const txt1m = r.isBp ? fmtBp(c1m, true) : fmtPct(c1m, 1);
-    const txt1y = r.isBp ? fmtBp(c1y, true) : fmtPct(c1y, 1);
-    const scale1m = Math.max(r.max1m, Math.abs(c1m || 0) * 1.15);
-    const scale1y = Math.max(r.max1y, Math.abs(c1y || 0) * 1.15);
-    const barMode = r.isBp ? 'bond' : 'eq';
-    return `
-      <tr class="anchor-row" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(r.name)}','${safeAttr(r.unit)}','${r.kind}')" title="点击查看 ${r.name} 历史走势">
-        <td class="a-name">${r.name}</td>
-        <td class="num a-cur">${curStr}</td>
-        <td class="num bar-td"><span class="bar-wrap"><span class="bar-val-s">${txt1m}</span>${buildDivergingBar(c1m, scale1m, 48, barMode)}</span></td>
-        <td class="num bar-td"><span class="bar-wrap"><span class="bar-val-s">${txt1y}</span>${buildDivergingBar(c1y, scale1y, 48, barMode)}</span></td>
-      </tr>
-    `;
-  }).join('');
-
-  // Dynamic 1-line narrative contrasting 1M vs 1Y
-  const parts = [];
-  if (spx && spx.changes?.['1y'] != null && spx.changes?.['1m'] != null) {
-    const s1y = spx.changes['1y'], s1m = spx.changes['1m'];
-    const contrast = (s1y > 0 && s1m < -0.5) ? `年度 ${fmtPlainPct(s1y)} 但近 1 月回调 ${fmtPlainPct(s1m)}`
-      : (s1y < 0 && s1m > 0.5) ? `年度 ${fmtPlainPct(s1y)} 但近 1 月反弹 ${fmtPlainPct(s1m)}`
-      : `近 1 月 ${fmtPlainPct(s1m)} / 年度 ${fmtPlainPct(s1y)}`;
-    parts.push(`标普${contrast}`);
-  }
-  if (us2 && us10 && us2.changes?.['1y'] != null && us10.changes?.['1y'] != null) {
-    const b2m = us2.changes['1m'], b2y = us2.changes['1y'], b10y = us10.changes['1y'];
-    const leadEnd = Math.abs(b2y) >= Math.abs(b10y)
-      ? `美债重定价集中在短端 2Y（1M ${fmtPlainBp(b2m)} / 1Y ${fmtPlainBp(b2y)}）`
-      : `美债长端 10Y 波动更大（1Y ${fmtPlainBp(b10y)} vs 2Y ${fmtPlainBp(b2y)}）`;
-    parts.push(leadEnd);
-  }
-  footEl.textContent = (parts.length ? `短长周期同屏对照：${parts.join('；')}。` : '') + '点击任意行弹 20 年图。';
-}
-
-// ── LEFT HERO CARD: HEADLINE + 4-GROUP HORIZONTAL COMPARISON (MEDIAN + DIVERGING BARS) ──
-function renderStageCompare(stages) {
-  const hdEl = document.getElementById('heroHeadline');
-  const bodyEl = document.getElementById('stageCompareBody');
-  const noteEl = document.getElementById('outlierNotes');
-  if (!stages || !stages.length) return;
-
-  const stats = stages.map(st => {
+// ── COMPUTE STAGE STATS + 1-LINE VERDICT ──
+function computeStageStats(stages) {
+  const stats = (stages || []).map(st => {
     const locArr = st.countries.map(c => ({ c, v: c.equity?.changes?.[currentTf] })).filter(x => x.v != null);
     const usdArr = st.countries.map(c => ({ c, v: c.equityUsd?.changes?.[currentTf] })).filter(x => x.v != null);
     const bpArr  = st.countries.map(c => ({ c, v: c.bond?.changes?.[currentTf] })).filter(x => x.v != null);
-    // Exclude US (DXY is USD strength, NOT non-USD vs USD) and pegged SAR from floating FX median
     const fxArr  = st.countries
       .filter(c => c.code !== 'US' && c.fx?.mode !== 'fx_peg')
       .map(c => ({ c, v: c.fx?.changes?.[currentTf] }))
       .filter(x => x.v != null);
 
-    const locVals = locArr.map(x => x.v);
-    const usdVals = usdArr.map(x => x.v);
-    const bpVals  = bpArr.map(x => x.v);
-    const fxVals  = fxArr.map(x => x.v);
+    const medLoc = median(locArr.map(x => x.v)), avgLoc = mean(locArr.map(x => x.v));
+    const medUsd = median(usdArr.map(x => x.v)), avgUsd = mean(usdArr.map(x => x.v));
+    const medBp  = median(bpArr.map(x => x.v)),  avgBp  = mean(bpArr.map(x => x.v));
+    const medFx  = median(fxArr.map(x => x.v)),  avgFx  = mean(fxArr.map(x => x.v));
 
-    const medLoc = median(locVals), avgLoc = mean(locVals);
-    const medUsd = median(usdVals), avgUsd = mean(usdVals);
-    const medBp  = median(bpVals),  avgBp  = mean(bpVals);
-    const medFx  = median(fxVals),  avgFx  = mean(fxVals);
-
-    // Detect when arithmetic mean misleads vs median
     const skewThr = { '1d': 1.2, '1w': 2.0, '1m': 3.5, '1q': 4.5, '1y': 5.0 }[currentTf] || 4.0;
     const signFlip = medLoc != null && avgLoc != null && ((medLoc > 0 && avgLoc < 0) || (medLoc < 0 && avgLoc > 0));
     const bigGap = medLoc != null && avgLoc != null && Math.abs(avgLoc - medLoc) >= skewThr;
-    let outlierExpl = null;
+    let outlierShort = null, outlierTip = null;
     if (signFlip || bigGap) {
       const extreme = [...locArr].sort((a, b) => Math.abs(b.v - medLoc) - Math.abs(a.v - medLoc))[0];
-      const upCnt = locArr.filter(x => x.v > 0).length;
-      const groupName = st.shortTitle.replace(/^[①②③④]\s*/, '');
       if (extreme) {
-        const dirWord = extreme.v < medLoc ? (avgLoc < 0 && medLoc > 0 ? '拖负至' : '拖低至') : '拉高至';
-        const moveWord = extreme.v < 0 ? `跌 ${fmtPlainPct(extreme.v)}` : `涨 ${fmtPlainPct(extreme.v)}`;
-        outlierExpl = `<b>${groupName}异常值提醒：</b>${locArr.length} 国中有 ${upCnt} 国股市上涨（中位 ${fmtPlainPct(medLoc)}），仅<b>${extreme.c.name}</b>单国${moveWord}，把整组均值${dirWord} <b>${fmtPlainPct(avgLoc)}</b>。`;
+        const verb = extreme.v < medLoc ? '拖低' : '拉高';
+        outlierShort = `均值 ${fmtPlainPct(avgLoc)} · ${extreme.c.name} ${fmtPlainPct(extreme.v)} ${verb}`;
+        outlierTip = `${locArr.length} 国本币股市中位 ${fmtPlainPct(medLoc)}，仅 ${extreme.c.name} 单国 ${fmtPlainPct(extreme.v)} 将算术均值${verb}至 ${fmtPlainPct(avgLoc)}`;
       }
     }
 
@@ -924,169 +786,171 @@ function renderStageCompare(stages) {
       hasUsDxy: st.countries.some(c => c.code === 'US'),
       hasPegFx: st.countries.some(c => c.fx?.mode === 'fx_peg'),
       floatFxCnt: fxArr.length,
-      outlierExpl,
+      outlierShort, outlierTip,
     };
   });
 
-  // Sort descending by median USD equity return (fallback to local) so diverging bars cascade cleanly
-  const sorted = [...stats].sort((a, b) => (b.medUsd ?? b.medLoc ?? -999) - (a.medUsd ?? a.medLoc ?? -999));
-  sortedStageIds = sorted.map(r => r.st.id);
+  stats.sort((a, b) => (b.medUsd ?? b.medLoc ?? -999) - (a.medUsd ?? a.medLoc ?? -999));
+  stageStatsCache = stats;
 
-  // Build crisp 1-line headline matching selected timeframe
-  const allCountries = stages.flatMap(s => s.countries);
-  const bpValid = allCountries.map(c => c.bond?.changes?.[currentTf]).filter(v => v != null);
-  const bpUpCnt = bpValid.filter(v => v > 0.5).length;
-  const bpDnCnt = bpValid.filter(v => v < -0.5).length;
-  const lead = sorted[0];
-  const lag = sorted[sorted.length - 1];
-  const tfZh = TF_LABEL_ZH[currentTf] || currentTf.toUpperCase();
-  const leadName = lead.st.shortTitle.replace(/^[①②③④]\s*/, '');
-  const lagName = lag.st.shortTitle.replace(/^[①②③④]\s*/, '');
-  let bondClause = '';
-  if (bpUpCnt >= Math.ceil(bpValid.length * 0.65)) {
-    bondClause = `${bpValid.length} 个市场中有 ${bpUpCnt} 个长债收益率上升`;
-  } else if (bpDnCnt >= Math.ceil(bpValid.length * 0.65)) {
-    bondClause = `${bpValid.length} 个市场中有 ${bpDnCnt} 个长债收益率回落`;
-  } else {
-    bondClause = `长债利率分化（${bpUpCnt} 升 / ${bpDnCnt} 降）`;
+  // Update 1-line macro verdict
+  const hdEl = document.getElementById('heroHeadline');
+  if (hdEl && stats.length) {
+    const allCountries = stages.flatMap(s => s.countries);
+    const bpValid = allCountries.map(c => c.bond?.changes?.[currentTf]).filter(v => v != null);
+    const bpUpCnt = bpValid.filter(v => v > 0.5).length;
+    const bpDnCnt = bpValid.filter(v => v < -0.5).length;
+    const lead = stats[0], lag = stats[stats.length - 1];
+    const tfZh = TF_LABEL_ZH[currentTf] || currentTf.toUpperCase();
+    const leadName = lead.st.shortTitle.replace(/^[①②③④]\s*/, '');
+    const lagName  = lag.st.shortTitle.replace(/^[①②③④]\s*/, '');
+    const bondClause = bpUpCnt >= Math.ceil(bpValid.length * 0.65)
+      ? `${bpValid.length} 个市场中有 ${bpUpCnt} 个长债收益率上升`
+      : (bpDnCnt >= Math.ceil(bpValid.length * 0.65)
+        ? `${bpValid.length} 个市场中有 ${bpDnCnt} 个长债收益率回落`
+        : `长债利率分化（${bpUpCnt} 升 / ${bpDnCnt} 降）`);
+    const lm = lead.medUsd ?? lead.medLoc;
+    const gm = lag.medUsd ?? lag.medLoc;
+    const leadVerb = (lm != null && lm >= 0) ? `领涨（折美元 ${fmtPlainPct(lm)}）` : `抗跌居首（折美元 ${fmtPlainPct(lm)}）`;
+    hdEl.textContent = `${tfZh}｜${leadName}组${leadVerb}，${lagName}组落后（${fmtPlainPct(gm)}），${bondClause}。`;
   }
-  const leadMetric = lead.medUsd ?? lead.medLoc;
-  const lagMetric = lag.medUsd ?? lag.medLoc;
-  const leadVerb = (leadMetric != null && leadMetric >= 0) ? `领涨（折美元 ${fmtPlainPct(leadMetric)}）` : `抗跌居首（折美元 ${fmtPlainPct(leadMetric)}）`;
-  hdEl.textContent = `${tfZh}｜${leadName}组${leadVerb}，${lagName}组落后（${fmtPlainPct(lagMetric)}），${bondClause}。`;
+}
 
-  // Diverging bar scale across the 4 groups
-  const maxFloor = { '1d': 2, '1w': 4, '1m': 8, '1q': 15, '1y': 35 }[currentTf] || 20;
-  const maxUsd = Math.max(maxFloor, ...sorted.map(r => Math.abs(r.medUsd || 0)) ) * 1.05;
+// ── BAND 1: SINGLE-ROW 6-CHIP GLOBAL STATUS TICKER (ANCHORS + CREDIT + HOTSPOT) ──
+function renderStatusStrip() {
+  const el = document.getElementById('statusStrip');
+  if (!el || !worldData) return;
+  const pulse = worldData.pulse || [];
+  const spx  = pulse.find(p => p.key === 'sp500');
+  const dxy  = pulse.find(p => p.key === 'dxy');
+  const us10 = pulse.find(p => p.key === 'us10y');
+  const us2  = pulse.find(p => p.key === 'us2y');
 
-  let rowsHtml = '';
-  sorted.forEach((row, idx) => {
-    const st = row.st;
-    const isSel = currentGroup === st.id;
-    const groupName = st.shortTitle.replace(/^[①②③④]\s*/, '');
-    let fxNoteMark = '';
-    if (row.hasUsDxy) fxNoteMark = `<span class="fn-m" title="仅计 ${row.floatFxCnt} 种非美货币（欧/英/瑞），美国为美元本位">*</span>`;
-    else if (row.hasPegFx) fxNoteMark = `<span class="fn-m" title="仅计 ${row.floatFxCnt} 种浮动货币（剔除盯住美元的沙特里亚尔）">†</span>`;
-    const leadTag = idx === 0 ? '<span class="lead-pill">领跑</span>' : '';
+  const cs = worldData.creditStress || {};
+  const csItems = cs.items || [];
+  const hy = csItems.find(i => (i.chartKey || '').includes('BAMLH0A0HYM2'));
+  const ai = csItems.find(i => i.isAiCds);
+  const vLevel = cs.verdict?.level || 'calm';
+  const hyDot = { calm:'🟢', equity_only:'🔵', warn:'🟡', crisis:'🔴' }[vLevel] || '🟢';
+  const hyCls = vLevel === 'crisis' ? 'lv-danger' : (vLevel === 'warn' ? 'lv-warn' : '');
 
-    rowsHtml += `
-      <tr class="cmp-row ${isSel ? 'active-grp' : ''}" onclick="jumpToGroup('${st.id}')">
-        <td>
-          <div class="grp-cell">
-            <span class="grp-pill grp-${st.id}">${groupName}</span>
-            ${leadTag}
-            <span class="grp-flags">${st.countries.map(c => c.emoji).join(' ')}</span>
-          </div>
-        </td>
-        <td class="num">${fmtPct(row.medLoc, 1)}</td>
-        <td class="num bar-td"><span class="bar-wrap"><span class="bar-val">${fmtPct(row.medUsd, 1)}</span>${buildDivergingBar(row.medUsd, maxUsd, 72, 'eq')}</span></td>
-        <td class="num">${fmtBp(row.medBp, true)}</td>
-        <td class="num">${fmtPct(row.medFx, 1)}${fxNoteMark}</td>
-      </tr>
-    `;
-    if (showCompareMeans) {
-      rowsHtml += `
-        <tr class="cmp-mean-row">
-          <td>↳ ${groupName} 算术均值（${st.countries.length} 国）</td>
-          <td>${fmtPlainPct(row.avgLoc, 1)}</td>
-          <td>${fmtPlainPct(row.avgUsd, 1)}</td>
-          <td>${fmtPlainBp(row.avgBp)}</td>
-          <td>${fmtPlainPct(row.avgFx, 1)}</td>
-        </tr>
-      `;
+  const aiHigh = ai && ((ai.value != null && ai.value >= 130) || (ai.z4y != null && ai.z4y >= 85));
+  const aiDot = aiHigh ? '🟡' : '🟢';
+  const aiCls = aiHigh ? 'lv-warn' : '';
+
+  const activeHs = (worldData.hotspots || [])
+    .filter(h => h.status === 'critical' || h.status === 'elevated')
+    .sort((a, b) => (b.status === 'critical' ? 2 : 1) - (a.status === 'critical' ? 2 : 1));
+  const topHs = activeHs[0] || null;
+  const hsDot = topHs ? (topHs.status === 'critical' ? '🔴' : '🟡') : '⚪';
+  const hsCls = topHs ? (topHs.status === 'critical' ? 'lv-danger' : 'lv-warn') : '';
+  const hsName = topHs ? topHs.name.replace(/^[A-Za-z]+\s*/, '') : '地缘平静';
+  const hsSub = topHs
+    ? `${topHs.status === 'critical' ? '紧张' : '关注'}${activeHs.length > 1 ? ` (+${activeHs.length - 1})` : ''} · 点看要闻`
+    : '5 大航道平静 · 要闻';
+
+  // Update Geo tab badge simultaneously
+  const geoBadge = document.getElementById('geoTabBadge');
+  if (geoBadge) {
+    if (topHs) {
+      geoBadge.style.display = 'inline-block';
+      geoBadge.className = 'tab-badge ' + (topHs.status === 'critical' ? 'crit' : 'warn');
+      geoBadge.textContent = topHs.status === 'critical' ? '紧张' : '关注';
+    } else {
+      geoBadge.style.display = 'none';
     }
-  });
-  bodyEl.innerHTML = rowsHtml;
-
-  const expls = sorted.map(r => r.outlierExpl).filter(Boolean);
-  const fxFootnotes = `<div class="fn-small">* 消费与金融组仅计欧/英/瑞非美货币（美国为美元本位）；† 资源国仅计 5 种浮动货币（沙特里亚尔盯住美元未计入）。</div>`;
-  if (expls.length) {
-    noteEl.className = 'panel-foot';
-    noteEl.innerHTML = expls.map(e => `<div>💡 ${e}</div>`).join('') + fxFootnotes;
-  } else {
-    noteEl.className = 'panel-foot plain';
-    noteEl.innerHTML = fxFootnotes;
   }
-}
 
-function toggleAllMeans() {
-  showCompareMeans = !showCompareMeans;
-  const btn = document.getElementById('meanToggleBtn');
-  if (btn) {
-    btn.classList.toggle('active', showCompareMeans);
-    btn.textContent = showCompareMeans ? '收起均值 ▴' : '对照均值 ▾';
+  const chips = [];
+
+  // 1. S&P 500 (1M vs 1Y)
+  if (spx) {
+    chips.push(`
+      <div class="st-chip" onclick="openChart('${safeAttr(spx.chartKey)}','标普 500','pt','eq')" title="点击查看标普 500 20 年历史走势">
+        <div class="st-top"><span class="st-lbl">标普 500</span><span class="st-val">${fmtNum(spx.value, 0)}</span></div>
+        <div class="st-sub"><span>1M ${fmtPct(spx.changes?.['1m'], 1)} · 1Y ${fmtPct(spx.changes?.['1y'], 1)}</span></div>
+      </div>
+    `);
   }
-  renderStageCompare(worldData?.stages || []);
+
+  // 2. DXY (1M vs 1Y)
+  if (dxy) {
+    chips.push(`
+      <div class="st-chip" onclick="openChart('${safeAttr(dxy.chartKey)}','美元指数 DXY','pt','eq')" title="点击查看美元指数 DXY 20 年历史走势">
+        <div class="st-top"><span class="st-lbl">美元 DXY</span><span class="st-val">${fmtNum(dxy.value, 2)}</span></div>
+        <div class="st-sub"><span>1M ${fmtPct(dxy.changes?.['1m'], 1)} · 1Y ${fmtPct(dxy.changes?.['1y'], 1)}</span></div>
+      </div>
+    `);
+  }
+
+  // 3. US 10Y / 2Y -> toggles 2Y Carry & Curves Drawer
+  if (us10 && us2) {
+    chips.push(`
+      <div class="st-chip ${drawerOpen.carry ? 'open' : ''}" id="carryChip" onclick="toggleDrawer('carry')" title="点击展开 4 大 2Y 套息利差与 5 国 10Y-2Y 期限曲线">
+        <div class="st-top"><span class="st-lbl">美债 10Y / 2Y</span><span class="st-val">${us10.value.toFixed(2)}% / ${us2.value.toFixed(2)}%</span></div>
+        <div class="st-sub"><span>2Y 1M ${fmtPlainBp(us2.changes?.['1m'])} · 1Y ${fmtPlainBp(us2.changes?.['1y'])}</span><span class="st-caret">${drawerOpen.carry ? '▴' : '▾'}</span></div>
+      </div>
+    `);
+  }
+
+  // 4. US HY OAS -> toggles 8 Credit Stress Indicators Drawer
+  if (hy) {
+    const c1m = hy.changes?.['1m'], c2m = hy.widen2m;
+    chips.push(`
+      <div class="st-chip ${hyCls} ${drawerOpen.credit ? 'open' : ''}" id="creditChip" onclick="toggleDrawer('credit')" title="点击展开 8 项近期信用与波动率风险指标">
+        <div class="st-top"><span class="st-lbl">${hyDot} HY 利差</span><span class="st-val">${hy.value != null ? Math.round(hy.value) + ' bp' : '—'}</span></div>
+        <div class="st-sub"><span>1M ${fmtPlainBp(c1m)}${c2m != null ? ' · 2M ' + fmtPlainBp(c2m) : ''}</span><span class="st-caret">${drawerOpen.credit ? '8项▴' : '8项▾'}</span></div>
+      </div>
+    `);
+  }
+
+  // 5. AI 5Y CDS -> opens 12-company breakdown modal directly
+  if (ai) {
+    const med = ai.coreMedian != null ? Math.round(ai.coreMedian) : '—';
+    chips.push(`
+      <div class="st-chip ${aiCls}" onclick="openChart('${safeAttr(ai.chartKey)}','AI 企业违约保险（5Y CDS）','bp','bp')" title="点击查看 12 家 AI 企业 5Y CDS 成分明细与走势">
+        <div class="st-top"><span class="st-lbl">${aiDot} AI 5Y CDS</span><span class="st-val">${ai.value != null ? Math.round(ai.value) + ' bp' : '—'}</span></div>
+        <div class="st-sub"><span>中位 ${med}bp · ${aiHigh ? '近4年高位' : '平稳'}</span><span class="st-caret">12家↗</span></div>
+      </div>
+    `);
+  }
+
+  // 6. Live Geopolitical Hotspot -> jumps directly to Tab 4 Geo & News
+  chips.push(`
+    <div class="st-chip ${hsCls}" onclick="setMatrixTab('geo')" title="点击切至「地缘与要闻」查看 5 大热点与 14 条精选快讯">
+      <div class="st-top"><span class="st-lbl">${hsDot} 地缘航道</span><span class="st-val" style="font-family:var(--font);font-size:12.5px">${hsName}</span></div>
+      <div class="st-sub"><span>${hsSub}</span><span class="st-caret">↗</span></div>
+    </div>
+  `);
+
+  el.innerHTML = chips.join('');
 }
 
-function jumpToGroup(stageId) {
-  const nextGrp = (currentGroup === stageId) ? 'all' : stageId;
-  setGroupFilter(nextGrp);
-}
-
-// ── COMPACT RECENT RISK & RATES INLINE DRAWERS (EXPLICIT TIME HORIZON) ──
+// ── DRAWERS (MUTUALLY EXCLUSIVE) ──
 function toggleDrawer(which) {
   const other = which === 'credit' ? 'carry' : 'credit';
   drawerOpen[which] = !drawerOpen[which];
   if (drawerOpen[which]) drawerOpen[other] = false;
   for (const k of ['credit', 'carry']) {
     const body = document.getElementById(k + 'DrawerBody');
-    const btn = document.getElementById(k + 'Toggle');
     if (body) body.classList.toggle('open', drawerOpen[k]);
-    if (btn) {
-      btn.classList.toggle('open', drawerOpen[k]);
-      if (k === 'credit') btn.textContent = drawerOpen[k] ? '收起 8 项风险指标 ▴' : '查看 8 项风险指标 ▾';
-      if (k === 'carry')  btn.textContent = drawerOpen[k] ? '收起 2Y 套息与曲线 ▴' : '2Y 套息与曲线 ▾';
-    }
   }
+  renderStatusStrip();
 }
 
-function renderCreditDrawer(cs, hotspots) {
+function renderCreditDrawer(cs) {
   if (!cs) return;
-  const v = cs.verdict || {};
-  const strip = document.getElementById('recentStrip');
-  const hd = document.getElementById('creditHeadline');
   const grid = document.getElementById('stressGrid');
-
-  if (strip) strip.className = 'recent-strip lv-' + (v.level || 'calm');
+  const titleEl = document.getElementById('creditDrawerTitle');
   const items = cs.items || [];
   const hy = items.find(i => (i.chartKey || '').includes('BAMLH0A0HYM2'));
-  const ai = items.find(i => i.isAiCds);
-  const lvIcon = { calm:'🟢', equity_only:'🔵', warn:'🟡', crisis:'🔴' }[v.level] || '🟢';
-
-  // Build crisp 1-line recent risk summary combining US HY OAS (explicit 1M/2M) + AI CDS + active hotspot
-  const segs = [];
-  if (hy && hy.value != null) {
-    const c1m = hy.changes?.['1m'];
-    const c2m = hy.widen2m;
-    const m1Txt = c1m != null
-      ? `近 1 月美国高收益债利差${c1m >= 0 ? '扩大 ' + Math.round(c1m) : '收窄 ' + Math.round(Math.abs(c1m))} bp 至 ${Math.round(hy.value)} bp`
-      : `美国高收益债利差 ${Math.round(hy.value)} bp`;
-    const m2Txt = c2m != null ? `（近 2 月 ${c2m >= 0 ? '+' : '−'}${Math.round(Math.abs(c2m))} bp）` : '';
-    segs.push(m1Txt + m2Txt);
-  } else if (v.badge) {
-    segs.push(v.badge);
+  if (titleEl && hy && hy.value != null) {
+    titleEl.textContent = `🛡️ 近期信用与波动率监控｜美高收益债利差近 1 月 ${fmtPlainBp(hy.changes?.['1m'])} 至 ${Math.round(hy.value)} bp（近 2 月 ${fmtPlainBp(hy.widen2m)}）· 点击弹图`;
   }
-  if (ai && ai.value != null) {
-    const medStr = ai.coreMedian != null ? `（中位 ${Math.round(ai.coreMedian)} bp）` : '';
-    segs.push(`<span class="recent-link" onclick="openChart('${safeAttr(ai.chartKey)}','AI 企业违约保险（5Y CDS）','bp','bp')" title="点击查看 12 家 AI 企业 5Y CDS 明细">AI 7 家违约保险均值 ${Math.round(ai.value)} bp${medStr}</span>`);
-  }
-  const activeHs = (hotspots || [])
-    .filter(h => h.status === 'critical' || h.status === 'elevated')
-    .sort((a, b) => (b.status === 'critical' ? 2 : 1) - (a.status === 'critical' ? 2 : 1));
-  if (activeHs.length) {
-    const hs0 = activeHs[0];
-    const dot = hs0.status === 'critical' ? '🔴' : '🟡';
-    const shortName = hs0.name.replace(/^[A-Za-z]+\s*/, '');
-    segs.push(`<a href="#hotspotsCard" class="recent-link">${dot} ${shortName}${hs0.status === 'critical' ? '紧张' : '关注'}</a>`);
-  }
-  hd.innerHTML = `${lvIcon} 近期风险｜${segs.join(' · ')}`;
-
   grid.innerHTML = items.map(it => {
     const val = it.value;
     let lvCls = '', dotCls = 'dot-ok', dotTxt = '平稳';
-    let cardTitle = it.label;
-    let cardSub = it.sub || '';
+    let cardTitle = it.label, cardSub = it.sub || '';
     if (it.isAiCds) {
       cardTitle = 'AI 企业违约保险（5Y CDS）';
       const medStr = it.coreMedian != null ? Math.round(it.coreMedian) : '—';
@@ -1094,10 +958,7 @@ function renderCreditDrawer(cs, hotspots) {
       const isHigh = (val != null && val >= 130) || (it.z4y != null && it.z4y >= 85);
       if (isHigh) {
         lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '近四年高位';
-        cardSub = `AI 企业违约保险成本处于近四年高位 · 7 家均值 ${avgStr} bp，中位数 ${medStr} bp（点看 12 家明细）`;
-      } else if (val != null && val >= 90) {
-        lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '偏高';
-        cardSub = `7 家核心均值 ${avgStr} bp，中位数 ${medStr} bp（点看 12 家成分明细）`;
+        cardSub = `处于近四年高位 · 7 家均值 ${avgStr} bp，中位数 ${medStr} bp（点看 12 家明细）`;
       } else {
         cardSub = `7 家核心均值 ${avgStr} bp，中位数 ${medStr} bp（点看 12 家成分明细）`;
       }
@@ -1134,7 +995,7 @@ function renderCarryDrawer(cc) {
     return `
       <div class="carry-row" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.emoji + ' ' + it.label)}','bp','bp')">
         <div><div class="cr-name">${it.emoji} ${it.label}</div><div class="cr-sub">${it.sub} · ${legStr}</div></div>
-        <div class="cr-right"><div class="cr-val">${vStr}</div><div class="cr-chg">近1月 ${fmtBp(it.changes?.['1m'], false)} · 1Y ${fmtBp(it.changes?.['1y'], false)}</div></div>
+        <div class="cr-right"><div class="cr-val">${vStr}</div><div class="cr-chg">1M ${fmtBp(it.changes?.['1m'], false)} · 1Y ${fmtBp(it.changes?.['1y'], false)}</div></div>
       </div>
     `;
   }).join('');
@@ -1148,22 +1009,76 @@ function renderCarryDrawer(cc) {
     return `
       <div class="carry-row" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.emoji + ' ' + it.label + ' 期限曲线')}','bp','bp')">
         <div><div class="cr-name">${it.emoji} ${it.label}<span class="curve-state ${stCls}">${stShort}</span></div><div class="cr-sub">${it.sub} · ${legStr}</div></div>
-        <div class="cr-right"><div class="cr-val ${v != null && v < 0 ? 'neg' : ''}">${vStr}</div><div class="cr-chg">近1月 ${fmtBp(it.changes?.['1m'], false)} · 1Y ${fmtBp(it.changes?.['1y'], false)}</div></div>
+        <div class="cr-right"><div class="cr-val ${v != null && v < 0 ? 'neg' : ''}">${vStr}</div><div class="cr-chg">1M ${fmtBp(it.changes?.['1m'], false)} · 1Y ${fmtBp(it.changes?.['1y'], false)}</div></div>
       </div>
     `;
   }).join('');
 }
 
-// ── UNIFIED 18-COUNTRY MATRIX (ALIGNED WITH 4-GROUP ORDER + PRESERVED FILTER & DRAWER) ──
-function getFilteredStages() {
-  const all = worldData?.stages || [];
-  let ordered = all;
-  if (sortedStageIds.length) {
-    const rank = Object.fromEntries(sortedStageIds.map((id, i) => [id, i]));
-    ordered = [...all].sort((a, b) => (rank[a.id] ?? 99) - (rank[b.id] ?? 99));
+// ── FRESH MACRO RELEASES (BADGE ON MACRO TAB + TICKER INSIDE MACRO TAB) ──
+function renderReleaseTicker(stages) {
+  const el = document.getElementById('releaseTicker');
+  const badge = document.getElementById('macroFreshBadge');
+  if (!stages) return;
+
+  const releases = [];
+  for (const st of stages) {
+    for (const c of (st.countries || [])) {
+      const m = c.macro || {};
+      for (const def of [
+        { k:'pmi', lbl:'PMI', unit:'', kind:'pmi', dec:1 },
+        { k:'cpi', lbl:'CPI', unit:'%', kind:'abs', dec:1 },
+        { k:'unemp', lbl:'失业率', unit:'%', kind:'abs', dec:1 },
+      ]) {
+        const x = m[def.k];
+        if (x && x.value != null && x.date) {
+          releases.push({
+            date: x.date, emoji: c.emoji, name: c.name, lbl: def.lbl,
+            val: x.value, prev: x.prevValue, delta: x.delta,
+            unit: def.unit, dec: def.dec, kind: def.kind, sub: x.sub || '', chartKey: x.chartKey,
+          });
+        }
+      }
+    }
   }
-  if (currentGroup === 'all') return ordered;
-  return ordered.filter(s => s.id === currentGroup);
+  releases.sort((a, b) => {
+    if (b.date !== a.date) return b.date.localeCompare(a.date);
+    const pa = a.lbl === 'PMI' ? 1 : 0, pb = b.lbl === 'PMI' ? 1 : 0;
+    if (pb !== pa) return pb - pa;
+    return Math.abs(b.delta || 0) - Math.abs(a.delta || 0);
+  });
+
+  // Count releases from the most recent 7 calendar days relative to latest release date (or today)
+  const refDate = releases.length ? new Date(releases[0].date + 'T00:00:00Z').getTime() : Date.now();
+  const freshCnt = releases.filter(r => {
+    const t = new Date(r.date + 'T00:00:00Z').getTime();
+    return Number.isFinite(t) && (refDate - t) <= 3 * 86400000;
+  }).length;
+  if (badge) {
+    if (freshCnt > 0) {
+      badge.style.display = 'inline-block';
+      badge.textContent = `${Math.min(freshCnt, 99)}新`;
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  if (!el) return;
+  const top = releases.slice(0, 7);
+  if (!top.length) { el.innerHTML = '<span class="na">暂无近期宏观公布</span>'; return; }
+  el.innerHTML = top.map((r, i) => {
+    const prevTxt = r.prev != null ? ` <span class="tk-prev">(前值 ${r.prev.toFixed(r.dec)}${r.unit})</span>` : '';
+    const title = `${r.emoji} ${r.name} · ${r.lbl}${r.sub ? ' (' + r.sub + ')' : ''}`;
+    const tip = `最新公布日 ${r.date} · 点击查看数十年历史走势`;
+    const sep = i > 0 ? '<span class="tk-sep">·</span>' : '';
+    return `${sep}<span class="tk-item" title="${safeAttr(tip)}" onclick="openChart('${safeAttr(r.chartKey)}','${safeAttr(title)}','${safeAttr(r.unit || 'pt')}','${r.kind}')">${r.emoji} <b>${r.name}</b> ${r.lbl} <b>${r.val.toFixed(r.dec)}${r.unit}</b>${prevTxt}</span>`;
+  }).join('');
+}
+
+// ── UNIFIED 18-COUNTRY MATRIX (PIVOT GROUP MEDIANS + MOVERS ONLY + INLINE ARCHIVE) ──
+function getFilteredStageStats() {
+  if (currentGroup === 'all') return stageStatsCache;
+  return stageStatsCache.filter(r => r.st.id === currentGroup);
 }
 
 function buildCountryDetailRow(c) {
@@ -1214,10 +1129,31 @@ function buildCountryDetailRow(c) {
   `;
 }
 
+function updateControlsUI(moversCount) {
+  const mBtn = document.getElementById('moverToggleBtn');
+  if (mBtn) {
+    mBtn.classList.toggle('active', moversOnly);
+    mBtn.textContent = moversOnly ? `⚡ 仅看异动 (${moversCount})` : `⚡ 仅看异动 (${moversCount})`;
+  }
+  const fBtn = document.getElementById('foldAllBtn');
+  if (fBtn) {
+    const allIds = stageStatsCache.map(r => r.st.id);
+    const allFolded = allIds.length > 0 && allIds.every(id => !!collapsedGroups[id]);
+    fBtn.classList.toggle('active', allFolded);
+    fBtn.textContent = allFolded ? '⊟ 展开 18 国' : '⊞ 仅看 4 组';
+    fBtn.style.display = currentTab === 'market' ? '' : 'none';
+  }
+  const ctrl = document.getElementById('matrixControls');
+  if (ctrl) ctrl.style.display = (currentTab === 'market' || currentTab === 'macro') ? 'flex' : 'none';
+}
+
 function renderMarketTable() {
   const body = document.getElementById('marketBody');
-  const stages = getFilteredStages();
-  // Consistent bar scale across all 18 countries for the selected timeframe
+  const rows = getFilteredStageStats();
+  const moversMap = buildMoversMap(worldData?.stages || [], currentTf);
+  const moversCount = Object.keys(moversMap).length;
+  updateControlsUI(moversCount);
+
   const allUsdAbs = (worldData?.stages || [])
     .flatMap(s => s.countries)
     .map(c => Math.abs(c.equityUsd?.changes?.[currentTf] || 0));
@@ -1225,45 +1161,89 @@ function renderMarketTable() {
   const maxUsdScale = Math.max(minFloor, ...allUsdAbs) * 1.05;
 
   let html = '';
-  for (const st of stages) {
+  let renderedCountries = 0;
+
+  rows.forEach((row, idx) => {
+    const st = row.st;
+    const groupName = st.shortTitle.replace(/^[①②③④]\s*/, '');
+    const isFolded = !!collapsedGroups[st.id];
+    const visibleCountries = moversOnly
+      ? st.countries.filter(c => !!moversMap[c.code])
+      : st.countries;
+
+    // When moversOnly is active and not folded, hide groups with zero movers
+    if (moversOnly && !isFolded && visibleCountries.length === 0) return;
+
+    const leadTag = (currentGroup === 'all' && idx === 0) ? '<span class="lead-pill">领跑</span>' : '';
+    const cntTxt = moversOnly && !isFolded
+      ? `${visibleCountries.length}/${st.countries.length}国`
+      : `${st.countries.length}国`;
+    const flagsHtml = isFolded ? `<span style="font-size:11px;letter-spacing:1px">${st.countries.map(c => c.emoji).join(' ')}</span>` : '';
+    const outlierHtml = row.outlierShort
+      ? `<span class="sg-outlier" title="${safeAttr(row.outlierTip)}">⚠ ${row.outlierShort}</span>`
+      : '';
+    let fxMark = '';
+    if (row.hasUsDxy) fxMark = `<span class="fn-m" title="仅计 ${row.floatFxCnt} 种非美货币（欧/英/瑞），美国为美元本位">*</span>`;
+    else if (row.hasPegFx) fxMark = `<span class="fn-m" title="仅计 ${row.floatFxCnt} 种浮动货币（剔除沙特里亚尔）">†</span>`;
+
+    const groupIcon = (st.title.match(/^(\S+)/) || ['',''])[1];
+    const meanTip = `本币均值 ${fmtPlainPct(row.avgLoc)} · 折美元均值 ${fmtPlainPct(row.avgUsd)} · 债息均值 ${fmtPlainBp(row.avgBp)}`;
+
+    // PIVOT GROUP HEADER ROW WITH COLUMN-ALIGNED MEDIANS & DIVERGING BAR!
     html += `
-      <tr class="stage-group-row" id="stage_${st.id}">
-        <td colspan="5">
-          <div class="sg-wrap">
-            <span class="sg-title">${st.title}</span>
-            <span class="sg-sub">${st.subtitle}</span>
+      <tr class="stage-group-row" id="stage_${st.id}" onclick="toggleGroupCollapse('${st.id}')" title="点击折叠/展开「${groupName}」明细 · ${meanTip}">
+        <td>
+          <div class="sg-left">
+            <span class="sg-caret">${isFolded ? '▸' : '▾'}</span>
+            <span class="grp-pill grp-${st.id}">${groupIcon} ${groupName}</span>
+            ${leadTag}
+            <span class="sg-cnt">${cntTxt}</span>
+            ${flagsHtml}
+            ${outlierHtml}
           </div>
         </td>
+        <td class="num"><span class="med-tag">中位</span>${fmtPct(row.medLoc, 1)}</td>
+        <td class="num bar-td"><span class="bar-wrap"><span class="bar-val">${fmtPct(row.medUsd, 1)}</span>${buildDivergingBar(row.medUsd, maxUsdScale, 88)}</span></td>
+        <td class="num">${fmtBp(row.medBp, true)}</td>
+        <td class="num">${fmtPct(row.medFx, 1)}${fxMark}</td>
       </tr>
     `;
-    for (const c of st.countries) {
+
+    if (isFolded) return;
+
+    for (const c of visibleCountries) {
+      renderedCountries++;
       const eq = c.equity || {}, eqU = c.equityUsd || eq, bd = c.bond || {}, fx = c.fx || {};
       const isExp = expandedCountry === c.code;
       const locChg = eq.changes?.[currentTf];
       const usdChg = eqU.changes?.[currentTf];
       const bdChg  = bd.changes?.[currentTf];
       const fxChg  = fx.changes?.[currentTf];
+      const mTag   = moversMap[c.code];
 
       const nameHtml = c.link
         ? `<a href="${c.link}" onclick="event.stopPropagation()" title="进入美国详细宏观面板">${c.name} ↗</a>`
         : c.name;
+      const reasonBadge = (moversOnly && mTag)
+        ? `<span class="pill ${mTag.cls}" style="margin-left:4px">${mTag.text}</span>`
+        : '';
 
       let fxCellHtml;
       if (c.code === 'US') {
         fxCellHtml = `
-          <td class="num-cell" onclick="openChart('${safeAttr(fx.chartKey)}','🇺🇸 美元指数 DXY','pt','eq')" title="点击查看美元指数 DXY 历史走势">
-            <span class="flat" style="font-family:var(--font);font-size:12.5px">美元本位</span>
+          <td class="num-cell" onclick="openChart('${safeAttr(fx.chartKey)}','🇺🇸 美元指数 DXY','pt','eq')">
+            <span class="flat" style="font-family:var(--font);font-size:12px">美元本位</span>
             <span class="sub-inline">DXY ${fmtNum(fx.value, 1)}</span>
           </td>`;
       } else if (fx.mode === 'fx_peg') {
         fxCellHtml = `
           <td class="num-cell" onclick="openChart('${safeAttr(fx.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+fx.pair)}','','fx')">
-            <span class="flat" style="font-family:var(--font);font-size:12.5px">盯住美元</span>
+            <span class="flat" style="font-family:var(--font);font-size:12px">盯住美元</span>
             <span class="sub-inline">${fx.pair}</span>
           </td>`;
       } else {
         fxCellHtml = `
-          <td class="num-cell" onclick="openChart('${safeAttr(fx.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+fx.pair)}','','fx')" title="点击查看 ${fx.pair} 汇率走势">
+          <td class="num-cell" onclick="openChart('${safeAttr(fx.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+fx.pair)}','','fx')">
             <span class="n-main">${fmtPct(fxChg, 1)}</span>
             <span class="sub-inline">${fx.pair}</span>
           </td>`;
@@ -1277,15 +1257,16 @@ function renderMarketTable() {
               <span>${c.emoji}</span>
               <span class="c-name">${nameHtml}</span>
               <span class="c-idx">${eq.label || ''}</span>
+              ${reasonBadge}
             </div>
           </td>
-          <td class="num-cell" onclick="openChart('${safeAttr(eq.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+eq.label)}','pt','eq')" title="点击查看 ${eq.label} 本币指数走势">
+          <td class="num-cell" onclick="openChart('${safeAttr(eq.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+eq.label)}','pt','eq')">
             <span class="n-main">${fmtPct(locChg, 1)}</span>
           </td>
-          <td class="num-cell bar-td" onclick="openChart('${safeAttr(eqU.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+eq.label+' (折美元)')}','${c.code==='US'?'pt':'$'}','eq')" title="点击查看 ${eq.label} 折美元历史走势">
-            <span class="bar-wrap"><span class="bar-val">${fmtPct(usdChg, 1)}</span>${buildDivergingBar(usdChg, maxUsdScale, 88, 'eq')}</span>
+          <td class="num-cell bar-td" onclick="openChart('${safeAttr(eqU.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+eq.label+' (折美元)')}','${c.code==='US'?'pt':'$'}','eq')">
+            <span class="bar-wrap"><span class="bar-val">${fmtPct(usdChg, 1)}</span>${buildDivergingBar(usdChg, maxUsdScale, 88)}</span>
           </td>
-          <td class="num-cell" onclick="openChart('${safeAttr(bd.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+bd.label)}','%','bond')" title="点击查看 ${bd.label} 收益率历史走势">
+          <td class="num-cell" onclick="openChart('${safeAttr(bd.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+bd.label)}','%','bond')">
             <span class="n-main">${fmtBp(bdChg, true)}</span>
             <span class="sub-inline">现 ${bd.value != null ? bd.value.toFixed(2) + '%' : '—'}</span>
           </td>
@@ -1294,6 +1275,10 @@ function renderMarketTable() {
       `;
       if (isExp) html += buildCountryDetailRow(c);
     }
+  });
+
+  if (moversOnly && renderedCountries === 0 && !rows.some(r => collapsedGroups[r.st.id])) {
+    html = `<tr><td colspan="5" style="text-align:center;padding:30px;color:#647880">当前周期（${currentTf.toUpperCase()}）暂无极端异动市场 · <a href="javascript:void(0)" onclick="toggleMoversOnly()" style="color:var(--accent-dark);font-weight:700">切回全部 18 国</a></td></tr>`;
   }
   body.innerHTML = html;
 }
@@ -1301,10 +1286,11 @@ function renderMarketTable() {
 function renderMacroTable() {
   const stripEl = document.getElementById('macroStrip');
   const bodyEl = document.getElementById('macroBody');
-  const allStages = worldData?.stages || [];
-  const stages = getFilteredStages();
+  const moversMap = buildMoversMap(worldData?.stages || [], currentTf);
+  updateControlsUI(Object.keys(moversMap).length);
 
-  stripEl.innerHTML = allStages.map(st => {
+  stripEl.innerHTML = stageStatsCache.map(row => {
+    const st = row.st;
     const pmis = st.countries.map(c => c.macro?.pmi?.value).filter(v => v != null);
     const cpis = st.countries.map(c => c.macro?.cpi?.value).filter(v => v != null);
     const uns  = st.countries.map(c => c.macro?.unemp?.value).filter(v => v != null);
@@ -1322,16 +1308,24 @@ function renderMacroTable() {
     `;
   }).join('');
 
+  const rows = getFilteredStageStats();
   let html = '';
-  for (const st of stages) {
+  for (const row of rows) {
+    const st = row.st;
+    const visibleCountries = moversOnly ? st.countries.filter(c => !!moversMap[c.code]) : st.countries;
+    if (moversOnly && visibleCountries.length === 0) continue;
+
     html += `
-      <tr class="stage-group-row">
+      <tr class="stage-group-row" style="cursor:default">
         <td colspan="5">
-          <div class="sg-wrap"><span class="sg-title">${st.title}</span><span class="sg-sub">点击国家展开股债汇全维档案 · 点击数字弹 10–56 年历史图</span></div>
+          <div class="sg-left">
+            <span class="grp-pill grp-${st.id}">${st.title}</span>
+            <span class="sg-cnt" style="font-family:var(--font);font-weight:500">点击国家展开股债汇档案 · 点击数字看数十年走势</span>
+          </div>
         </td>
       </tr>
     `;
-    for (const c of st.countries) {
+    for (const c of visibleCountries) {
       const m = c.macro || {};
       const pmi = m.pmi, cpi = m.cpi, un = m.unemp;
       const diag = diagnoseMacroQuadrant(m);
@@ -1384,6 +1378,7 @@ function renderMacroTable() {
 function renderHardTab() {
   const realEl = document.getElementById('realGrid');
   const pulseEl = document.getElementById('pulseGrid');
+  updateControlsUI(Object.keys(buildMoversMap(worldData?.stages || [], currentTf)).length);
   const stages = worldData?.realEconomy || [];
   realEl.innerHTML = stages.map(st => {
     const rows = (st.items || []).map(it => {
@@ -1427,10 +1422,30 @@ function renderHardTab() {
   }).join('');
 }
 
+// ── INTERACTIVE CONTROLS ──
 function toggleCountry(code) {
   expandedCountry = (expandedCountry === code) ? null : code;
   if (currentTab === 'market') renderMarketTable();
   if (currentTab === 'macro') renderMacroTable();
+}
+
+function toggleGroupCollapse(stageId) {
+  collapsedGroups[stageId] = !collapsedGroups[stageId];
+  renderMarketTable();
+}
+
+function toggleCollapseAll() {
+  const allIds = stageStatsCache.map(r => r.st.id);
+  const allFolded = allIds.length > 0 && allIds.every(id => !!collapsedGroups[id]);
+  for (const id of allIds) collapsedGroups[id] = !allFolded;
+  renderMarketTable();
+}
+
+function toggleMoversOnly() {
+  moversOnly = !moversOnly;
+  try { localStorage.setItem('world_movers_only', moversOnly ? '1' : '0'); } catch (_) {}
+  if (currentTab === 'market') renderMarketTable();
+  else if (currentTab === 'macro') renderMacroTable();
 }
 
 function setMatrixTab(tab) {
@@ -1439,19 +1454,21 @@ function setMatrixTab(tab) {
   document.getElementById('tabPanelMarket').style.display = tab === 'market' ? '' : 'none';
   document.getElementById('tabPanelMacro').style.display  = tab === 'macro'  ? '' : 'none';
   document.getElementById('tabPanelHard').style.display   = tab === 'hard'   ? '' : 'none';
-  document.getElementById('groupFilterPills').style.display = tab === 'hard' ? 'none' : '';
+  document.getElementById('tabPanelGeo').style.display    = tab === 'geo'    ? '' : 'none';
   if (worldData) {
     if (tab === 'market') renderMarketTable();
     else if (tab === 'macro') renderMacroTable();
-    else renderHardTab();
+    else if (tab === 'hard') renderHardTab();
+    else updateControlsUI(Object.keys(buildMoversMap(worldData.stages || [], currentTf)).length);
   }
 }
 
 function setGroupFilter(grp) {
   currentGroup = grp;
   document.querySelectorAll('#groupFilterPills .fp-btn').forEach(b => b.classList.toggle('active', b.dataset.grp === grp));
+  // If filtering to a specific group, auto-expand that group
+  if (grp !== 'all') collapsedGroups[grp] = false;
   if (worldData) {
-    renderStageCompare(worldData.stages || []);
     if (currentTab === 'market') renderMarketTable();
     else if (currentTab === 'macro') renderMacroTable();
   }
@@ -1465,17 +1482,18 @@ function setTf(tf) {
 
 function rerenderAll() {
   if (!worldData) return;
-  renderStageCompare(worldData.stages || []);
-  renderUsAnchorCard();
-  renderCreditDrawer(worldData.creditStress, worldData.hotspots);
+  computeStageStats(worldData.stages || []);
+  renderStatusStrip();
+  renderCreditDrawer(worldData.creditStress);
   renderCarryDrawer(worldData.carryAndCurves);
   renderReleaseTicker(worldData.stages || []);
   if (currentTab === 'market') renderMarketTable();
   else if (currentTab === 'macro') renderMacroTable();
-  else renderHardTab();
+  else if (currentTab === 'hard') renderHardTab();
+  else updateControlsUI(Object.keys(buildMoversMap(worldData.stages || [], currentTf)).length);
 }
 
-// ── HOTSPOTS & CURATED NEWS ──
+// ── TAB 4: HOTSPOTS & CURATED NEWS ──
 function timeAgo(d) {
   if (!d) return '';
   const m = Math.max(0, Math.floor((Date.now() - new Date(d).getTime()) / 60000));
