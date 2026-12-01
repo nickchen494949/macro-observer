@@ -31,6 +31,8 @@ Strictly incremental after initial backfill (~5-7s daily).
 
 import calendar
 import concurrent.futures
+import csv
+import io
 import json
 import os
 import re
@@ -46,6 +48,7 @@ except ImportError:
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 VAL_DIR = os.path.join(BASE_DIR, "data", "valuation")
+FRED_DIR = os.path.join(BASE_DIR, "data", "fred")
 ENV_PATH = os.path.join(BASE_DIR, ".env")
 
 # Verified Investing.com daily market series
@@ -517,6 +520,84 @@ def update_saudi_bond():
         return {"ok": False, "error": str(e), "cachedPoints": len(by_date)}
 
 
+def update_us_treasury_official():
+    """Zero-lag official US Treasury Daily Par Yield Curve (home.treasury.gov) — fills FRED H.15 1-2d publication lag."""
+    col_map = {
+        "3 Mo": "DGS3MO",
+        "1 Yr": "DGS1",
+        "2 Yr": "DGS2",
+        "3 Yr": "DGS3",
+        "5 Yr": "DGS5",
+        "7 Yr": "DGS7",
+        "10 Yr": "DGS10",
+        "20 Yr": "DGS20",
+        "30 Yr": "DGS30",
+    }
+    yr = datetime.now(timezone.utc).year
+    url = (
+        f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+        f"daily-treasury-rates.csv/{yr}/all?type=daily_treasury_yield_curve"
+        f"&field_tdr_date_value={yr}&page&_format=csv"
+    )
+    out = {}
+    try:
+        s = _session()
+        if s is not None:
+            r = s.get(url, timeout=20)
+            if r.status_code != 200 or not r.text:
+                return {"_error": f"HTTP {r.status_code}"}
+            text = r.text
+        else:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            text = urllib.request.urlopen(req, timeout=20).read().decode("utf-8")
+
+        parsed_by_id = {fid: {} for fid in col_map.values()}
+        reader = csv.DictReader(io.StringIO(text))
+        for row in reader:
+            raw_dt = (row.get("Date") or "").strip()
+            if not raw_dt:
+                continue
+            try:
+                dt_s = datetime.strptime(raw_dt, "%m/%d/%Y").strftime("%Y-%m-%d")
+            except Exception:
+                continue
+            for col, fid in col_map.items():
+                v_s = (row.get(col) or "").strip()
+                if not v_s:
+                    continue
+                try:
+                    parsed_by_id[fid][dt_s] = float(v_s)
+                except Exception:
+                    continue
+
+        for fid, new_map in parsed_by_id.items():
+            fp = os.path.join(FRED_DIR, f"{fid}.json")
+            if not os.path.exists(fp) or not new_map:
+                continue
+            with open(fp, "r", encoding="utf-8") as f:
+                doc = json.load(f)
+            vals = doc.get("values", [])
+            by_date = {str(d): float(v) for d, v in vals if v is not None}
+            last_stored = max(by_date.keys()) if by_date else ""
+            added = 0
+            for d, v in new_map.items():
+                if d > last_stored:
+                    by_date[d] = v
+                    added += 1
+            if added > 0:
+                sorted_vals = [[d, round(by_date[d], 4)] for d in sorted(by_date.keys())]
+                doc["values"] = sorted_vals
+                doc["updated"] = datetime.now(timezone.utc).isoformat()
+                with open(fp, "w", encoding="utf-8") as f:
+                    json.dump(doc, f)
+                out[fid] = {"ok": True, "added": added, "lastDate": sorted_vals[-1][0], "lastValue": sorted_vals[-1][1]}
+            else:
+                out[fid] = {"ok": True, "added": 0, "lastDate": last_stored, "lastValue": by_date.get(last_stored)}
+    except Exception as e:
+        out["_error"] = str(e)
+    return out
+
+
 def main():
     results = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
@@ -527,9 +608,10 @@ def main():
     results["WLD_BOND_SA"] = update_saudi_bond()
     results["WLD_REAL_WCI"] = update_drewry_wci()
     results.update(update_fred_em_oas())
+    treasury_res = update_us_treasury_official()
 
     ok_cnt = sum(1 for v in results.values() if v.get("ok"))
-    out = {"ok": ok_cnt >= 55, "okCount": ok_cnt, "total": len(results), "series": results}
+    out = {"ok": ok_cnt >= 55, "okCount": ok_cnt, "total": len(results), "series": results, "treasury": treasury_res}
     print(json.dumps(out))
 
 

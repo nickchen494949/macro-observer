@@ -861,7 +861,19 @@ async function updateWorldChain() {
               }
             }
           }
-          console.log(`  ✅ World Supply-Chain updated (${res.okCount}/${res.total} series, ${loaded} loaded)`);
+          let fredLoaded = 0;
+          for (const [fid, tr] of Object.entries(res.treasury || {})) {
+            if (!tr || !tr.ok) continue;
+            const fp = path.join(FRED_DIR, `${fid}.json`);
+            if (fs.existsSync(fp)) {
+              const d = JSON.parse(fs.readFileSync(fp, 'utf8'));
+              if (d && Array.isArray(d.values)) {
+                store.fred[fid] = d.values;
+                fredLoaded++;
+              }
+            }
+          }
+          console.log(`  ✅ World Supply-Chain updated (${res.okCount}/${res.total} series, ${loaded} loaded, ${fredLoaded} US Treasury yields synced)`);
         }
       } catch (e) {
         console.log(`  ⚠️  World Supply-Chain update failed: ${e.message}`);
@@ -4254,45 +4266,109 @@ const server = http.createServer(async (req, res) => {
       return { id: st.id, title: st.title, shortTitle: st.shortTitle, subtitle: st.subtitle, countries };
     });
 
-    // 2. Credit Spreads & Bond Volatility Monitor (MOVE vs VIX + US HY / EM OAS / CDX / AI 5Y CDS)
+    // 2. Credit Spreads & Bond Volatility Monitor (MOVE vs VIX + US HY / EM OAS / CDX / AI 5Y CDS + Full 12-Company Breakdown)
     const usHyBpVals = (store.fred['BAMLH0A0HYM2'] || []).map(([d, v]) => [d, +(v * 100).toFixed(1)]);
-    const movePack  = buildPackFromVals(store.valuation['WLD_MOVE'],       'MOVE 美债波动率',   'val:WLD_MOVE',        'abs', { unit:'pt', sub:'ICE BofA 美债隐含波动（>100警戒 / >120危机）', warn:100, danger:120 });
+    let hyWiden2m = null, hyPeak2m = null;
+    if (usHyBpVals.length >= 2) {
+      const curHy = usHyBpVals[usHyBpVals.length - 1][1];
+      const cut2m = new Date(usHyBpVals[usHyBpVals.length - 1][0] + 'T00:00:00Z');
+      cut2m.setUTCDate(cut2m.getUTCDate() - 60);
+      const cutStr = cut2m.toISOString().slice(0, 10);
+      let base2m = null;
+      const win2m = [];
+      for (let i = usHyBpVals.length - 1; i >= 0; i--) {
+        if (usHyBpVals[i][0] >= cutStr) win2m.push(usHyBpVals[i][1]);
+        if (usHyBpVals[i][0] <= cutStr) { base2m = usHyBpVals[i][1]; break; }
+      }
+      if (base2m != null) hyWiden2m = +(curHy - base2m).toFixed(1);
+      if (win2m.length) hyPeak2m = Math.round(Math.max(...win2m));
+    }
+
+    // Build transparent AI 5Y CDS breakdown (exact 7 Core IG constituents of AIC_CDS_AI_AVG + 5 extended high-beta refs)
+    const AI_CDS_META = [
+      { key:'ORACLE',    name:'Oracle 甲骨文',    ticker:'ORCL', rating:'BBB',  core:true  },
+      { key:'BROADCOM',  name:'Broadcom 博通',    ticker:'AVGO', rating:'BBB+', core:true  },
+      { key:'NVIDIA',    name:'NVIDIA 英伟达',    ticker:'NVDA', rating:'AA-',  core:true  },
+      { key:'META',      name:'Meta Platforms',   ticker:'META', rating:'AA-',  core:true  },
+      { key:'AMAZON',    name:'Amazon 亚马逊',    ticker:'AMZN', rating:'AA',   core:true  },
+      { key:'ALPHABET',  name:'Alphabet 谷歌',    ticker:'GOOGL',rating:'AA+',  core:true  },
+      { key:'MICROSOFT', name:'Microsoft 微软',   ticker:'MSFT', rating:'AAA',  core:true  },
+      { key:'COREWEAVE', name:'CoreWeave (AI云)', ticker:'CRWV', rating:'B+',   core:false },
+      { key:'SOFTBANK',  name:'SoftBank 软银',    ticker:'SFTBY',rating:'BB+',  core:false },
+      { key:'AMD',       name:'AMD 超威半导体',   ticker:'AMD',  rating:'A',    core:false },
+      { key:'INTEL',     name:'Intel 英特尔',     ticker:'INTC', rating:'BBB',  core:false },
+      { key:'DELL',      name:'Dell 戴尔',        ticker:'DELL', rating:'BBB',  core:false },
+    ];
+    const buildCdsComp = (m) => {
+      const arr = store.valuation['AIC_CDS_' + m.key] || [];
+      const pk = buildPackFromVals(arr, `${m.name} 5Y CDS`, 'val:AIC_CDS_' + m.key, 'bp');
+      return {
+        key: m.key, name: m.name, ticker: m.ticker, rating: m.rating, core: m.core,
+        value: pk.value, chg1m: pk.changes?.['1m'] ?? null, chg1w: pk.changes?.['1w'] ?? null,
+        date: pk.date, chartKey: pk.chartKey,
+      };
+    };
+    const core7 = AI_CDS_META.filter(m => m.core).map(buildCdsComp).sort((a, b) => (b.value ?? -1) - (a.value ?? -1));
+    const extended5 = AI_CDS_META.filter(m => !m.core).map(buildCdsComp).sort((a, b) => (b.value ?? -1) - (a.value ?? -1));
+    const coreVals = core7.map(x => x.value).filter(v => v != null).sort((a, b) => a - b);
+    const coreMean = coreVals.length ? +(coreVals.reduce((a, b) => a + b, 0) / coreVals.length).toFixed(1) : null;
+    const coreMedian = coreVals.length
+      ? (coreVals.length % 2 ? coreVals[coreVals.length >> 1] : +((coreVals[(coreVals.length >> 1) - 1] + coreVals[coreVals.length >> 1]) / 2).toFixed(1))
+      : null;
+
+    const movePack  = buildPackFromVals(store.valuation['WLD_MOVE'],       'MOVE 美债波动率',   'val:WLD_MOVE',        'abs', { unit:'pt', sub:'ICE BofA 美债隐含波动（≥100警戒 / ≥120危机）', warn:100, danger:120 });
     const vixPack   = buildPackFromVals(store.yahoo['^VIX'],               'VIX 美股恐慌指数',  '^VIX',                'abs', { unit:'pt', sub:'标普500 30日波动（对照MOVE辨别股市回调vs危机）', warn:22,  danger:30  });
-    const usHyPack  = buildPackFromVals(usHyBpVals,                        'US HY OAS 垃圾债利差','wldbp:BAMLH0A0HYM2', 'bp',  { unit:'bp', sub:'美国高收益企业债 OAS（>400bp融资紧张）', warn:400, danger:500 });
+    const usHyPack  = buildPackFromVals(usHyBpVals,                        'US HY OAS 垃圾债利差','wldbp:BAMLH0A0HYM2', 'bp',  {
+      unit:'bp', warn:350, danger:500, widen2m: hyWiden2m, peak2m: hyPeak2m,
+      trendWarn: hyWiden2m != null && hyWiden2m >= 50,
+      sub: `美高收益债 OAS（≥350bp或2M+50bp黄灯${hyWiden2m != null ? ` · 2M ${hyWiden2m >= 0 ? '+' : ''}${Math.round(hyWiden2m)}bp` : ''}${hyPeak2m != null ? ` · 2M高 ${hyPeak2m}bp` : ''}）`,
+    });
     const emOasPack = buildPackFromVals(store.valuation['WLD_EM_OAS'],     'EM OAS 新兴市场利差', 'val:WLD_EM_OAS',     'bp',  { unit:'bp', sub:'ICE BofA 新兴市场企业+主权债 OAS（FRED 3Y日频）', warn:260, danger:350 });
     const emHyPack  = buildPackFromVals(store.valuation['WLD_EM_HY_OAS'],  'EM HY OAS 新兴高息债','val:WLD_EM_HY_OAS',  'bp',  { unit:'bp', sub:'新兴市场高收益债利差（危机传染金丝雀）', warn:550, danger:700 });
     const cdxIgPack = buildPackFromVals(store.valuation['AIC_CDS_CDX_IG'], 'CDX IG 5Y 投资级CDS','val:AIC_CDS_CDX_IG', 'bp',  { unit:'bp', sub:'北美投资级大企业5Y违约保险（DTCC日频）', warn:70,  danger:95  });
     const cdxHyPack = buildPackFromVals(store.valuation['AIC_CDS_CDX_HY'], 'CDX HY 5Y 高收益CDS','val:AIC_CDS_CDX_HY', 'bp',  { unit:'bp', sub:'北美高收益5Y违约保险（DTCC日频）', warn:400, danger:500 });
-    const aiCdsPack = buildPackFromVals(store.valuation['AIC_CDS_AI_AVG'], 'AI 巨头 5Y CDS 均值','val:AIC_CDS_AI_AVG', 'bp',  { unit:'bp', sub:'AI核心龙头5Y违约保险均值（DTCC日频）', warn:90,  danger:130 });
+    const aiCdsPack = buildPackFromVals(store.valuation['AIC_CDS_AI_AVG'], 'AI 巨头 5Y CDS 均值','val:AIC_CDS_AI_AVG', 'bp',  {
+      unit:'bp', warn:90, danger:130, isAiCds: true, coreMedian,
+      sub: `7大IG核心等权均值（中位 ${coreMedian != null ? Math.round(coreMedian) + 'bp' : '—'} · 点击看12家成分明细）`,
+    });
 
-    const mv = movePack.value, vx = vixPack.value, hy = usHyPack.value, em = emOasPack.value;
+    const mv = movePack.value, vx = vixPack.value, hy = usHyPack.value, em = emOasPack.value, aiC = aiCdsPack.value;
+    const hyPathTxt = `${hy != null ? Math.round(hy) : '—'}bp${hyWiden2m != null ? ` (2M ${hyWiden2m >= 0 ? '+' : ''}${Math.round(hyWiden2m)}bp${hyPeak2m && hyPeak2m > (hy || 0) ? `, 曾触${hyPeak2m}bp` : ''})` : ''}`;
+    const aiTxt = aiC != null ? ` · AI 7巨头CDS均值 ${Math.round(aiC)}bp(中位${coreMedian != null ? Math.round(coreMedian) : '—'}bp)` : '';
     let stressVerdict = {
       level: 'calm',
       badge: '🟢 信用与债市平稳 · 无系统性危机信号',
-      detail: `MOVE ${mv != null ? mv.toFixed(1) : '—'} · VIX ${vx != null ? vx.toFixed(1) : '—'} · 美高收益利差 ${hy != null ? Math.round(hy) : '—'}bp · 新兴市场利差 ${em != null ? Math.round(em) : '—'}bp — 债券流动性与企业信用均处常态区间。`,
+      detail: `MOVE ${mv != null ? mv.toFixed(1) : '—'} · VIX ${vx != null ? vx.toFixed(1) : '—'} · US HY ${hyPathTxt} · EM OAS ${em != null ? Math.round(em) : '—'}bp — 债市流动性与企业信用均处常态区间。`,
     };
     if ((mv != null && mv >= 120 && vx != null && vx >= 25) || (hy != null && hy >= 500) || (em != null && em >= 350)) {
       stressVerdict = {
         level: 'crisis',
         badge: '🔴 系统性流动性 / 信用危机警报',
-        detail: `MOVE(${mv?.toFixed(1) ?? '—'}) 与信用利差(US HY ${hy != null ? Math.round(hy) : '—'}bp / EM ${em != null ? Math.round(em) : '—'}bp)同步飙升，超出普通股市回调范畴，警惕流动性踩踏！`,
+        detail: `MOVE(${mv?.toFixed(1) ?? '—'}) 与信用利差(US HY ${hyPathTxt} / EM ${em != null ? Math.round(em) : '—'}bp)同步飙升，超出普通股市回调范畴，警惕流动性踩踏！`,
       };
-    } else if ((mv != null && mv >= 100) || (hy != null && hy >= 400) || (em != null && em >= 260) || (vx != null && vx >= 25 && mv != null && mv >= 90)) {
+    } else if ((mv != null && mv >= 100) || (hy != null && hy >= 350) || (hyWiden2m != null && hyWiden2m >= 50) || (em != null && em >= 260) || (vx != null && vx >= 25 && mv != null && mv >= 90)) {
       stressVerdict = {
         level: 'warn',
-        badge: '🟡 债市波动或信用利差升温 · 提高警惕',
-        detail: `债市波动(MOVE ${mv?.toFixed(1) ?? '—'})或信用利差(US HY ${hy != null ? Math.round(hy) : '—'}bp / EM ${em != null ? Math.round(em) : '—'}bp)逼近警戒线，需密切关注融资端传导。`,
+        badge: '🟡 信用利差边际转黄 · 局部信用承压警戒',
+        detail: `US HY OAS 达 ${hyPathTxt}，MOVE ${mv?.toFixed(1) ?? '—'} · VIX ${vx?.toFixed(1) ?? '—'}${aiTxt} — 尚未演变为系统性流动性危机，但广义信用已由绿转黄，需盯紧非科技企业发债与利差是否继续走阔。`,
       };
-    } else if (vx != null && vx >= 22 && (mv == null || mv < 100) && (hy == null || hy < 400)) {
+    } else if (vx != null && vx >= 22 && (mv == null || mv < 100) && (hy == null || hy < 350) && (hyWiden2m == null || hyWiden2m < 50)) {
       stressVerdict = {
         level: 'equity_only',
         badge: '🔵 仅股市去杠杆 / 估值回调 · 债市信用尚稳',
-        detail: `VIX(${vx.toFixed(1)})偏高，但 MOVE(${mv?.toFixed(1) ?? '—'})、US HY(${hy != null ? Math.round(hy) : '—'}bp)与 EM OAS(${em != null ? Math.round(em) : '—'}bp)并未失控，属于股市内部波动而非信用危机。`,
+        detail: `VIX(${vx.toFixed(1)})偏高，但 MOVE(${mv?.toFixed(1) ?? '—'})、US HY(${hyPathTxt})与 EM OAS(${em != null ? Math.round(em) : '—'}bp)仍平稳，属于股市内部波动而非广义信用危机。`,
       };
     }
     const creditStress = {
       verdict: stressVerdict,
       items: [movePack, vixPack, usHyPack, emOasPack, emHyPack, cdxIgPack, cdxHyPack, aiCdsPack],
+      aiCdsBreakdown: {
+        method: '等权均值 (Equal-Weight Mean · 7 家核心投资级 AI 巨头，DTCC 日频 5Y CDS)',
+        coreMean,
+        coreMedian,
+        core7,
+        extended5,
+      },
     };
 
     // 3. Short-End 2Y Carry Spreads & 10Y-2Y Sovereign Curves

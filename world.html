@@ -70,6 +70,8 @@
     .sm-box { background:#f8fafc; border:1px solid #f1f5f9; border-radius:9px; padding:7px 8px; text-align:center; }
     .sm-lbl { font-size:10px; color:var(--text3); font-weight:600; margin-bottom:2px; }
     .sm-val { font-family:var(--mono); font-size:13px; font-weight:700; }
+    .sm-mean { font-family:var(--mono); font-size:10px; color:var(--text3); margin-top:2px; }
+    .sm-mean.skew { color:#b45309; font-weight:700; }
     .stage-foot { font-size:11px; color:var(--text2); display:flex; justify-content:space-between; align-items:center; gap:6px; }
 
     /* CARDS & TABLES */
@@ -241,7 +243,24 @@
     .modal-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 22px; background:#f8fafc; border-bottom:1px solid var(--border); }
     .modal-stats { display:flex; gap:16px; font-family:var(--mono); font-size:12px; color:var(--text2); flex-wrap:wrap; }
     .modal-stats b { color:var(--text); }
-    .modal-body { padding:18px 22px 22px; height:400px; position:relative; }
+    .modal-body { padding:16px 22px 18px; height:340px; position:relative; flex-shrink:0; }
+    .modal-extra { display:none; padding:14px 22px 20px; border-top:1px solid var(--border); background:#fafbfd; overflow-y:auto; max-height:330px; }
+    .modal-extra.show { display:block; }
+    .cds-meta-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:12px; color:var(--text2); }
+    .cds-meta-bar b { color:var(--text); font-family:var(--mono); }
+    .cds-back-btn { border:1px solid var(--border); background:#fff; color:var(--accent-dark); border-radius:7px; padding:3px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
+    .cds-back-btn:hover { border-color:var(--accent); background:#eff6ff; }
+    .cds-sec-lbl { font-size:11px; font-weight:800; color:#475569; margin:10px 0 6px; letter-spacing:.2px; }
+    .cds-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:8px; }
+    .cds-chip { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 11px; background:#fff; border:1px solid var(--border); border-radius:9px; cursor:pointer; transition:.14s; }
+    .cds-chip:hover { border-color:var(--accent); background:#f5f8ff; transform:translateY(-1px); }
+    .cds-chip.active-chip { border-color:var(--accent); background:#eff6ff; box-shadow:0 0 0 2px rgba(59,130,246,0.16); }
+    .cds-chip-l { display:flex; flex-direction:column; gap:1px; }
+    .cds-chip-name { font-size:12px; font-weight:700; color:var(--text); }
+    .cds-chip-sub { font-size:10px; color:var(--text3); font-family:var(--mono); }
+    .cds-chip-r { text-align:right; font-family:var(--mono); }
+    .cds-chip-val { font-size:13px; font-weight:800; color:var(--text); }
+    .cds-chip-chg { font-size:10px; }
 
     .footer { text-align:center; padding:14px 28px 34px; font-size:12px; color:var(--text3); }
 
@@ -316,7 +335,7 @@
       <span style="font-weight:700;color:var(--text)">状态标签说明：</span>
       <span class="leg-item"><span class="pill pill-triple">🔴 股债汇三杀</span> 股跌 + 债息飙升 + 本币贬值（资金外逃警报）</span>
       <span class="leg-item"><span class="pill pill-strong">🟢 股汇双强</span> 股涨 + 本币升值（真金白银流入）</span>
-      <span class="leg-item"><span class="pill pill-fxrally">🟠 汇贬推股</span> 本币股涨但汇大贬（看 USD 真实回报！）</span>
+      <span class="leg-item"><span class="pill pill-fxrally">🟠 汇贬推股/吞涨幅</span> 本币股涨但汇贬吞噬≥50%涨幅或USD转负</span>
       <span class="leg-item"><span class="pill pill-yield">🟡 利率承压</span> 10Y 债息大涨（借钱成本抬升）</span>
       <span class="leg-item"><span class="pill pill-safe">🔵 避险买债</span> 股跌但债息回落（债市缓冲）</span>
     </div>
@@ -434,6 +453,7 @@
       <div class="modal-stats" id="modalStats"></div>
     </div>
     <div class="modal-body"><canvas id="modalCanvas"></canvas></div>
+    <div class="modal-extra" id="modalExtra"></div>
   </div>
 </div>
 
@@ -514,9 +534,16 @@ function diagnoseCountry(c, tf) {
     return { cls:'pill-triple', text:'🔴 股债汇三杀', tip:`${tf.toUpperCase()} 股市下跌、10Y 债息飙升且本币贬值，典型资金外流压力` };
   }
   if (eqLoc != null && eqLoc >= th.eq && fxDn) {
-    const usdNote = eqUsd != null ? ` (USD ${eqUsd >= 0 ? '+' : ''}${eqUsd.toFixed(2)}%)` : '';
-    const tag = (eqUsd != null && eqUsd < 0) ? '🟠 汇贬吞涨幅' : '🟠 汇贬推股';
-    return { cls:'pill-fxrally', text:tag, tip:`${tf.toUpperCase()} 本币股市上涨但本币大贬，外资真实美元回报打折${usdNote}` };
+    // Only flag FX-driven rally when FX depreciation actually flips USD negative OR eats >= 50% of local equity gain
+    const fxAteShare = (eqUsd != null && eqLoc > 0) ? (eqLoc - eqUsd) / eqLoc : 0;
+    const usdNeg = eqUsd != null && eqUsd <= 0;
+    if (usdNeg) {
+      return { cls:'pill-fxrally', text:'🟠 汇贬吞涨幅', tip:`${tf.toUpperCase()} 本币涨 +${eqLoc.toFixed(2)}%，但本币贬值导致 USD 回报转负 (${eqUsd.toFixed(2)}%)` };
+    }
+    if (fxAteShare >= 0.50) {
+      return { cls:'pill-fxrally', text:'🟠 汇贬推股', tip:`${tf.toUpperCase()} 本币涨 +${eqLoc.toFixed(2)}%，但汇贬吞噬 ${Math.round(fxAteShare*100)}% 涨幅（USD 仅 +${eqUsd.toFixed(2)}%）` };
+    }
+    // Otherwise genuine equity strength despite mild FX drag (e.g. Taiwan +48.8% local / +42.1% USD)
   }
   if (eqUp && (fxUp || c.fx?.mode === 'fx_peg')) {
     return { cls:'pill-strong', text:'🟢 股汇双强', tip:`${tf.toUpperCase()} 股市与本币同步走强，外资真金白银净流入` };
@@ -531,7 +558,8 @@ function diagnoseCountry(c, tf) {
     return { cls:'pill-triple', text:'🔴 股汇双弱', tip:`${tf.toUpperCase()} 股市与本币同步走弱` };
   }
   if (eqUp) {
-    return { cls:'pill-strong', text:'🟢 股市偏强', tip:`${tf.toUpperCase()} 股市上涨，债汇平稳` };
+    const usdExtra = (eqUsd != null && c.code !== 'US') ? `（本币 ${eqLoc >= 0 ? '+' : ''}${eqLoc.toFixed(1)}% / USD ${eqUsd >= 0 ? '+' : ''}${eqUsd.toFixed(1)}%）` : '';
+    return { cls:'pill-strong', text:'🟢 股市偏强', tip:`${tf.toUpperCase()} 股市基本面走强${usdExtra}` };
   }
   if (eqDn) {
     return { cls:'pill-yield', text:'🟡 股市偏弱', tip:`${tf.toUpperCase()} 股市回调，债汇暂稳` };
@@ -539,17 +567,29 @@ function diagnoseCountry(c, tf) {
   return { cls:'pill-calm', text:'⚪ 震荡中性', tip:`${tf.toUpperCase()} 股债汇均在正常波动区间` };
 }
 
-// ── RENDER 4-STAGE SUPPLY CHAIN FLOW ──
+// ── RENDER 4-STAGE SUPPLY CHAIN FLOW (MEDIAN PRIMARY + MEAN ALONGSIDE TO PREVENT OUTLIER TRAP) ──
 function renderFlow(stages) {
   const el = document.getElementById('flowStrip');
   const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+  const median = arr => {
+    if (!arr.length) return null;
+    const s = [...arr].sort((a, b) => a - b);
+    const m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  };
   const isUsd = currentCcy === 'usd';
   const parts = [];
   stages.forEach((st, idx) => {
     const eqs = st.countries.map(c => (isUsd ? (c.equityUsd?.changes?.[currentTf] ?? c.equity?.changes?.[currentTf]) : c.equity?.changes?.[currentTf])).filter(v => v != null);
     const bps = st.countries.map(c => c.bond?.changes?.[currentTf]).filter(v => v != null);
     const fxs = st.countries.filter(c => c.fx?.mode !== 'fx_peg').map(c => c.fx?.changes?.[currentTf]).filter(v => v != null);
-    const avgEq = mean(eqs), avgBp = mean(bps), avgFx = mean(fxs);
+    const medEq = median(eqs), avgEq = mean(eqs);
+    const medBp = median(bps), avgBp = mean(bps);
+    const medFx = median(fxs), avgFx = mean(fxs);
+    const eqSkew = (medEq != null && avgEq != null && Math.abs(avgEq - medEq) >= 4.0);
+    const fxSkew = (medFx != null && avgFx != null && Math.abs(avgFx - medFx) >= 3.0);
+    const fmtShortPct = v => v == null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
+    const fmtShortBp = v => v == null ? '—' : `${v > 0 ? '+' : ''}${Math.round(v)}bp`;
 
     let strongCnt = 0, stressCnt = 0;
     st.countries.forEach(c => {
@@ -565,17 +605,20 @@ function renderFlow(stages) {
           <span class="stage-cnt">${st.countries.length} 国 · ${currentTf.toUpperCase()}</span>
         </div>
         <div class="stage-metrics">
-          <div class="sm-box">
-            <div class="sm-lbl">${isUsd ? 'USD 股市均值' : '本币股市均值'}</div>
-            <div class="sm-val">${fmtPct(avgEq)}</div>
+          <div class="sm-box" title="${eqSkew ? '⚠️ 板块内存在极端单国异常值拉偏均值，优先看中位数' : '主数字为中位数，下方附算术均值'}">
+            <div class="sm-lbl">${isUsd ? 'USD 股市中位' : '本币股市中位'}</div>
+            <div class="sm-val">${fmtPct(medEq)}</div>
+            <div class="sm-mean ${eqSkew ? 'skew' : ''}">均值 ${fmtShortPct(avgEq)}${eqSkew ? ' ⚠' : ''}</div>
           </div>
-          <div class="sm-box">
-            <div class="sm-lbl">10Y 债息</div>
-            <div class="sm-val">${fmtBp(avgBp, true)}</div>
+          <div class="sm-box" title="主数字为 10Y 债息变动中位数，下方附均值">
+            <div class="sm-lbl">10Y 中位</div>
+            <div class="sm-val">${fmtBp(medBp, true)}</div>
+            <div class="sm-mean">均值 ${fmtShortBp(avgBp)}</div>
           </div>
-          <div class="sm-box">
-            <div class="sm-lbl">本币强弱</div>
-            <div class="sm-val">${fmtPct(avgFx)}</div>
+          <div class="sm-box" title="${fxSkew ? '⚠️ 存在单国汇率极端波动拉偏均值，优先看中位数' : '主数字为本币强弱中位数，下方附均值'}">
+            <div class="sm-lbl">本币中位</div>
+            <div class="sm-val">${fmtPct(medFx)}</div>
+            <div class="sm-mean ${fxSkew ? 'skew' : ''}">均值 ${fmtShortPct(avgFx)}${fxSkew ? ' ⚠' : ''}</div>
           </div>
         </div>
         <div class="stage-foot">
@@ -702,7 +745,7 @@ function renderCreditStress(cs) {
     let lvCls = '', dotCls = 'dot-ok', dotTxt = '平稳';
     if (val != null && it.danger != null && val >= it.danger) {
       lvCls = 'lv-danger'; dotCls = 'dot-danger'; dotTxt = '危机区';
-    } else if (val != null && it.warn != null && val >= it.warn) {
+    } else if ((val != null && it.warn != null && val >= it.warn) || it.trendWarn) {
       lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '警戒区';
     }
     const valStr = val == null ? '—' : (it.unit === 'bp' ? `${Math.round(val)} bp` : `${val.toFixed(1)} pt`);
@@ -949,13 +992,54 @@ function setCcy(ccy) {
   rerenderAll();
 }
 
-// ── CHART MODAL ──
+// ── CHART MODAL (+ AI CDS CONSTITUENT BREAKDOWN PANEL) ──
+function renderAiCdsBreakdown(activeKey) {
+  const extraEl = document.getElementById('modalExtra');
+  const bd = worldData?.creditStress?.aiCdsBreakdown;
+  const isAiSeries = activeKey && activeKey.startsWith('val:AIC_CDS_') && !activeKey.includes('CDX');
+  if (!extraEl || !bd || !isAiSeries) {
+    if (extraEl) { extraEl.classList.remove('show'); extraEl.innerHTML = ''; }
+    return;
+  }
+  const renderChip = (c) => {
+    const isAct = activeKey === c.chartKey;
+    const vCls = c.value >= 250 ? 'neg' : (c.value >= 120 ? 'warn-txt' : '');
+    return `
+      <div class="cds-chip ${isAct ? 'active-chip' : ''}" onclick="openChart('${safeAttr(c.chartKey)}','${safeAttr(c.name + ' 5Y CDS (' + c.ticker + ')')}','bp','bp')" title="点击查看 ${c.name} 5Y CDS 历史走势 (${c.date || '—'})">
+        <div class="cds-chip-l">
+          <div class="cds-chip-name">${c.name}</div>
+          <div class="cds-chip-sub">${c.ticker} · ${c.rating} · ${c.date || '—'}</div>
+        </div>
+        <div class="cds-chip-r">
+          <div class="cds-chip-val ${vCls}">${c.value != null ? Math.round(c.value) + ' bp' : '—'}</div>
+          <div class="cds-chip-chg">1M ${fmtBp(c.chg1m, true)}</div>
+        </div>
+      </div>
+    `;
+  };
+  const backBtn = activeKey !== 'val:AIC_CDS_AI_AVG'
+    ? `<button class="cds-back-btn" onclick="openChart('val:AIC_CDS_AI_AVG','AI 巨头 5Y CDS 均值','bp','bp')">← 返回 7 巨头均值</button>`
+    : '';
+  extraEl.innerHTML = `
+    <div class="cds-meta-bar">
+      <span>📊 <b>成分与权重透明说明：</b>${bd.method} · 均值 <b>${bd.coreMean != null ? bd.coreMean.toFixed(1) : '—'} bp</b> / 中位数 <b>${bd.coreMedian != null ? bd.coreMedian.toFixed(1) : '—'} bp</b></span>
+      ${backBtn}
+    </div>
+    <div class="cds-sec-lbl">① 计入「AI 巨头 5Y CDS 均值」的 7 家核心投资级成分（各占 1/7 等权 · 点击单家切换走势图）</div>
+    <div class="cds-grid">${(bd.core7 || []).map(renderChip).join('')}</div>
+    <div class="cds-sec-lbl">② 扩展高杠杆 / 供应链 AI 参照（不计入上述 7 巨头均值 · 点击单家切换走势图）</div>
+    <div class="cds-grid">${(bd.extended5 || []).map(renderChip).join('')}</div>
+  `;
+  extraEl.classList.add('show');
+}
+
 async function openChart(key, title, unit, kind) {
   if (!key) return;
-  modalMeta = { title, unit, kind };
+  modalMeta = { key, title, unit, kind };
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalSub').textContent = '加载历史数据中...';
   document.getElementById('modalStats').innerHTML = '';
+  renderAiCdsBreakdown(key);
   document.getElementById('chartModal').classList.add('open');
   try {
     const res = await fetch('/api/chart?key=' + encodeURIComponent(key));
