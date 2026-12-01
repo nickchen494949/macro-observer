@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🌍 宏观观察器 — 全球产业链股债汇全景 World Overview</title>
+  <title>🌍 宏观观察器 — 全球产业链与 18 国宏观全景 World Overview</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <style>
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     :root {
-      --bg: #f8fafc; --card: #ffffff; --header-bg: rgba(255,255,255,0.92);
-      --row-hover: #f1f5ff; --row-alt: #fafbfd; --group-bg: #eef2ff;
+      --bg: #f8fafc; --card: #ffffff; --header-bg: rgba(255,255,255,0.94);
+      --row-hover: #f5f8ff; --row-alt: #fafbfd;
       --text: #0f172a; --text2: #475569; --text3: #94a3b8;
       --border: #e2e8f0; --accent: #3b82f6; --accent-dark: #1d4ed8;
       --pos: #059669; --neg: #dc2626; --warn: #d97706;
@@ -27,153 +27,204 @@
 
     #errBanner { display:none; background:#fef2f2; color:#991b1b; border-bottom:2px solid #fecaca; padding:10px 24px; font-size:13px; font-weight:600; }
 
-    .header { position:sticky; top:0; z-index:100; background:var(--header-bg); border-bottom:1px solid var(--border); padding:0 28px; height:62px; backdrop-filter:blur(12px); }
-    .header-inner { max-width:1540px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:100%; gap:12px; }
-    .logo { font-size:19px; font-weight:800; color:#1e293b; letter-spacing:-0.4px; }
+    /* HEADER */
+    .header { position:sticky; top:0; z-index:100; background:var(--header-bg); border-bottom:1px solid var(--border); padding:0 28px; height:60px; backdrop-filter:blur(12px); }
+    .header-inner { max-width:1440px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:100%; gap:12px; }
+    .logo { font-size:18px; font-weight:800; color:#1e293b; letter-spacing:-0.4px; }
     .tagline { font-size:12px; color:var(--text3); margin-left:12px; padding-left:12px; border-left:1px solid var(--border); font-weight:500; }
-    .header-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .meta { font-family:var(--mono); font-size:11.5px; color:var(--text2); }
     .countdown { color:var(--accent); font-weight:600; }
-    .nav-btn { padding:7px 14px; border-radius:9px; border:1px solid var(--border); background:#fff; color:var(--text); cursor:pointer; font-size:12.5px; font-weight:600; font-family:var(--font); transition:.15s; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+    .nav-btn { padding:6px 13px; border-radius:9px; border:1px solid var(--border); background:#fff; color:var(--text); cursor:pointer; font-size:12.5px; font-weight:600; font-family:var(--font); transition:.15s; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
     .nav-btn:hover { border-color:var(--accent); color:var(--accent-dark); transform:translateY(-1px); }
     .nav-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
     .nav-btn.primary:hover { background:var(--accent-dark); color:#fff; }
 
-    .main { max-width:1540px; margin:0 auto; padding:22px 28px 40px; }
+    .main { max-width:1440px; margin:0 auto; padding:20px 28px 44px; }
 
-    /* TOOLBAR: CURRENCY + TIMEFRAME */
-    .toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
-    .toolbar-left { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-    .toolbar-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-    .toolbar-title { font-size:14px; font-weight:800; color:var(--text); }
-    .toolbar-sub { font-size:12px; color:var(--text2); font-family:var(--mono); }
+    /* TOP BENCHMARK + TIMEFRAME TOOLBAR */
+    .toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+    .anchor-strip { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .anchor-chip { display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:6px 11px; font-size:12px; color:var(--text2); cursor:pointer; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,0.02); }
+    .anchor-chip:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .anchor-chip b { font-family:var(--mono); color:var(--text); font-weight:700; }
+    .anchor-chg { font-family:var(--mono); font-size:11px; font-weight:700; }
+
     .tf-group { display:inline-flex; background:#fff; border:1px solid var(--border); border-radius:10px; padding:3px; gap:2px; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
     .tf-btn { border:none; background:transparent; padding:6px 13px; border-radius:7px; font-size:12px; font-weight:700; color:var(--text2); cursor:pointer; font-family:var(--mono); transition:.15s; white-space:nowrap; }
     .tf-btn:hover { color:var(--text); background:#f1f5f9; }
     .tf-btn.active { background:var(--accent); color:#fff; box-shadow:0 1px 4px rgba(59,130,246,0.3); }
-    .ccy-btn { font-family:var(--font); padding:6px 12px; }
-    .ccy-btn.usd-active { background:#059669; color:#fff; box-shadow:0 1px 4px rgba(5,150,105,0.28); }
 
-    /* 4-STAGE SUPPLY CHAIN FLOW STRIP */
-    .flow-strip { display:grid; grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr; align-items:stretch; gap:0; margin-bottom:22px; }
-    .flow-arrow { display:flex; align-items:center; justify-content:center; color:#94a3b8; font-size:18px; font-weight:700; user-select:none; }
-    .stage-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:15px 17px; box-shadow:var(--shadow); transition:transform .18s ease, box-shadow .18s ease; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; }
-    .stage-card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(15,23,42,0.08); }
-    .stage-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
-    .stage-badge { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; }
-    .stage-1 .stage-badge { background:#fef3c7; color:#92400e; }
-    .stage-2 .stage-badge { background:#f5f3ff; color:#6d28d9; }
-    .stage-3 .stage-badge { background:#ecfdf5; color:#047857; }
-    .stage-4 .stage-badge { background:#eff6ff; color:#1d4ed8; }
-    .stage-cnt { font-size:11px; color:var(--text3); font-family:var(--mono); font-weight:600; }
-    .stage-metrics { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:6px 0 8px; }
-    .sm-box { background:#f8fafc; border:1px solid #f1f5f9; border-radius:9px; padding:7px 8px; text-align:center; }
-    .sm-lbl { font-size:10px; color:var(--text3); font-weight:600; margin-bottom:2px; }
-    .sm-val { font-family:var(--mono); font-size:13px; font-weight:700; }
-    .sm-mean { font-family:var(--mono); font-size:10px; color:var(--text3); margin-top:2px; }
-    .sm-mean.skew { color:#b45309; font-weight:700; }
-    .stage-foot { font-size:11px; color:var(--text2); display:flex; justify-content:space-between; align-items:center; gap:6px; }
-
-    /* CARDS & TABLES */
-    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:22px; overflow:hidden; }
+    /* FLOATING CARDS */
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:18px; overflow:hidden; }
     .card-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:15px 22px; border-bottom:1px solid var(--border); }
-    .card-head h2 { font-size:15px; font-weight:800; color:var(--text); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .card-head h2 { font-size:15px; font-weight:800; color:var(--text); display:flex; align-items:center; gap:8px; }
     .card-note { font-size:12px; color:var(--text2); }
 
-    .legend-bar { display:flex; flex-wrap:wrap; gap:8px 14px; padding:10px 22px; background:#fafbfd; border-bottom:1px solid var(--border); font-size:11.5px; color:var(--text2); align-items:center; }
-    .leg-item { display:inline-flex; align-items:center; gap:5px; }
+    /* SECTION 1: HEADLINE + 4-GROUP HORIZONTAL COMPARISON TABLE */
+    .hero-headline { padding:16px 22px 14px; border-bottom:1px solid var(--border); background:linear-gradient(180deg, #ffffff 0%, #fafbfd 100%); }
+    .hero-title { font-size:17px; font-weight:800; color:var(--text); line-height:1.4; letter-spacing:-0.2px; }
+    .hero-sub { font-size:12px; color:var(--text2); margin-top:4px; }
+
+    .cmp-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    .cmp-table thead th { background:#f8fafc; padding:10px 18px; font-size:11.5px; font-weight:700; color:var(--text2); border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }
+    .cmp-table thead th:first-child { text-align:left; }
+    .cmp-table tbody td { padding:13px 18px; border-bottom:1px solid #f1f5f9; text-align:right; font-family:var(--mono); font-size:14px; vertical-align:middle; }
+    .cmp-table tbody td:first-child { text-align:left; font-family:var(--font); }
+    .cmp-table tbody tr.cmp-row { cursor:pointer; transition:background .12s; }
+    .cmp-table tbody tr.cmp-row:hover td { background:var(--row-hover); }
+    .cmp-table tbody tr:last-child td { border-bottom:none; }
+
+    .grp-cell { display:flex; align-items:center; gap:10px; }
+    .grp-pill { font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap; }
+    .grp-upstream { background:#fef3c7; color:#92400e; }
+    .grp-chips    { background:#f5f3ff; color:#6d28d9; }
+    .grp-factory  { background:#ecfdf5; color:#047857; }
+    .grp-demand   { background:#eff6ff; color:#1d4ed8; }
+    .grp-flags { font-size:12px; color:var(--text2); }
+    .grp-lead { font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+    .cmp-mean-row td { background:#fafbfd !important; padding:9px 18px !important; font-size:12px !important; color:var(--text2); border-bottom:1px solid #e2e8f0 !important; }
+    .cmp-detail-btn { border:1px solid var(--border); background:#fff; color:var(--text2); font-size:11px; font-weight:700; padding:3px 9px; border-radius:7px; cursor:pointer; font-family:var(--font); }
+    .cmp-detail-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
+
+    .outlier-notes { padding:11px 22px 13px; background:#fffdf7; border-top:1px solid #fde68a; display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:#78350f; line-height:1.45; }
+    .outlier-notes.plain { background:#fafbfd; border-top:1px solid var(--border); color:var(--text2); font-size:11.5px; }
+    .footnote-line { font-size:11.5px; color:var(--text3); margin-top:2px; }
+
+    /* SECTION 2: COLLAPSIBLE RECENT RISK & CARRY DRAWERS */
+    .drawer-stack { display:flex; flex-direction:column; gap:12px; margin-bottom:18px; }
+    .drawer-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; transition:box-shadow .16s; }
+    .drawer-card:hover { box-shadow:0 4px 16px rgba(15,23,42,0.06); }
+    .drawer-bar { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 20px; cursor:pointer; user-select:none; transition:background .14s; }
+    .drawer-bar:hover { filter:brightness(0.99); }
+    .drawer-bar.lv-calm        { background:#ecfdf5; color:#065f46; border-left:4px solid #10b981; }
+    .drawer-bar.lv-equity_only { background:#eff6ff; color:#1e40af; border-left:4px solid #3b82f6; }
+    .drawer-bar.lv-warn        { background:#fffbeb; color:#92400e; border-left:4px solid #f59e0b; }
+    .drawer-bar.lv-crisis      { background:#fff1f2; color:#9f1239; border-left:4px solid #f43f5e; }
+    .drawer-bar.lv-carry       { background:#ffffff; color:#1e293b; border-left:4px solid #6366f1; }
+    .drawer-title-wrap { display:flex; flex-direction:column; gap:2px; }
+    .drawer-headline { font-size:13.5px; font-weight:800; line-height:1.35; }
+    .drawer-sub { font-size:11.5px; opacity:.86; font-family:var(--mono); }
+    .drawer-toggle { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.78); border:1px solid rgba(15,23,42,0.1); color:inherit; white-space:nowrap; }
+    .drawer-body { display:none; border-top:1px solid var(--border); background:#fff; }
+    .drawer-body.open { display:block; }
+
+    /* CREDIT STRESS INSIDE DRAWER */
+    .stress-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; padding:16px 20px; }
+    .stress-box { background:#fafbfd; border:1px solid var(--border); border-radius:12px; padding:12px 14px; cursor:pointer; transition:.16s; display:flex; flex-direction:column; justify-content:space-between; gap:5px; }
+    .stress-box:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 6px 16px rgba(59,130,246,0.08); background:#fff; }
+    .stress-box.lv-warn { border-color:#fcd34d; background:#fffdf5; }
+    .stress-box.lv-danger { border-color:#fda4af; background:#fff5f7; }
+    .sb-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .sb-lbl { font-size:12px; font-weight:700; color:var(--text); }
+    .sb-dot { font-size:10px; font-weight:700; padding:2px 7px; border-radius:999px; }
+    .dot-ok { background:#ecfdf5; color:#047857; }
+    .dot-warn { background:#fef3c7; color:#92400e; }
+    .dot-danger { background:#ffe4e6; color:#be123c; }
+    .sb-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+    .sb-val { font-family:var(--mono); font-size:17px; font-weight:800; color:var(--text); }
+    .sb-chg { font-family:var(--mono); font-size:11px; }
+    .sb-sub { font-size:11px; color:var(--text2); line-height:1.35; }
+    .sb-meta { font-family:var(--mono); font-size:10px; color:var(--text3); display:flex; justify-content:space-between; }
+
+    /* CARRY SPREADS & 10Y-2Y CURVES INSIDE DRAWER */
+    .carry-split { display:grid; grid-template-columns:1fr 1.15fr; gap:0; }
+    .carry-col { padding:16px 20px; }
+    .carry-col:first-child { border-right:1px solid var(--border); }
+    .sub-hd { font-size:12px; font-weight:800; color:#334155; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
+    .sub-hd span { font-size:11px; font-weight:500; color:var(--text3); }
+    .carry-list { display:flex; flex-direction:column; gap:8px; }
+    .carry-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; background:#fafbfd; border:1px solid var(--border); border-radius:10px; cursor:pointer; transition:.15s; }
+    .carry-row:hover { border-color:var(--accent); background:#f5f8ff; transform:translateY(-1px); }
+    .cr-name { font-size:12.5px; font-weight:700; color:var(--text); }
+    .cr-sub { font-size:10.5px; color:var(--text2); font-family:var(--mono); margin-top:2px; }
+    .cr-right { text-align:right; font-family:var(--mono); }
+    .cr-val { font-size:14.5px; font-weight:800; color:var(--text); }
+    .cr-chg { font-size:10.5px; margin-top:2px; }
+    .curve-state { display:inline-block; font-size:10px; font-weight:700; padding:1px 7px; border-radius:999px; margin-left:6px; font-family:var(--font); }
+    .cs-inv { background:#fff1f2; color:#be123c; }
+    .cs-flat { background:#fef3c7; color:#92400e; }
+    .cs-norm { background:#ecfdf5; color:#047857; }
+    .cs-steep { background:#fffbeb; color:#b45309; }
+
+    /* SECTION 3: UNIFIED 18-COUNTRY MATRIX (3 TABS + GROUP FILTER + INLINE EXPAND) */
+    .matrix-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 22px; border-bottom:1px solid var(--border); }
+    .matrix-head-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .matrix-head h2 { font-size:15px; font-weight:800; color:var(--text); }
+    .tab-group { display:inline-flex; background:#f1f5f9; border-radius:10px; padding:3px; gap:2px; }
+    .tab-btn { border:none; background:transparent; padding:6px 14px; border-radius:8px; font-size:12.5px; font-weight:700; color:var(--text2); cursor:pointer; font-family:var(--font); transition:.15s; }
+    .tab-btn:hover { color:var(--text); }
+    .tab-btn.active { background:#fff; color:var(--accent-dark); box-shadow:0 1px 3px rgba(15,23,42,0.08); }
+
+    .filter-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 22px; background:#fafbfd; border-bottom:1px solid var(--border); }
+    .filter-pills { display:flex; flex-wrap:wrap; gap:6px; }
+    .fp-btn { border:1px solid var(--border); background:#fff; color:var(--text2); font-size:11.5px; font-weight:700; padding:4px 11px; border-radius:999px; cursor:pointer; transition:.14s; }
+    .fp-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
+    .fp-btn.active { background:#1e293b; border-color:#1e293b; color:#fff; }
+    .filter-hint { font-size:11.5px; color:var(--text3); }
 
     .tbl-wrap { overflow-x:auto; }
-    table { width:100%; border-collapse:collapse; font-size:13px; }
-    thead th { position:sticky; top:0; background:#f8fafc; padding:10px 14px; text-align:left; font-size:11px; font-weight:700; color:var(--text2); letter-spacing:.3px; border-bottom:2px solid var(--border); z-index:2; white-space:nowrap; }
-    thead th.r { text-align:right; }
-    tbody td { padding:10px 14px; border-bottom:1px solid #f1f5f9; vertical-align:middle; }
-    tbody tr:nth-child(even) td { background:var(--row-alt); }
-    tbody tr:hover td { background:var(--row-hover); }
+    .mkt-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    .mkt-table thead th { position:sticky; top:0; background:#f8fafc; padding:10px 16px; text-align:right; font-size:11.5px; font-weight:700; color:var(--text2); border-bottom:2px solid var(--border); z-index:2; white-space:nowrap; }
+    .mkt-table thead th:first-child { text-align:left; }
+    .mkt-table tbody td { padding:11px 16px; border-bottom:1px solid #f1f5f9; vertical-align:middle; text-align:right; }
+    .mkt-table tbody td:first-child { text-align:left; }
+    .mkt-table tbody tr.data-row:hover td { background:var(--row-hover); }
+    .mkt-table tbody tr.data-row.expanded td { background:#eff6ff; border-bottom-color:#bfdbfe; }
 
-    .stage-group-row td { background:#f1f5f9 !important; border-top:1px solid #e2e8f0; border-bottom:1px solid #cbd5e1; padding:10px 16px; }
+    .stage-group-row td { background:#f1f5f9 !important; border-top:1px solid #e2e8f0; border-bottom:1px solid #cbd5e1; padding:8px 16px !important; text-align:left !important; }
     .sg-wrap { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
-    .sg-title { font-size:13px; font-weight:800; color:#1e293b; }
-    .sg-sub { font-size:11.5px; color:#64748b; font-weight:500; }
+    .sg-title { font-size:12.5px; font-weight:800; color:#1e293b; }
+    .sg-sub { font-size:11px; color:#64748b; font-weight:500; }
 
-    .country-cell { min-width:210px; }
-    .c-name { display:flex; align-items:center; gap:7px; font-weight:700; font-size:13.5px; color:var(--text); }
-    .c-name a { color:var(--accent-dark); text-decoration:none; }
-    .c-name a:hover { text-decoration:underline; }
-    .c-role { font-size:11px; color:var(--text2); margin-top:2px; line-height:1.3; }
+    .country-cell { min-width:195px; cursor:pointer; }
+    .c-top { display:flex; align-items:center; gap:7px; font-weight:700; font-size:13.5px; color:var(--text); }
+    .c-caret { display:inline-block; width:14px; font-size:11px; color:var(--text3); transition:transform .16s; text-align:center; }
+    .expanded .c-caret { transform:rotate(90deg); color:var(--accent-dark); }
+    .c-top a { color:var(--accent-dark); text-decoration:none; }
+    .c-top a:hover { text-decoration:underline; }
+    .c-role { font-size:11px; color:var(--text3); margin-top:2px; padding-left:21px; }
 
-    .asset-cell { cursor:pointer; border-radius:8px; transition:background .12s; white-space:nowrap; }
-    .asset-cell:hover { background:#e0e7ff !important; }
-    .a-top { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
-    .a-lbl { font-size:11px; color:var(--text2); font-weight:600; }
-    .a-val { font-family:var(--mono); font-size:13.5px; font-weight:700; color:var(--text); }
-    .a-bot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:3px; font-family:var(--mono); font-size:11.5px; }
-    .a-micro { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px; font-family:var(--mono); font-size:10.5px; color:var(--text2); }
-    .a-sub { font-size:10.5px; color:var(--text3); font-family:var(--mono); }
+    .num-cell { cursor:pointer; border-radius:8px; transition:background .12s; white-space:nowrap; font-family:var(--mono); }
+    .num-cell:hover { background:#e0e7ff !important; }
+    .n-main { font-size:14px; font-weight:800; }
+    .n-sub { font-size:10.5px; color:var(--text3); margin-top:2px; font-weight:500; }
 
+    /* EXPANDED COUNTRY INLINE ARCHIVE DRAWER */
+    .detail-row td { background:#f8fafc !important; padding:14px 20px 16px !important; border-bottom:2px solid #cbd5e1 !important; text-align:left !important; }
+    .detail-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+    .dg-card { background:#fff; border:1px solid var(--border); border-radius:11px; padding:11px 13px; cursor:pointer; transition:.14s; }
+    .dg-card:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .dg-hd { font-size:10.5px; font-weight:700; color:var(--text3); margin-bottom:4px; display:flex; justify-content:space-between; }
+    .dg-val { font-family:var(--mono); font-size:14px; font-weight:800; color:var(--text); }
+    .dg-meta { font-size:11px; color:var(--text2); margin-top:3px; font-family:var(--mono); line-height:1.4; }
+    .detail-foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:9px; border-top:1px solid #e2e8f0; font-size:11.5px; color:var(--text2); }
+
+    /* COLORS & PILLS */
     .pos { color:var(--pos); font-weight:700; }
     .neg { color:var(--neg); font-weight:700; }
     .warn-txt { color:var(--warn); font-weight:700; }
     .flat { color:var(--text2); font-weight:600; }
-    .na { color:var(--text3); font-style:italic; font-size:11px; }
-
-    /* REGIME PILLS */
-    .pill { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:700; white-space:nowrap; border:1px solid transparent; }
+    .na { color:var(--text3); font-style:italic; font-size:11.5px; font-family:var(--font); }
+    .pill { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; border:1px solid transparent; }
     .pill-triple { background:#fff1f2; color:#be123c; border-color:#fecdd3; }
     .pill-strong { background:#ecfdf5; color:#047857; border-color:#a7f3d0; }
     .pill-fxrally { background:#fffbeb; color:#b45309; border-color:#fde68a; }
     .pill-yield { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
     .pill-safe { background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; }
     .pill-calm { background:#f8fafc; color:#475569; border-color:#e2e8f0; }
+    .pmi-pill { font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; margin-right:4px; }
+    .pmi-exp { background:#ecfdf5; color:#047857; }
+    .pmi-con { background:#fff1f2; color:#be123c; }
+    .freq-tag { font-size:9.5px; font-weight:700; padding:1px 5px; border-radius:5px; background:#f1f5f9; color:#475569; margin-left:4px; }
 
-    /* CREDIT STRESS PANEL */
-    .verdict-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 22px; border-bottom:1px solid var(--border); font-size:12.5px; }
-    .verdict-calm { background:#ecfdf5; color:#065f46; }
-    .verdict-equity_only { background:#eff6ff; color:#1e40af; }
-    .verdict-warn { background:#fffbeb; color:#92400e; }
-    .verdict-crisis { background:#fff1f2; color:#9f1239; }
-    .verdict-badge { font-weight:800; font-size:13px; }
-    .verdict-detail { font-size:12px; opacity:.92; }
+    /* TAB 2 MACRO SUMMARY STRIP */
+    .macro-strip { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:12px 22px; background:#fafbfd; border-bottom:1px solid var(--border); }
+    .ms-box { background:#fff; border:1px solid var(--border); border-radius:10px; padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .ms-nums { display:flex; gap:10px; font-family:var(--mono); font-size:11.5px; color:var(--text2); }
+    .ms-nums b { color:var(--text); }
 
-    .stress-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; padding:16px 20px; }
-    .stress-box { background:#fafbfd; border:1px solid var(--border); border-radius:12px; padding:13px 15px; cursor:pointer; transition:.16s; display:flex; flex-direction:column; justify-content:space-between; gap:5px; }
-    .stress-box:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 6px 16px rgba(59,130,246,0.08); background:#fff; }
-    .stress-box.lv-warn { border-color:#fcd34d; background:#fffdf5; }
-    .stress-box.lv-danger { border-color:#fda4af; background:#fff5f7; }
-    .sb-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-    .sb-lbl { font-size:12px; font-weight:700; color:var(--text); }
-    .sb-dot { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; }
-    .dot-ok { background:#ecfdf5; color:#047857; }
-    .dot-warn { background:#fef3c7; color:#92400e; }
-    .dot-danger { background:#ffe4e6; color:#be123c; }
-    .sb-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
-    .sb-val { font-family:var(--mono); font-size:18px; font-weight:800; color:var(--text); }
-    .sb-chg { font-family:var(--mono); font-size:11.5px; }
-    .sb-sub { font-size:11px; color:var(--text2); line-height:1.35; }
-    .sb-meta { font-family:var(--mono); font-size:10.5px; color:var(--text3); display:flex; justify-content:space-between; }
-
-    /* CARRY SPREADS & 10Y-2Y CURVES */
-    .carry-split { display:grid; grid-template-columns:1fr 1.15fr; gap:0; }
-    .carry-col { padding:16px 20px; }
-    .carry-col:first-child { border-right:1px solid var(--border); }
-    .sub-hd { font-size:12.5px; font-weight:800; color:#334155; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
-    .sub-hd span { font-size:11px; font-weight:500; color:var(--text3); }
-    .carry-list { display:flex; flex-direction:column; gap:9px; }
-    .carry-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 13px; background:#fafbfd; border:1px solid var(--border); border-radius:11px; cursor:pointer; transition:.15s; }
-    .carry-row:hover { border-color:var(--accent); background:#f5f8ff; transform:translateY(-1px); }
-    .cr-left { display:flex; flex-direction:column; gap:2px; }
-    .cr-name { font-size:13px; font-weight:700; color:var(--text); }
-    .cr-sub { font-size:11px; color:var(--text2); font-family:var(--mono); }
-    .cr-right { text-align:right; font-family:var(--mono); }
-    .cr-val { font-size:15px; font-weight:800; color:var(--text); }
-    .cr-chg { font-size:11px; margin-top:2px; }
-    .curve-state { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; margin-left:6px; font-family:var(--font); }
-    .cs-inv { background:#fff1f2; color:#be123c; }
-    .cs-flat { background:#fef3c7; color:#92400e; }
-    .cs-norm { background:#ecfdf5; color:#047857; }
-    .cs-steep { background:#fffbeb; color:#b45309; }
-
-    /* REAL ECONOMY HARD DATA 4-STAGE GRID */
+    /* TAB 3 PHYSICAL HARD DATA + COMMODITIES */
     .real-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; padding:16px 20px; }
     .real-col { background:#fafbfd; border:1px solid var(--border); border-radius:13px; padding:13px 14px; display:flex; flex-direction:column; gap:10px; }
     .real-col-hd { display:flex; align-items:center; justify-content:space-between; }
@@ -183,34 +234,21 @@
     .ri-lbl { font-size:12px; font-weight:700; color:var(--text); }
     .ri-freq { font-size:10px; font-weight:700; padding:1px 6px; border-radius:6px; background:#f1f5f9; color:#475569; }
     .ri-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:5px; }
-    .ri-val { font-family:var(--mono); font-size:16px; font-weight:800; color:var(--text); }
+    .ri-val { font-family:var(--mono); font-size:15.5px; font-weight:800; color:var(--text); }
     .ri-delta { font-family:var(--mono); font-size:11px; }
     .ri-bot { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:4px; font-size:10.5px; color:var(--text3); }
-    .pmi-pill { font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; }
-    .pmi-exp { background:#ecfdf5; color:#047857; }
-    .pmi-con { background:#fff1f2; color:#be123c; }
-
-    /* 18-COUNTRY MACRO FUNDAMENTALS SUMMARY BAR */
-    .macro-strip { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:12px 22px; background:#fafbfd; border-bottom:1px solid var(--border); }
-    .ms-box { background:#fff; border:1px solid var(--border); border-radius:10px; padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .ms-nums { display:flex; gap:12px; font-family:var(--mono); font-size:11.5px; color:var(--text2); }
-    .ms-nums b { color:var(--text); }
-    .freq-tag { font-size:9.5px; font-weight:700; padding:1px 5px; border-radius:5px; background:#f1f5f9; color:#475569; margin-left:4px; }
-    @media (max-width: 1180px) { .macro-strip { grid-template-columns:repeat(2, 1fr); } }
-    @media (max-width: 680px) { .macro-strip { grid-template-columns:1fr; } }
-
-    /* PULSE GRID */
-    .pulse-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:12px; padding:16px 20px; }
-    .pulse-box { background:#fafbfd; border:1px solid var(--border); border-radius:12px; padding:12px 14px; cursor:pointer; transition:.15s; }
+    .pulse-sep { padding:12px 20px 6px; border-top:1px solid var(--border); font-size:12.5px; font-weight:800; color:#334155; }
+    .pulse-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:10px; padding:8px 20px 18px; }
+    .pulse-box { background:#fafbfd; border:1px solid var(--border); border-radius:11px; padding:11px 13px; cursor:pointer; transition:.15s; }
     .pulse-box:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 4px 12px rgba(59,130,246,0.08); }
-    .p-lbl { font-size:11.5px; font-weight:700; color:var(--text2); margin-bottom:4px; }
-    .p-val { font-family:var(--mono); font-size:16px; font-weight:800; color:var(--text); }
-    .p-chg { font-family:var(--mono); font-size:11.5px; margin-top:4px; display:flex; justify-content:space-between; }
+    .p-lbl { font-size:11px; font-weight:700; color:var(--text2); margin-bottom:4px; }
+    .p-val { font-family:var(--mono); font-size:15px; font-weight:800; color:var(--text); }
+    .p-chg { font-family:var(--mono); font-size:11px; margin-top:4px; display:flex; justify-content:space-between; }
 
-    /* HOTSPOTS & NEWS */
-    .bottom-grid { display:grid; grid-template-columns:1fr 2.2fr; gap:20px; }
+    /* SECTION 4: HOTSPOTS + CURATED NEWS */
+    .bottom-grid { display:grid; grid-template-columns:1fr 2.2fr; gap:18px; }
     .hotspots-bar { display:flex; flex-direction:column; gap:10px; padding:16px 20px; }
-    .hotspot-item { display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:600; padding:10px 13px; background:#f8fafc; border-radius:11px; border:1px solid #f1f5f9; transition:.15s; }
+    .hotspot-item { display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:600; padding:10px 13px; background:#f8fafc; border-radius:11px; border:1px solid #f1f5f9; }
     .hotspot-item.hs-elevated { background:#fffdf5; border-color:#fde68a; }
     .hotspot-item.hs-critical { background:#fff5f7; border-color:#fecdd3; }
     .hotspot-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -226,7 +264,7 @@
     .nf-btn { border:1px solid var(--border); background:#fff; color:var(--text2); font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; cursor:pointer; transition:.14s; }
     .nf-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
     .nf-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-    .news-list { padding:8px 20px 14px; max-height:460px; overflow-y:auto; }
+    .news-list { padding:8px 20px 14px; max-height:440px; overflow-y:auto; }
     .news-item { padding:9px 0; border-bottom:1px solid #f1f5f9; }
     .news-item:last-child { border-bottom:none; }
     .news-title { font-size:13px; font-weight:600; color:var(--text); line-height:1.4; }
@@ -240,10 +278,10 @@
     .cat-macro { background:#f1f5f9; color:#475569; }
     .news-src { font-weight:700; color:#334155; }
 
-    /* CHART MODAL */
+    /* CHART MODAL + AI CDS BREAKDOWN */
     .modal-bg { display:none; position:fixed; inset:0; z-index:999; background:rgba(15,23,42,0.48); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:20px; }
     .modal-bg.open { display:flex; }
-    .modal-card { background:#fff; border-radius:18px; width:min(920px, 96vw); max-height:90vh; box-shadow:0 24px 60px rgba(15,23,42,0.22); overflow:hidden; display:flex; flex-direction:column; }
+    .modal-card { background:#fff; border-radius:18px; width:min(920px, 96vw); max-height:92vh; box-shadow:0 24px 60px rgba(15,23,42,0.22); overflow:hidden; display:flex; flex-direction:column; }
     .modal-head { display:flex; align-items:center; justify-content:space-between; padding:16px 22px; border-bottom:1px solid var(--border); gap:12px; }
     .modal-title { font-size:16px; font-weight:800; color:var(--text); }
     .modal-sub { font-size:12px; color:var(--text2); font-family:var(--mono); margin-top:2px; }
@@ -259,31 +297,26 @@
     .cds-meta-bar b { color:var(--text); font-family:var(--mono); }
     .cds-back-btn { border:1px solid var(--border); background:#fff; color:var(--accent-dark); border-radius:7px; padding:3px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
     .cds-back-btn:hover { border-color:var(--accent); background:#eff6ff; }
-    .cds-sec-lbl { font-size:11px; font-weight:800; color:#475569; margin:10px 0 6px; letter-spacing:.2px; }
+    .cds-sec-lbl { font-size:11px; font-weight:800; color:#475569; margin:10px 0 6px; }
     .cds-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:8px; }
     .cds-chip { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 11px; background:#fff; border:1px solid var(--border); border-radius:9px; cursor:pointer; transition:.14s; }
     .cds-chip:hover { border-color:var(--accent); background:#f5f8ff; transform:translateY(-1px); }
     .cds-chip.active-chip { border-color:var(--accent); background:#eff6ff; box-shadow:0 0 0 2px rgba(59,130,246,0.16); }
-    .cds-chip-l { display:flex; flex-direction:column; gap:1px; }
     .cds-chip-name { font-size:12px; font-weight:700; color:var(--text); }
     .cds-chip-sub { font-size:10px; color:var(--text3); font-family:var(--mono); }
     .cds-chip-r { text-align:right; font-family:var(--mono); }
     .cds-chip-val { font-size:13px; font-weight:800; color:var(--text); }
     .cds-chip-chg { font-size:10px; }
 
-    .footer { text-align:center; padding:14px 28px 34px; font-size:12px; color:var(--text3); }
+    .footer { text-align:center; padding:12px 28px 34px; font-size:12px; color:var(--text3); }
 
-    @media (max-width: 1180px) {
-      .flow-strip { grid-template-columns:1fr; gap:10px; }
-      .flow-arrow { display:none; }
-      .stress-grid { grid-template-columns:repeat(2, 1fr); }
-      .carry-split { grid-template-columns:1fr; }
+    @media (max-width: 1140px) {
+      .stress-grid, .detail-grid, .real-grid, .macro-strip { grid-template-columns:repeat(2, 1fr); }
+      .carry-split, .bottom-grid { grid-template-columns:1fr; }
       .carry-col:first-child { border-right:none; border-bottom:1px solid var(--border); }
-      .real-grid { grid-template-columns:repeat(2, 1fr); }
-      .bottom-grid { grid-template-columns:1fr; }
     }
     @media (max-width: 680px) {
-      .stress-grid, .real-grid { grid-template-columns:1fr; }
+      .stress-grid, .detail-grid, .real-grid, .macro-strip { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -295,7 +328,7 @@
   <div class="header-inner">
     <div style="display:flex;align-items:center">
       <h1 class="logo">🌍 宏观观察器</h1>
-      <span class="tagline">全球生产链 · 18 国股债汇（本币/USD）· 信用利差 · 2Y套息曲线 · 实体硬数据</span>
+      <span class="tagline">全球 18 国产业链股债汇 · 近期信用风险 · 宏观基本面</span>
     </div>
     <div class="header-right">
       <div class="meta">更新 <span id="updateTime">—</span> · <span class="countdown" id="cd">--:--</span></div>
@@ -307,158 +340,166 @@
 
 <div class="main">
 
-  <!-- TOOLBAR: CURRENCY TOGGLE + TIMEFRAME SELECTOR -->
+  <!-- TOP BENCHMARK ANCHORS (DXY SEPARATED FROM NON-USD FX) + TIMEFRAME -->
   <div class="toolbar">
-    <div class="toolbar-left">
-      <span class="toolbar-title">🔄 全球产业链传导总览（点击任意格子查看 20 年历史走势）</span>
-      <span class="toolbar-sub" id="us10yRef"></span>
+    <div class="anchor-strip" id="anchorStrip">
+      <span class="anchor-chip">加载全球定价锚...</span>
     </div>
-    <div class="toolbar-right">
-      <div class="tf-group" id="ccyGroup" title="切换股市回报口径：本币计价 vs 折算美元（消除汇率贬值幻觉）">
-        <button class="tf-btn ccy-btn active" data-ccy="local" onclick="setCcy('local')">本币计价</button>
-        <button class="tf-btn ccy-btn" data-ccy="usd" onclick="setCcy('usd')">💵 USD 美元计价</button>
-      </div>
-      <div class="tf-group" id="tfGroup">
-        <button class="tf-btn" data-tf="1d" onclick="setTf('1d')">1D</button>
-        <button class="tf-btn" data-tf="1w" onclick="setTf('1w')">1W</button>
-        <button class="tf-btn active" data-tf="1m" onclick="setTf('1m')">1M</button>
-        <button class="tf-btn" data-tf="1q" onclick="setTf('1q')">1Q</button>
-        <button class="tf-btn" data-tf="1y" onclick="setTf('1y')">1Y</button>
-      </div>
+    <div class="tf-group" id="tfGroup">
+      <button class="tf-btn" data-tf="1d" onclick="setTf('1d')">1D</button>
+      <button class="tf-btn" data-tf="1w" onclick="setTf('1w')">1W</button>
+      <button class="tf-btn" data-tf="1m" onclick="setTf('1m')">1M</button>
+      <button class="tf-btn" data-tf="1q" onclick="setTf('1q')">1Q</button>
+      <button class="tf-btn active" data-tf="1y" onclick="setTf('1y')">1Y</button>
     </div>
   </div>
 
-  <!-- 4-STAGE SUPPLY CHAIN FLOW CARDS -->
-  <div class="flow-strip" id="flowStrip"></div>
-
-  <!-- 18-COUNTRY SUPPLY-CHAIN STOCK / BOND / FX MATRIX -->
-  <div class="card">
-    <div class="card-head">
-      <h2>
-        <span>🌐 全世界 18 个核心经济体 · 股 / 债 / 汇全景矩阵</span>
-        <span class="pill pill-safe" id="ccyModePill">本币口径 · 附 USD 真实回报</span>
-      </h2>
-      <span class="card-note">汇率涨跌统一换算为「本币对美元升/贬值」（绿=升值，红=贬值）；国债变动单位为基点 bp（+ = 债息升/债价跌）</span>
-    </div>
-    <div class="legend-bar">
-      <span style="font-weight:700;color:var(--text)">状态标签说明：</span>
-      <span class="leg-item"><span class="pill pill-triple">🔴 股债汇三杀</span> 股跌 + 债息飙升 + 本币贬值（资金外逃警报）</span>
-      <span class="leg-item"><span class="pill pill-strong">🟢 股汇双强</span> 股涨 + 本币升值（真金白银流入）</span>
-      <span class="leg-item"><span class="pill pill-fxrally">🟠 汇贬推股/吞涨幅</span> 本币股涨但汇贬吞噬≥50%涨幅或USD转负</span>
-      <span class="leg-item"><span class="pill pill-yield">🟡 利率承压</span> 10Y 债息大涨（借钱成本抬升）</span>
-      <span class="leg-item"><span class="pill pill-safe">🔵 避险买债</span> 股跌但债息回落（债市缓冲）</span>
+  <!-- SECTION 1: ONE-LINE CONCLUSION + 4-GROUP HORIZONTAL COMPARISON TABLE -->
+  <div class="card" id="stageCompareCard">
+    <div class="hero-headline">
+      <div class="hero-title" id="heroHeadline">正在汇总全球四大产业组表现...</div>
+      <div class="hero-sub" id="heroSub">表内统一显示组内中位数（不受单国极端值拉偏）；点击任一产业组可筛选下方 18 国明细</div>
     </div>
     <div class="tbl-wrap">
-      <table>
+      <table class="cmp-table">
         <thead>
           <tr>
-            <th>国家 &amp; 全球产业链角色</th>
-            <th id="eqColHeader">📈 股市（指数 / 本币涨跌 / USD回报）</th>
-            <th>🏛️ 国债收益率（10Y / bp变动 / 2Y与10-2曲线）</th>
-            <th>💱 汇率（报价 / 本币升贬值）</th>
-            <th class="r">🧭 股债汇状态诊断</th>
+            <th>产业组（按本币股市中位排序）</th>
+            <th>本币股市涨跌</th>
+            <th>折美元涨跌</th>
+            <th>10 年债息变动</th>
+            <th>非美货币兑美元</th>
+            <th style="width:90px">均值对照</th>
           </tr>
         </thead>
-        <tbody id="chainBody">
-          <tr><td colspan="5" style="text-align:center;padding:30px;color:#94a3b8">正在加载全球 18 国股债汇数据...</td></tr>
+        <tbody id="stageCompareBody">
+          <tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8">加载中...</td></tr>
         </tbody>
       </table>
     </div>
+    <div id="outlierNotes"></div>
   </div>
 
-  <!-- MODULE 2: CREDIT SPREADS & BOND VOLATILITY (PULLBACK VS CRISIS) -->
-  <div class="card">
-    <div class="card-head">
-      <h2>🚨 系统性风险与信用利差监测（辨别「股市回调」vs「流动性/信用危机」）</h2>
-      <span class="card-note">VIX 涨但 MOVE/信用利差稳 = 普通股市去杠杆；MOVE + US HY + EM OAS 齐飙 = 系统性危机警报（点击卡片看图）</span>
-    </div>
-    <div class="verdict-bar verdict-calm" id="stressVerdict">
-      <span class="verdict-badge">加载信用与波动率诊断中...</span>
-    </div>
-    <div class="stress-grid" id="stressGrid"></div>
-  </div>
-
-  <!-- MODULE 3: SHORT-END 2Y CARRY SPREADS & 10Y-2Y SOVEREIGN CURVES -->
-  <div class="card">
-    <div class="card-head">
-      <h2>⚖️ 短端 2Y 套息利差 &amp; 10Y−2Y 收益率曲线（汇率与央行预期的真正定价锚）</h2>
-      <span class="card-note">2Y 利差决定 USD/JPY、EUR/USD、USD/CNY 套息方向；10Y−2Y 曲线倒挂 (&lt;0bp) 反映紧缩/衰退定价（点击任意一行看 20 年图）</span>
-    </div>
-    <div class="carry-split">
-      <div class="carry-col">
-        <div class="sub-hd">💱 全球 4 大核心 2Y 套息利差（US 2Y − 他国 2Y）<span>单位: bp · 利差走阔利多美元</span></div>
-        <div class="carry-list" id="carry2yList"></div>
+  <!-- SECTION 2: RECENT CREDIT RISK & CARRY/CURVES (EXPLICIT TIME HORIZON, COLLAPSIBLE) -->
+  <div class="drawer-stack">
+    <div class="drawer-card" id="creditDrawer">
+      <div class="drawer-bar lv-calm" id="creditDrawerBar" onclick="toggleDrawer('credit')">
+        <div class="drawer-title-wrap">
+          <div class="drawer-headline" id="creditHeadline">近期信用风险｜加载中...</div>
+          <div class="drawer-sub" id="creditSub"></div>
+        </div>
+        <span class="drawer-toggle" id="creditToggle">展开 8 项详情 ▾</span>
       </div>
-      <div class="carry-col">
-        <div class="sub-hd">📐 5 大核心经济体 10Y − 2Y 期限曲线<span>&lt;0bp 倒挂 · 0~25bp 偏平 · &gt;100bp 陡峭</span></div>
-        <div class="carry-list" id="curvesList"></div>
+      <div class="drawer-body" id="creditDrawerBody">
+        <div class="stress-grid" id="stressGrid"></div>
       </div>
     </div>
+
+    <div class="drawer-card" id="carryDrawer">
+      <div class="drawer-bar lv-carry" id="carryDrawerBar" onclick="toggleDrawer('carry')">
+        <div class="drawer-title-wrap">
+          <div class="drawer-headline" id="carryHeadline">近期套息与利率曲线｜加载中...</div>
+          <div class="drawer-sub" id="carrySub"></div>
+        </div>
+        <span class="drawer-toggle" id="carryToggle">展开 2Y 利差与 5 国曲线 ▾</span>
+      </div>
+      <div class="drawer-body" id="carryDrawerBody">
+        <div class="carry-split">
+          <div class="carry-col">
+            <div class="sub-hd">💱 4 大核心 2Y 套息利差（US 2Y − 他国 2Y）<span>单位: bp · 点看 20 年图</span></div>
+            <div class="carry-list" id="carry2yList"></div>
+          </div>
+          <div class="carry-col">
+            <div class="sub-hd">📐 5 大核心经济体 10Y − 2Y 期限曲线<span>&lt;0bp 倒挂 · 0~25bp 偏平</span></div>
+            <div class="carry-list" id="curvesList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- MODULE 4: PHYSICAL SUPPLY-CHAIN HARD DATA VALIDATION -->
-  <div class="card">
-    <div class="card-head">
-      <h2>📦 实体产业链高频硬数据验证（名实对照：金融定价 vs 真实货运 / 芯片订单 / 制造业 PMI）</h2>
-      <span class="card-note">BDI(资源干散货) → 韩台日出口与机械订单(芯片设备) → Drewry WCI集装箱与中国出口(制造组装) → 欧美ISM订单(终端消费)，点击看数十年走势</span>
+  <!-- SECTION 3: UNIFIED 18-COUNTRY MATRIX (3 TABS + GROUP FILTER + EXPANDABLE ARCHIVE) -->
+  <div class="card" id="unifiedMatrixCard">
+    <div class="matrix-head">
+      <div class="matrix-head-left">
+        <h2>🌐 18 个核心经济体明细</h2>
+        <div class="tab-group" id="matrixTabs">
+          <button class="tab-btn active" data-tab="market" onclick="setMatrixTab('market')">📈 市场表现</button>
+          <button class="tab-btn" data-tab="macro" onclick="setMatrixTab('macro')">📊 经济基本面</button>
+          <button class="tab-btn" data-tab="hard" onclick="setMatrixTab('hard')">📦 货运与订单</button>
+        </div>
+      </div>
+      <span class="card-note" id="matrixNote">点击任意国家展开全维档案（点位/4Y水位/2Y曲线/PMI与通胀）；点击数字直接弹出历史图</span>
     </div>
-    <div class="real-grid" id="realGrid"></div>
-  </div>
 
-  <!-- MODULE 4B: 18-COUNTRY MACRO FUNDAMENTALS (PMI / CPI YoY / UNEMPLOYMENT) -->
-  <div class="card">
-    <div class="card-head">
-      <h2>📊 全球 18 国宏观基本面全景（制造业 PMI · 通胀 CPI YoY · 失业率）</h2>
-      <span class="card-note">点击任意格子查看 10–56 年历史走势图（智利无官方制造业 PMI；印尼失业率为半年频，沙特/越南为季频）</span>
+    <div class="filter-bar" id="groupFilterBar">
+      <div class="filter-pills" id="groupFilterPills">
+        <button class="fp-btn active" data-grp="all" onclick="setGroupFilter('all')">全部 18 国</button>
+        <button class="fp-btn" data-grp="chips" onclick="setGroupFilter('chips')">🔬 芯片与设备</button>
+        <button class="fp-btn" data-grp="demand" onclick="setGroupFilter('demand')">🏦 消费与金融</button>
+        <button class="fp-btn" data-grp="upstream" onclick="setGroupFilter('upstream')">⛏️ 资源国</button>
+        <button class="fp-btn" data-grp="factory" onclick="setGroupFilter('factory')">🏭 制造与组装</button>
+      </div>
+      <span class="filter-hint" id="filterHint">当前周期：1Y · 切换页签自动保留分组与展开国家</span>
     </div>
-    <div class="macro-strip" id="macroStrip"></div>
-    <div class="legend-bar">
-      <span style="font-weight:700;color:var(--text)">基本面象限说明：</span>
-      <span class="leg-item"><span class="pill pill-strong">🟢 温和扩张</span> PMI ≥ 50 且 CPI &lt; 3.0%</span>
-      <span class="leg-item"><span class="pill pill-fxrally">🟠 扩张+高通胀</span> PMI ≥ 50 且 CPI ≥ 3.0%（难降息）</span>
-      <span class="leg-item"><span class="pill pill-triple">🔴 滞胀承压</span> PMI &lt; 50 且 CPI ≥ 3.5%（央行两难）</span>
-      <span class="leg-item"><span class="pill pill-safe">🔵 偏弱/低通胀</span> PMI &lt; 50 且 CPI &lt; 2.0%</span>
-      <span class="leg-item"><span class="pill pill-yield">🟡 收缩观察</span> PMI &lt; 50 且通胀温和</span>
-    </div>
-    <div class="tbl-wrap">
-      <table>
+
+    <!-- TAB 1: MARKET PERFORMANCE (5 CLEAN COLUMNS + EXPANDABLE COUNTRY DRAWER) -->
+    <div id="tabPanelMarket" class="tbl-wrap">
+      <table class="mkt-table">
         <thead>
           <tr>
-            <th>国家 &amp; 全球产业链角色</th>
-            <th>🏭 制造业 PMI（最新 / 荣枯线 / 较前值）</th>
-            <th>🔥 通胀 CPI YoY（同比 / 较前值 / 日期）</th>
-            <th>👥 失业率（最新 / 较前值 / 频率）</th>
-            <th class="r">🧭 基本面象限诊断</th>
+            <th>市场（点击展开全维档案）</th>
+            <th>股市 · 本币</th>
+            <th>股市 · 折美元</th>
+            <th>10 年债息变动</th>
+            <th>本币兑美元</th>
           </tr>
         </thead>
-        <tbody id="macroBody">
-          <tr><td colspan="5" style="text-align:center;padding:28px;color:#94a3b8">正在加载 18 国 PMI / CPI / 失业率数据...</td></tr>
+        <tbody id="marketBody">
+          <tr><td colspan="5" style="text-align:center;padding:28px;color:#94a3b8">正在加载 18 国市场表现...</td></tr>
         </tbody>
       </table>
     </div>
-  </div>
 
-  <!-- GLOBAL MACRO PULSE STRIP -->
-  <div class="card">
-    <div class="card-head">
-      <h2>⚡ 全球大宗商品与流动性总锚（点击看图）</h2>
-      <span class="card-note">铜（工业景气）· 原油（资源能源）· 黄金（避险）· BDI（海运贸易）· 美元与美债（全球资金成本）</span>
+    <!-- TAB 2: MACRO FUNDAMENTALS (SAME 18 COUNTRIES + PRESERVED FILTER & EXPANSION) -->
+    <div id="tabPanelMacro" style="display:none">
+      <div class="macro-strip" id="macroStrip"></div>
+      <div class="tbl-wrap">
+        <table class="mkt-table">
+          <thead>
+            <tr>
+              <th>市场</th>
+              <th>🏭 制造业 PMI</th>
+              <th>🔥 通胀 CPI YoY</th>
+              <th>👥 失业率</th>
+              <th>🧭 基本面象限</th>
+            </tr>
+          </thead>
+          <tbody id="macroBody"></tbody>
+        </table>
+      </div>
     </div>
-    <div class="pulse-grid" id="pulseGrid"></div>
+
+    <!-- TAB 3: PHYSICAL FREIGHT / EXPORT ORDERS + GLOBAL COMMODITY ANCHORS -->
+    <div id="tabPanelHard" style="display:none">
+      <div class="real-grid" id="realGrid"></div>
+      <div class="pulse-sep">⚡ 全球大宗商品与流动性总锚（点击看历史走势）</div>
+      <div class="pulse-grid" id="pulseGrid"></div>
+    </div>
   </div>
 
-  <!-- MODULE 5: HOTSPOTS + CURATED GLOBAL MACRO & CENTRAL BANK NEWS -->
+  <!-- SECTION 4: GEOPOLITICAL HOTSPOTS + CURATED MACRO & CENTRAL BANK NEWS -->
   <div class="bottom-grid">
     <div class="card">
       <div class="card-head">
         <h2>🔥 地缘与航道热点</h2>
-        <span style="font-size:11px;color:var(--text3)">实时联动新闻流自动预警</span>
+        <span style="font-size:11px;color:var(--text3)">实时联动新闻流预警</span>
       </div>
       <div class="hotspots-bar" id="hotspotsBar"></div>
     </div>
     <div class="card">
       <div class="card-head">
-        <h2>📰 全球央行与宏观要闻（已过滤行政杂讯）</h2>
+        <h2>📰 全球央行与宏观要闻</h2>
         <span style="font-size:11.5px;color:var(--text2);font-family:var(--mono)" id="newsCount"></span>
       </div>
       <div class="news-filters" id="newsFilters">
@@ -474,7 +515,7 @@
 
 </div>
 
-<!-- CHART MODAL -->
+<!-- CHART MODAL (+ AI CDS 12-COMPANY BREAKDOWN) -->
 <div class="modal-bg" id="chartModal" onclick="if(event.target===this)closeModal()">
   <div class="modal-card">
     <div class="modal-head">
@@ -499,7 +540,7 @@
   </div>
 </div>
 
-<div class="footer">宏观观察器 · Global Supply-Chain Macro Matrix · Data: Investing.com / FRED / DTCC / Drewry WCI / Markets Insider / CNBC / FT / ECB / BOJ / Fed</div>
+<div class="footer">宏观观察器 · Global Supply-Chain Macro Matrix · Data: US Treasury / Investing.com / FRED / DTCC / Drewry WCI / TradingEconomics / CNBC / FT / ECB / BOJ / Fed</div>
 
 <script>
 window.onerror = function(msg, src, line) {
@@ -509,17 +550,33 @@ window.onerror = function(msg, src, line) {
 
 let worldData = null;
 let allNewsArticles = [];
-let currentTf = '1m';
-let currentCcy = 'local'; // 'local' | 'usd'
+let currentTf = '1y';
+let currentTab = 'market';      // 'market' | 'macro' | 'hard'
+let currentGroup = 'all';       // 'all' | 'upstream' | 'chips' | 'factory' | 'demand'
+let expandedCountry = null;     // e.g. 'KR' — preserved across tab switches!
+let expandedCompareGroups = {}; // stage.id -> bool (show mean row)
+let drawerOpen = { credit: false, carry: false };
 let currentNewsCat = 'ALL';
+
 let modalChart = null;
 let modalSeries = [];
-let modalMeta = { title:'', unit:'', kind:'eq' };
+let modalMeta = { key:'', title:'', unit:'', kind:'eq' };
 let modalYears = 5;
 
-// ── FORMATTING ──
+const TF_LABEL_ZH = { '1d':'过去一天', '1w':'过去一周', '1m':'过去一月', '1q':'过去一季', '1y':'过去一年' };
+
+// ── MATH & FORMATTING HELPERS ──
 function safeAttr(s) {
   return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+function mean(arr) {
+  return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+}
+function median(arr) {
+  if (!arr.length) return null;
+  const s = [...arr].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 function fmtNum(v, decimals) {
   if (v == null || !Number.isFinite(v)) return '—';
@@ -529,32 +586,47 @@ function fmtNum(v, decimals) {
   if (Math.abs(v) >= 1) return v.toFixed(2);
   return v.toFixed(4);
 }
-function fmtPct(v) {
+function fmtPct(v, dec = 1) {
   if (v == null || !Number.isFinite(v)) return '<span class="na">—</span>';
   const cls = v > 0.01 ? 'pos' : v < -0.01 ? 'neg' : 'flat';
-  return `<span class="${cls}">${v > 0 ? '+' : ''}${v.toFixed(2)}%</span>`;
+  const sign = v > 0 ? '+' : (v < 0 ? '−' : '');
+  return `<span class="${cls}">${sign}${Math.abs(v).toFixed(dec)}%</span>`;
+}
+function fmtPlainPct(v, dec = 1) {
+  if (v == null || !Number.isFinite(v)) return '—';
+  const sign = v > 0 ? '+' : (v < 0 ? '−' : '');
+  return `${sign}${Math.abs(v).toFixed(dec)}%`;
 }
 function fmtBp(v, invertColor) {
   if (v == null || !Number.isFinite(v)) return '<span class="na">—</span>';
   let cls = 'flat';
   if (Math.abs(v) >= 1) cls = invertColor ? (v > 0 ? 'neg' : 'pos') : (v > 0 ? 'pos' : 'neg');
-  return `<span class="${cls}">${v > 0 ? '+' : ''}${Math.round(v)} bp</span>`;
+  const sign = v > 0 ? '+' : (v < 0 ? '−' : '');
+  return `<span class="${cls}">${sign}${Math.round(Math.abs(v))} bp</span>`;
 }
 function fmtAbs(v, unit, invertColor) {
   if (v == null || !Number.isFinite(v)) return '<span class="na">—</span>';
   let cls = 'flat';
   if (Math.abs(v) >= 0.05) cls = invertColor ? (v > 0 ? 'neg' : 'pos') : (v > 0 ? 'pos' : 'neg');
-  return `<span class="${cls}">${v > 0 ? '+' : ''}${v.toFixed(1)}${unit ? ' ' + unit : ''}</span>`;
+  const sign = v > 0 ? '+' : (v < 0 ? '−' : '');
+  return `<span class="${cls}">${sign}${Math.abs(v).toFixed(1)}${unit ? ' ' + unit : ''}</span>`;
+}
+function fmtDelta(d, suf, invertColor) {
+  if (d == null || !Number.isFinite(d)) return '<span class="na">—</span>';
+  let cls = 'flat';
+  if (Math.abs(d) >= 0.01) cls = invertColor ? (d > 0 ? 'neg' : 'pos') : (d > 0 ? 'pos' : 'neg');
+  const dec = Math.abs(d) < 0.1 && d !== 0 ? 2 : 1;
+  const sign = d > 0 ? '+' : (d < 0 ? '−' : '');
+  return `<span class="${cls}">${sign}${Math.abs(d).toFixed(dec)}${suf}</span>`;
 }
 
-// ── AUTO REGIME DIAGNOSIS (STOCK + BOND + FX, CURRENCY-AWARE) ──
+// ── REGIME DIAGNOSES (USED IN COUNTRY DRAWER & MACRO TAB) ──
 function diagnoseCountry(c, tf) {
   const eqLoc = c.equity?.changes?.[tf];
   const eqUsd = c.equityUsd?.changes?.[tf];
-  const eq = currentCcy === 'usd' ? (eqUsd ?? eqLoc) : eqLoc;
   const bp = c.bond?.changes?.[tf];
-  const fx = c.fx?.mode === 'fx_peg' ? 0 : c.fx?.changes?.[tf];
-
+  const isNonUsdFx = c.code !== 'US' && c.fx?.mode !== 'fx_peg';
+  const fx = isNonUsdFx ? c.fx?.changes?.[tf] : 0;
   const th = {
     '1d': { eq: 0.8, bp: 6,  fx: 0.4 },
     '1w': { eq: 1.5, bp: 10, fx: 0.7 },
@@ -563,131 +635,379 @@ function diagnoseCountry(c, tf) {
     '1y': { eq: 6.0, bp: 35, fx: 3.0 },
   }[tf] || { eq: 2.0, bp: 15, fx: 1.0 };
 
-  if (eq == null && bp == null) return { cls:'pill-calm', text:'⚪ 数据待更新', tip:'部分资产缺数据' };
-
-  const eqUp = eq != null && eq >= th.eq;
-  const eqDn = eq != null && eq <= -th.eq;
+  if (eqLoc == null && bp == null) return { cls:'pill-calm', text:'⚪ 待更新' };
+  const eqUp = eqLoc != null && eqLoc >= th.eq;
+  const eqDn = eqLoc != null && eqLoc <= -th.eq;
   const bpUp = bp != null && bp >= th.bp;
   const bpDn = bp != null && bp <= -th.bp;
-  const fxUp = c.fx?.mode !== 'fx_peg' && fx != null && fx >= th.fx * 0.5;
-  const fxDn = c.fx?.mode !== 'fx_peg' && fx != null && fx <= -th.fx;
+  const fxUp = isNonUsdFx && fx != null && fx >= th.fx * 0.5;
+  const fxDn = isNonUsdFx && fx != null && fx <= -th.fx;
 
-  if (eqDn && bpUp && fxDn) {
-    return { cls:'pill-triple', text:'🔴 股债汇三杀', tip:`${tf.toUpperCase()} 股市下跌、10Y 债息飙升且本币贬值，典型资金外流压力` };
+  if (eqDn && bpUp && fxDn) return { cls:'pill-triple', text:'🔴 股债汇三杀' };
+  if (eqUp && fxDn) {
+    const fxAte = (eqUsd != null && eqLoc > 0) ? (eqLoc - eqUsd) / eqLoc : 0;
+    if (eqUsd != null && eqUsd <= 0) return { cls:'pill-fxrally', text:'🟠 汇贬吞涨幅' };
+    if (fxAte >= 0.50) return { cls:'pill-fxrally', text:'🟠 汇贬推股' };
   }
-  if (eqLoc != null && eqLoc >= th.eq && fxDn) {
-    // Only flag FX-driven rally when FX depreciation actually flips USD negative OR eats >= 50% of local equity gain
-    const fxAteShare = (eqUsd != null && eqLoc > 0) ? (eqLoc - eqUsd) / eqLoc : 0;
-    const usdNeg = eqUsd != null && eqUsd <= 0;
-    if (usdNeg) {
-      return { cls:'pill-fxrally', text:'🟠 汇贬吞涨幅', tip:`${tf.toUpperCase()} 本币涨 +${eqLoc.toFixed(2)}%，但本币贬值导致 USD 回报转负 (${eqUsd.toFixed(2)}%)` };
-    }
-    if (fxAteShare >= 0.50) {
-      return { cls:'pill-fxrally', text:'🟠 汇贬推股', tip:`${tf.toUpperCase()} 本币涨 +${eqLoc.toFixed(2)}%，但汇贬吞噬 ${Math.round(fxAteShare*100)}% 涨幅（USD 仅 +${eqUsd.toFixed(2)}%）` };
-    }
-    // Otherwise genuine equity strength despite mild FX drag (e.g. Taiwan +48.8% local / +42.1% USD)
-  }
-  if (eqUp && (fxUp || c.fx?.mode === 'fx_peg')) {
-    return { cls:'pill-strong', text:'🟢 股汇双强', tip:`${tf.toUpperCase()} 股市与本币同步走强，外资真金白银净流入` };
-  }
-  if (bpUp && bp >= th.bp * 1.6) {
-    return { cls:'pill-yield', text:'🟡 利率承压', tip:`${tf.toUpperCase()} 10Y 国债收益率大幅抬升 (+${Math.round(bp)} bp)` };
-  }
-  if (eqDn && bpDn) {
-    return { cls:'pill-safe', text:'🔵 避险买债', tip:`${tf.toUpperCase()} 股市承压，资金流入国债压低收益率` };
-  }
-  if (eqDn && fxDn) {
-    return { cls:'pill-triple', text:'🔴 股汇双弱', tip:`${tf.toUpperCase()} 股市与本币同步走弱` };
-  }
-  if (eqUp) {
-    const usdExtra = (eqUsd != null && c.code !== 'US') ? `（本币 ${eqLoc >= 0 ? '+' : ''}${eqLoc.toFixed(1)}% / USD ${eqUsd >= 0 ? '+' : ''}${eqUsd.toFixed(1)}%）` : '';
-    return { cls:'pill-strong', text:'🟢 股市偏强', tip:`${tf.toUpperCase()} 股市基本面走强${usdExtra}` };
-  }
-  if (eqDn) {
-    return { cls:'pill-yield', text:'🟡 股市偏弱', tip:`${tf.toUpperCase()} 股市回调，债汇暂稳` };
-  }
-  return { cls:'pill-calm', text:'⚪ 震荡中性', tip:`${tf.toUpperCase()} 股债汇均在正常波动区间` };
+  if (eqUp && (fxUp || !isNonUsdFx)) return { cls:'pill-strong', text:'🟢 股汇双强' };
+  if (bpUp && bp >= th.bp * 1.6) return { cls:'pill-yield', text:'🟡 利率承压' };
+  if (eqDn && bpDn) return { cls:'pill-safe', text:'🔵 避险买债' };
+  if (eqDn && fxDn) return { cls:'pill-triple', text:'🔴 股汇双弱' };
+  if (eqUp) return { cls:'pill-strong', text:'🟢 股市偏强' };
+  if (eqDn) return { cls:'pill-yield', text:'🟡 股市偏弱' };
+  return { cls:'pill-calm', text:'⚪ 震荡中性' };
 }
 
-// ── RENDER 4-STAGE SUPPLY CHAIN FLOW (MEDIAN PRIMARY + MEAN ALONGSIDE TO PREVENT OUTLIER TRAP) ──
-function renderFlow(stages) {
-  const el = document.getElementById('flowStrip');
-  const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
-  const median = arr => {
-    if (!arr.length) return null;
-    const s = [...arr].sort((a, b) => a - b);
-    const m = s.length >> 1;
-    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-  };
-  const isUsd = currentCcy === 'usd';
-  const parts = [];
-  stages.forEach((st, idx) => {
-    const eqs = st.countries.map(c => (isUsd ? (c.equityUsd?.changes?.[currentTf] ?? c.equity?.changes?.[currentTf]) : c.equity?.changes?.[currentTf])).filter(v => v != null);
-    const bps = st.countries.map(c => c.bond?.changes?.[currentTf]).filter(v => v != null);
-    const fxs = st.countries.filter(c => c.fx?.mode !== 'fx_peg').map(c => c.fx?.changes?.[currentTf]).filter(v => v != null);
-    const medEq = median(eqs), avgEq = mean(eqs);
-    const medBp = median(bps), avgBp = mean(bps);
-    const medFx = median(fxs), avgFx = mean(fxs);
-    const eqSkew = (medEq != null && avgEq != null && Math.abs(avgEq - medEq) >= 4.0);
-    const fxSkew = (medFx != null && avgFx != null && Math.abs(avgFx - medFx) >= 3.0);
-    const fmtShortPct = v => v == null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
-    const fmtShortBp = v => v == null ? '—' : `${v > 0 ? '+' : ''}${Math.round(v)}bp`;
+function diagnoseMacroQuadrant(m) {
+  const pmi = m?.pmi?.value, cpi = m?.cpi?.value, un = m?.unemp?.value;
+  if (pmi == null && cpi == null) return { cls:'pill-calm', text:'⚪ 待更新', tip:'暂无宏观数据' };
+  if (pmi == null) {
+    if (cpi >= 4.0) return { cls:'pill-fxrally', text:'🟠 高通胀观察', tip:`无官方 PMI；CPI ${cpi.toFixed(2)}%${un != null ? ' · 失业率 ' + un.toFixed(1) + '%' : ''}` };
+    return { cls:'pill-calm', text:'⚪ 无PMI参照', tip:`无官方制造业 PMI；CPI ${cpi.toFixed(2)}%` };
+  }
+  if (pmi >= 50 && cpi != null && cpi >= 3.0) return { cls:'pill-fxrally', text:'🟠 扩张+高通胀', tip:`PMI ${pmi.toFixed(1)} 扩张但 CPI ${cpi.toFixed(2)}% 偏高，难降息` };
+  if (pmi >= 50) return { cls:'pill-strong', text:'🟢 温和扩张', tip:`PMI ${pmi.toFixed(1)} 扩张且通胀可控 (CPI ${cpi != null ? cpi.toFixed(2) + '%' : '—'})` };
+  if (pmi < 50 && cpi != null && cpi >= 3.5) return { cls:'pill-triple', text:'🔴 滞胀承压', tip:`PMI ${pmi.toFixed(1)} 收缩叠加高通胀 (CPI ${cpi.toFixed(2)}%)` };
+  if (pmi < 50 && cpi != null && cpi < 2.0) return { cls:'pill-safe', text:'🔵 偏弱/低通胀', tip:`PMI ${pmi.toFixed(1)} 收缩且通胀偏低 (CPI ${cpi.toFixed(2)}%)` };
+  return { cls:'pill-yield', text:'🟡 收缩观察', tip:`PMI ${pmi.toFixed(1)} 低于荣枯线，通胀 ${cpi != null ? cpi.toFixed(2) + '%' : '—'}` };
+}
 
-    let strongCnt = 0, stressCnt = 0;
-    st.countries.forEach(c => {
-      const d = diagnoseCountry(c, currentTf);
-      if (d.cls === 'pill-strong') strongCnt++;
-      if (d.cls === 'pill-triple') stressCnt++;
-    });
+// ── TOP BENCHMARK ANCHORS (DXY SEPARATED FROM NON-USD FX) ──
+function renderAnchors() {
+  const el = document.getElementById('anchorStrip');
+  const pulse = worldData?.pulse || [];
+  const dxy = pulse.find(p => p.key === 'dxy');
+  const spx = pulse.find(p => p.key === 'sp500');
+  const us10 = pulse.find(p => p.key === 'us10y');
+  const us2 = pulse.find(p => p.key === 'us2y');
+  const chips = [];
+  if (dxy) {
+    chips.push(`<span class="anchor-chip" onclick="openChart('${safeAttr(dxy.chartKey)}','DXY 美元指数','pt','eq')" title="美元指数单独列示，不混入非美汇率中位数">💵 美元指数 DXY <b>${fmtNum(dxy.value, 2)}</b> <span class="anchor-chg">${fmtPct(dxy.changes?.[currentTf], 1)}</span></span>`);
+  }
+  if (us10) {
+    chips.push(`<span class="anchor-chip" onclick="openChart('${safeAttr(us10.chartKey)}','美债 10Y 收益率','%','bond')" title="点击看 20 年美债 10Y 走势">🏛️ 美债 10Y <b>${us10.value != null ? us10.value.toFixed(2) + '%' : '—'}</b> <span class="anchor-chg">${fmtBp(us10.changes?.[currentTf], true)}</span></span>`);
+  }
+  if (us2) {
+    chips.push(`<span class="anchor-chip" onclick="openChart('${safeAttr(us2.chartKey)}','美债 2Y 收益率','%','bond')" title="点击看 20 年美债 2Y 走势">美债 2Y <b>${us2.value != null ? us2.value.toFixed(2) + '%' : '—'}</b> <span class="anchor-chg">${fmtBp(us2.changes?.[currentTf], true)}</span></span>`);
+  }
+  if (spx) {
+    chips.push(`<span class="anchor-chip" onclick="openChart('${safeAttr(spx.chartKey)}','S&P 500','pt','eq')">📈 标普 500 <b>${fmtNum(spx.value, 0)}</b> <span class="anchor-chg">${fmtPct(spx.changes?.[currentTf], 1)}</span></span>`);
+  }
+  el.innerHTML = chips.join('');
+}
 
-    parts.push(`
-      <div class="stage-card stage-${idx + 1}" onclick="document.getElementById('stage_${st.id}')?.scrollIntoView({behavior:'smooth',block:'center'})">
-        <div class="stage-top">
-          <span class="stage-badge">${st.shortTitle}</span>
-          <span class="stage-cnt">${st.countries.length} 国 · ${currentTf.toUpperCase()}</span>
-        </div>
-        <div class="stage-metrics">
-          <div class="sm-box" title="${eqSkew ? '⚠️ 板块内存在极端单国异常值拉偏均值，优先看中位数' : '主数字为中位数，下方附算术均值'}">
-            <div class="sm-lbl">${isUsd ? 'USD 股市中位' : '本币股市中位'}</div>
-            <div class="sm-val">${fmtPct(medEq)}</div>
-            <div class="sm-mean ${eqSkew ? 'skew' : ''}">均值 ${fmtShortPct(avgEq)}${eqSkew ? ' ⚠' : ''}</div>
-          </div>
-          <div class="sm-box" title="主数字为 10Y 债息变动中位数，下方附均值">
-            <div class="sm-lbl">10Y 中位</div>
-            <div class="sm-val">${fmtBp(medBp, true)}</div>
-            <div class="sm-mean">均值 ${fmtShortBp(avgBp)}</div>
-          </div>
-          <div class="sm-box" title="${fxSkew ? '⚠️ 存在单国汇率极端波动拉偏均值，优先看中位数' : '主数字为本币强弱中位数，下方附均值'}">
-            <div class="sm-lbl">本币中位</div>
-            <div class="sm-val">${fmtPct(medFx)}</div>
-            <div class="sm-mean ${fxSkew ? 'skew' : ''}">均值 ${fmtShortPct(avgFx)}${fxSkew ? ' ⚠' : ''}</div>
-          </div>
-        </div>
-        <div class="stage-foot">
-          <span>${st.countries.map(c => c.emoji).join(' ')}</span>
-          <span>${stressCnt > 0 ? `<b class="neg">⚠️ ${stressCnt}国承压</b>` : (strongCnt > 0 ? `<b class="pos">✓ ${strongCnt}国偏强</b>` : '整体平稳')}</span>
-        </div>
-      </div>
-    `);
-    if (idx < stages.length - 1) parts.push('<div class="flow-arrow">→</div>');
+// ── CUT 1: HEADLINE + 4-GROUP HORIZONTAL COMPARISON TABLE (MEDIAN FIRST, DXY EXCLUDED FROM NON-USD FX) ──
+function renderStageCompare(stages) {
+  const hdEl = document.getElementById('heroHeadline');
+  const bodyEl = document.getElementById('stageCompareBody');
+  const noteEl = document.getElementById('outlierNotes');
+  if (!stages || !stages.length) return;
+
+  const stats = stages.map(st => {
+    const locArr = st.countries.map(c => ({ c, v: c.equity?.changes?.[currentTf] })).filter(x => x.v != null);
+    const usdArr = st.countries.map(c => ({ c, v: c.equityUsd?.changes?.[currentTf] })).filter(x => x.v != null);
+    const bpArr  = st.countries.map(c => ({ c, v: c.bond?.changes?.[currentTf] })).filter(x => x.v != null);
+    // CRITICAL FIX: Exclude US (DXY is USD strength, NOT non-USD vs USD!) and pegged SAR from non-USD FX median
+    const fxArr  = st.countries
+      .filter(c => c.code !== 'US' && c.fx?.mode !== 'fx_peg')
+      .map(c => ({ c, v: c.fx?.changes?.[currentTf] }))
+      .filter(x => x.v != null);
+
+    const locVals = locArr.map(x => x.v);
+    const usdVals = usdArr.map(x => x.v);
+    const bpVals  = bpArr.map(x => x.v);
+    const fxVals  = fxArr.map(x => x.v);
+
+    const medLoc = median(locVals), avgLoc = mean(locVals);
+    const medUsd = median(usdVals), avgUsd = mean(usdVals);
+    const medBp  = median(bpVals),  avgBp  = mean(bpVals);
+    const medFx  = median(fxVals),  avgFx  = mean(fxVals);
+
+    // Detect whether mean vs median changes the narrative (sign flip or >= 5pp gap on 1Y / scaled by tf)
+    const skewThr = { '1d': 1.2, '1w': 2.0, '1m': 3.5, '1q': 4.5, '1y': 5.0 }[currentTf] || 4.0;
+    const signFlip = medLoc != null && avgLoc != null && ((medLoc > 0 && avgLoc < 0) || (medLoc < 0 && avgLoc > 0));
+    const bigGap = medLoc != null && avgLoc != null && Math.abs(avgLoc - medLoc) >= skewThr;
+    let outlierExpl = null;
+    if (signFlip || bigGap) {
+      // Find the single most extreme country pulling mean away from median
+      const extreme = [...locArr].sort((a, b) => Math.abs(b.v - medLoc) - Math.abs(a.v - medLoc))[0];
+      const upCnt = locArr.filter(x => x.v > 0).length;
+      const dnCnt = locArr.filter(x => x.v < 0).length;
+      const groupName = st.shortTitle.replace(/^[①②③④]\s*/, '');
+      if (extreme) {
+        const dirWord = extreme.v < medLoc ? '拖低' : '拉高';
+        const moveWord = extreme.v < 0 ? `跌了 ${Math.abs(extreme.v).toFixed(1)}%` : `涨了 +${extreme.v.toFixed(1)}%`;
+        outlierExpl = `<b>为什么${groupName}看起来均值和中位数差很大？</b> ${locArr.length} 国中有 ${upCnt} 国上涨、${dnCnt} 国下跌（组内中位数 ${fmtPlainPct(medLoc)}），但<b>${extreme.c.name}</b>单国${moveWord}，把整组算术均值${dirWord}到 <b>${fmtPlainPct(avgLoc)}</b>。`;
+      }
+    }
+
+    return {
+      st, medLoc, avgLoc, medUsd, avgUsd, medBp, avgBp, medFx, avgFx,
+      hasUsDxy: st.countries.some(c => c.code === 'US'),
+      outlierExpl,
+    };
   });
-  el.innerHTML = parts.join('');
+
+  // Sort rows descending by median local equity return so leader is always row 1!
+  const sorted = [...stats].sort((a, b) => (b.medLoc ?? -999) - (a.medLoc ?? -999));
+
+  // Build crisp 1-line headline matching the selected timeframe
+  const allCountries = stages.flatMap(s => s.countries);
+  const bpValid = allCountries.map(c => c.bond?.changes?.[currentTf]).filter(v => v != null);
+  const bpUpCnt = bpValid.filter(v => v > 0.5).length;
+  const bpDnCnt = bpValid.filter(v => v < -0.5).length;
+  const lead = sorted[0];
+  const lag = sorted[sorted.length - 1];
+  const tfZh = TF_LABEL_ZH[currentTf] || currentTf.toUpperCase();
+  const leadName = lead.st.shortTitle.replace(/^[①②③④]\s*/, '');
+  const lagName = lag.st.shortTitle.replace(/^[①②③④]\s*/, '');
+  let bondClause = '';
+  if (bpUpCnt >= Math.ceil(bpValid.length * 0.65)) {
+    bondClause = `${bpValid.length} 个市场中有 ${bpUpCnt} 个长债收益率上升`;
+  } else if (bpDnCnt >= Math.ceil(bpValid.length * 0.65)) {
+    bondClause = `${bpValid.length} 个市场中有 ${bpDnCnt} 个长债收益率回落`;
+  } else {
+    bondClause = `长债利率分化（${bpUpCnt} 升 / ${bpDnCnt} 降）`;
+  }
+  const leadVerb = (lead.medLoc != null && lead.medLoc >= 0) ? `股市领涨（${fmtPlainPct(lead.medLoc)}）` : `抗跌居首（${fmtPlainPct(lead.medLoc)}）`;
+  hdEl.textContent = `${tfZh}｜${leadName}组${leadVerb}，${lagName}组落后（${fmtPlainPct(lag.medLoc)}），${bondClause}。`;
+
+  // Render 4-row horizontal comparison table
+  let rowsHtml = '';
+  sorted.forEach((row, idx) => {
+    const st = row.st;
+    const isExp = !!expandedCompareGroups[st.id];
+    const groupName = st.shortTitle.replace(/^[①②③④]\s*/, '');
+    const fxStar = row.hasUsDxy ? '<span title="消费与金融组仅计入欧/英/瑞非美货币，已剔除美国 DXY" style="color:var(--text3);margin-left:2px">*</span>' : '';
+    const leadTag = idx === 0 ? '<span class="grp-lead">领跑</span>' : '';
+    rowsHtml += `
+      <tr class="cmp-row" onclick="jumpToGroup('${st.id}')">
+        <td>
+          <div class="grp-cell">
+            <span class="grp-pill grp-${st.id}">${groupName}</span>
+            ${leadTag}
+            <span class="grp-flags">${st.countries.map(c => c.emoji).join(' ')}</span>
+          </div>
+        </td>
+        <td>${fmtPct(row.medLoc, 1)}</td>
+        <td>${fmtPct(row.medUsd, 1)}</td>
+        <td>${fmtBp(row.medBp, true)}</td>
+        <td>${fmtPct(row.medFx, 1)}${fxStar}</td>
+        <td>
+          <button class="cmp-detail-btn" onclick="event.stopPropagation(); toggleCompareMean('${st.id}')">${isExp ? '收起 ▴' : '均值 ▾'}</button>
+        </td>
+      </tr>
+    `;
+    if (isExp) {
+      rowsHtml += `
+        <tr class="cmp-mean-row">
+          <td style="padding-left:34px;font-family:var(--font)">↳ ${groupName} 算术均值（供对照单国异常值）</td>
+          <td>${fmtPlainPct(row.avgLoc, 1)}</td>
+          <td>${fmtPlainPct(row.avgUsd, 1)}</td>
+          <td>${row.avgBp != null ? `${row.avgBp > 0 ? '+' : '−'}${Math.round(Math.abs(row.avgBp))} bp` : '—'}</td>
+          <td>${fmtPlainPct(row.avgFx, 1)}</td>
+          <td style="font-size:10.5px;color:var(--text3);font-family:var(--font)">${st.countries.length} 国</td>
+        </tr>
+      `;
+    }
+  });
+  bodyEl.innerHTML = rowsHtml;
+
+  // Render outlier callout ONLY when mean vs median would mislead + concise DXY footnote
+  const expls = sorted.map(r => r.outlierExpl).filter(Boolean);
+  const dxyFootnote = `<div class="footnote-line">* 消费与金融组「非美货币兑美元」仅计入欧元、英镑、瑞郎；美国为美元本位，美元指数 DXY 已单列于页面顶部。</div>`;
+  if (expls.length) {
+    noteEl.className = 'outlier-notes';
+    noteEl.innerHTML = expls.map(e => `<div>💡 ${e}</div>`).join('') + dxyFootnote;
+  } else {
+    noteEl.className = 'outlier-notes plain';
+    noteEl.innerHTML = dxyFootnote;
+  }
 }
 
-// ── RENDER 18-COUNTRY MATRIX ──
-function renderMatrix(stages) {
-  const body = document.getElementById('chainBody');
-  const isUsd = currentCcy === 'usd';
-  const pillEl = document.getElementById('ccyModePill');
-  const eqHd = document.getElementById('eqColHeader');
-  if (pillEl) {
-    pillEl.textContent = isUsd ? '💵 USD 美元真实外资口径' : '本币口径 · 附 USD 真实回报';
-    pillEl.className = isUsd ? 'pill pill-strong' : 'pill pill-safe';
-  }
-  if (eqHd) {
-    eqHd.textContent = isUsd ? '📈 股市（USD 折算涨跌 / 本币对照 / 4Y水位）' : '📈 股市（本币涨跌 / USD真实回报 / 4Y水位）';
-  }
+function toggleCompareMean(stageId) {
+  expandedCompareGroups[stageId] = !expandedCompareGroups[stageId];
+  renderStageCompare(worldData?.stages || []);
+}
+function jumpToGroup(stageId) {
+  setGroupFilter(stageId);
+  document.getElementById('unifiedMatrixCard')?.scrollIntoView({ behavior:'smooth', block:'start' });
+}
 
+// ── CUT 3: RECENT CREDIT RISK & CARRY DRAWERS (EXPLICIT TIME HORIZON, COLLAPSED BY DEFAULT) ──
+function toggleDrawer(which) {
+  drawerOpen[which] = !drawerOpen[which];
+  const body = document.getElementById(which + 'DrawerBody');
+  const tog = document.getElementById(which + 'Toggle');
+  if (body) body.classList.toggle('open', drawerOpen[which]);
+  if (tog) {
+    if (which === 'credit') tog.textContent = drawerOpen[which] ? '收起详情 ▴' : '展开 8 项详情 ▾';
+    if (which === 'carry')  tog.textContent = drawerOpen[which] ? '收起曲线 ▴' : '展开 2Y 利差与 5 国曲线 ▾';
+  }
+}
+
+function renderCreditDrawer(cs) {
+  if (!cs) return;
+  const v = cs.verdict || {};
+  const bar = document.getElementById('creditDrawerBar');
+  const hd = document.getElementById('creditHeadline');
+  const sub = document.getElementById('creditSub');
+  const grid = document.getElementById('stressGrid');
+
+  bar.className = 'drawer-bar lv-' + (v.level || 'calm');
+  const items = cs.items || [];
+  const hy = items.find(i => (i.chartKey || '').includes('BAMLH0A0HYM2'));
+  const mv = items.find(i => i.chartKey === 'val:WLD_MOVE');
+  const vx = items.find(i => i.chartKey === '^VIX');
+  const ai = items.find(i => i.isAiCds);
+
+  const lvIcon = { calm:'🟢', equity_only:'🔵', warn:'🟡', crisis:'🔴' }[v.level] || '🟢';
+  // Explicit time horizon right in headline so 1Y page never confuses recent 2M risk!
+  if (hy && hy.value != null) {
+    const w2m = hy.widen2m;
+    const wStr = w2m != null ? `近两个月${w2m >= 0 ? '扩大 ' + Math.round(w2m) : '收窄 ' + Math.round(Math.abs(w2m))} bp` : '';
+    const pkStr = (hy.peak2m && hy.peak2m > hy.value) ? `（曾触 ${hy.peak2m} bp）` : '';
+    hd.textContent = `近期信用风险 ${lvIcon}｜美国高收益债利差${wStr ? wStr + '，' : ''}现为 ${Math.round(hy.value)} bp${pkStr}。`;
+  } else {
+    hd.textContent = `近期信用风险 ${lvIcon}｜${v.badge || ''}`;
+  }
+  const subParts = [];
+  if (mv?.value != null) subParts.push(`美债波动 MOVE ${mv.value.toFixed(1)}`);
+  if (vx?.value != null) subParts.push(`美股 VIX ${vx.value.toFixed(1)}`);
+  if (ai?.value != null) subParts.push(`AI 7 巨头 5Y CDS 均值 ${Math.round(ai.value)} bp（中位 ${ai.coreMedian != null ? Math.round(ai.coreMedian) : '—'} bp）`);
+  subParts.push(`最新截至 ${hy?.date || mv?.date || '—'}`);
+  sub.textContent = subParts.join(' · ');
+
+  grid.innerHTML = items.map(it => {
+    const val = it.value;
+    let lvCls = '', dotCls = 'dot-ok', dotTxt = '平稳';
+    if (val != null && it.danger != null && val >= it.danger) {
+      lvCls = 'lv-danger'; dotCls = 'dot-danger'; dotTxt = '危机区';
+    } else if ((val != null && it.warn != null && val >= it.warn) || it.trendWarn) {
+      lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '警戒区';
+    }
+    const valStr = val == null ? '—' : (it.unit === 'bp' ? `${Math.round(val)} bp` : `${val.toFixed(1)} pt`);
+    // Inside recent credit drawer, always show recent 1M move (explicit!) so it stays consistent with the recent horizon
+    const chgVal = it.changes?.['1m'];
+    const chgHtml = it.mode === 'bp' ? fmtBp(chgVal, true) : fmtAbs(chgVal, 'pt', true);
+    const chartKind = it.mode === 'bp' ? 'bp' : 'abs';
+    return `
+      <div class="stress-box ${lvCls}" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.label)}','${safeAttr(it.unit)}','${chartKind}')">
+        <div class="sb-top"><span class="sb-lbl">${it.label}</span><span class="sb-dot ${dotCls}">${dotTxt}</span></div>
+        <div class="sb-val-row"><span class="sb-val">${valStr}</span><span class="sb-chg">近1月 ${chgHtml}</span></div>
+        <div class="sb-sub">${it.sub || ''}</div>
+        <div class="sb-meta"><span>最新 ${it.date || '—'}</span><span>${it.z4y != null ? `4Y水位 ${it.z4y}%` : ''}</span></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderCarryDrawer(cc) {
+  if (!cc) return;
+  const hd = document.getElementById('carryHeadline');
+  const sub = document.getElementById('carrySub');
+  const cEl = document.getElementById('carry2yList');
+  const cvEl = document.getElementById('curvesList');
+
+  const jp = (cc.carry2y || []).find(x => x.id === 'us_jp_2y');
+  const cn = (cc.carry2y || []).find(x => x.id === 'us_cn_2y');
+  const de = (cc.carry2y || []).find(x => x.id === 'us_de_2y');
+  const usCv = (cc.curves10_2 || []).find(x => x.id === 'us_10_2');
+
+  const p1 = jp?.value != null ? `美日 2Y 利差 +${Math.round(jp.value)} bp` : '';
+  const p2 = cn?.value != null ? `美中 +${Math.round(cn.value)} bp` : '';
+  const p3 = usCv?.value != null ? `美债 10Y−2Y ${usCv.value >= 0 ? '+' : '−'}${Math.round(Math.abs(usCv.value))} bp` : '';
+  hd.textContent = `近期短端套息与利率曲线｜${[p1, p2, p3].filter(Boolean).join(' · ')}`;
+  const subP = [];
+  if (jp?.changes?.['1m'] != null) subP.push(`美日 2Y 近1月 ${jp.changes['1m'] >= 0 ? '+' : '−'}${Math.round(Math.abs(jp.changes['1m']))}bp`);
+  if (de?.value != null) subP.push(`美德 2Y +${Math.round(de.value)}bp`);
+  subP.push(`全周期对照：当前页面 ${currentTf.toUpperCase()} 变动见展开详情`);
+  sub.textContent = subP.join(' · ');
+
+  cEl.innerHTML = (cc.carry2y || []).map(it => {
+    const vStr = it.value != null ? `${it.value >= 0 ? '+' : '−'}${Math.round(Math.abs(it.value))} bp` : '—';
+    const legStr = (it.aCur != null && it.bCur != null) ? `US ${it.aCur.toFixed(2)}% − 对方 ${it.bCur.toFixed(2)}%` : '';
+    return `
+      <div class="carry-row" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.emoji + ' ' + it.label)}','bp','bp')">
+        <div><div class="cr-name">${it.emoji} ${it.label}</div><div class="cr-sub">${it.sub} · ${legStr}</div></div>
+        <div class="cr-right"><div class="cr-val">${vStr}</div><div class="cr-chg">近1月 ${fmtBp(it.changes?.['1m'], false)} · 1Y ${fmtBp(it.changes?.['1y'], false)}</div></div>
+      </div>
+    `;
+  }).join('');
+
+  cvEl.innerHTML = (cc.curves10_2 || []).map(it => {
+    const v = it.value;
+    const vStr = v != null ? `${v >= 0 ? '+' : '−'}${Math.round(Math.abs(v))} bp` : '—';
+    const stCls = v == null ? 'cs-norm' : (v < 0 ? 'cs-inv' : (v < 25 ? 'cs-flat' : (v > 100 ? 'cs-steep' : 'cs-norm')));
+    const stShort = v == null ? '—' : (v < 0 ? '倒挂' : (v < 25 ? '偏平' : (v > 100 ? '陡峭' : '正斜率')));
+    const legStr = (it.aCur != null && it.bCur != null) ? `10Y ${it.aCur.toFixed(2)}% − 2Y ${it.bCur.toFixed(2)}%` : '';
+    return `
+      <div class="carry-row" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.emoji + ' ' + it.label + ' 期限曲线')}','bp','bp')">
+        <div><div class="cr-name">${it.emoji} ${it.label}<span class="curve-state ${stCls}">${stShort}</span></div><div class="cr-sub">${it.sub} · ${legStr}</div></div>
+        <div class="cr-right"><div class="cr-val ${v != null && v < 0 ? 'neg' : ''}">${vStr}</div><div class="cr-chg">近1月 ${fmtBp(it.changes?.['1m'], false)} · 1Y ${fmtBp(it.changes?.['1y'], false)}</div></div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── CUT 2: UNIFIED 18-COUNTRY MATRIX (MARKET | MACRO | HARD DATA) ──
+function getFilteredStages() {
+  const all = worldData?.stages || [];
+  if (currentGroup === 'all') return all;
+  return all.filter(s => s.id === currentGroup);
+}
+
+function buildCountryDetailRow(c) {
+  const eq = c.equity || {}, eqU = c.equityUsd || eq, bd = c.bond || {}, bd2 = c.bond2y, fx = c.fx || {}, m = c.macro || {};
+  const diagMkt = diagnoseCountry(c, currentTf);
+  const diagMac = diagnoseMacroQuadrant(m);
+  const spTxt = bd.spreadVsUsBp != null ? `vs美债 ${bd.spreadVsUsBp > 0 ? '+' : '−'}${Math.abs(bd.spreadVsUsBp)}bp` : '全球基准';
+  const cvTxt = (bd2 && bd2.value != null)
+    ? `2Y ${bd2.value.toFixed(2)}%${c.curve10_2Bp != null ? ` · 10-2 ${c.curve10_2Bp >= 0 ? '+' : '−'}${Math.abs(c.curve10_2Bp)}bp` : ''}`
+    : '无 2Y 数据';
+  const fxTitle = c.code === 'US' ? '美元本位 (DXY)' : (fx.pair || fx.label || '汇率');
+  const fxVal = c.code === 'US' ? `${fmtNum(fx.value, 2)} (DXY)` : fmtNum(fx.value);
+  const pmiStr = m.pmi?.value != null ? `PMI ${m.pmi.value.toFixed(1)}` : '无官方PMI';
+  const cpiStr = m.cpi?.value != null ? `CPI ${m.cpi.value.toFixed(2)}%` : 'CPI —';
+  const unStr  = m.unemp?.value != null ? `失业 ${m.unemp.value.toFixed(1)}%` : '失业 —';
+
+  return `
+    <tr class="detail-row">
+      <td colspan="5">
+        <div class="detail-grid">
+          <div class="dg-card" onclick="openChart('${safeAttr(eq.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · ' + eq.label)}','pt','eq')">
+            <div class="dg-hd"><span>📈 股市点位 (${eq.label || '—'})</span><span>${eq.date || '—'}</span></div>
+            <div class="dg-val">${fmtNum(eq.value)}</div>
+            <div class="dg-meta">本币 4Y水位 ${eq.z4y != null ? eq.z4y + '%' : '—'} · 折美元 4Y水位 ${eqU.z4y != null ? eqU.z4y + '%' : '—'}<br>1M ${fmtPlainPct(eq.changes?.['1m'])} / 1Y ${fmtPlainPct(eq.changes?.['1y'])}</div>
+          </div>
+          <div class="dg-card" onclick="openChart('${safeAttr(bd.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · ' + bd.label)}','%','bond')">
+            <div class="dg-hd"><span>🏛️ 主权债 (${bd.label || '10Y'})</span><span>${bd.date || '—'}</span></div>
+            <div class="dg-val">${bd.value != null ? bd.value.toFixed(2) + '%' : '—'}</div>
+            <div class="dg-meta">${spTxt} · 4Y水位 ${bd.z4y != null ? bd.z4y + '%' : '—'}<br>${cvTxt}</div>
+          </div>
+          <div class="dg-card" onclick="openChart('${safeAttr(fx.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · ' + fxTitle)}','','fx')">
+            <div class="dg-hd"><span>💱 ${fxTitle}</span><span>${fx.date || '—'}</span></div>
+            <div class="dg-val">${fxVal}</div>
+            <div class="dg-meta">${c.code === 'US' ? '美元本位（不计入非美汇率）' : (fx.mode === 'fx_peg' ? '固定汇率盯住美元 3.75' : `1M ${fmtPlainPct(fx.changes?.['1m'])} · 1Y ${fmtPlainPct(fx.changes?.['1y'])} · 4Y:${fx.z4y ?? '—'}%`)}</div>
+          </div>
+          <div class="dg-card" onclick="openChart('${safeAttr(m.cpi?.chartKey || m.pmi?.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · 通胀 CPI YoY')}','%','abs')">
+            <div class="dg-hd"><span>📊 宏观基本面</span><span>点看 CPI 图</span></div>
+            <div class="dg-val" style="font-size:13px">${pmiStr} · ${cpiStr}</div>
+            <div class="dg-meta">${unStr} (${m.unemp?.date ? m.unemp.date.slice(0,7) : '—'})<br>${c.role}</div>
+          </div>
+        </div>
+        <div class="detail-foot">
+          <span>综合诊断（${currentTf.toUpperCase()}）：<span class="pill ${diagMkt.cls}">${diagMkt.text}</span> <span class="pill ${diagMac.cls}">${diagMac.text}</span></span>
+          <span>点击上方任一卡片可立即打开历史走势图${c.curveChartKey ? ` · <a href="javascript:void(0)" onclick="openChart('${safeAttr(c.curveChartKey)}','${safeAttr(c.emoji+' '+c.name+' 10Y-2Y 期限曲线')}','bp','bp')" style="color:var(--accent-dark);font-weight:700;text-decoration:none">查看 10Y−2Y 曲线图 ↗</a>` : ''}</span>
+        </div>
+      </td>
+    </tr>
+  `;
+}
+
+function renderMarketTable() {
+  const body = document.getElementById('marketBody');
+  const stages = getFilteredStages();
   let html = '';
   for (const st of stages) {
     html += `
@@ -701,227 +1021,181 @@ function renderMatrix(stages) {
       </tr>
     `;
     for (const c of st.countries) {
-      const eqLoc = c.equity || {};
-      const eqUsd = c.equityUsd || eqLoc;
-      const bd = c.bond || {};
-      const bd2 = c.bond2y || null;
-      const fx = c.fx || {};
-      const diag = diagnoseCountry(c, currentTf);
-
-      const activeEq = isUsd ? eqUsd : eqLoc;
-      const locChg = eqLoc.changes?.[currentTf];
-      const usdChg = eqUsd.changes?.[currentTf];
-      const primaryChg = isUsd ? usdChg : locChg;
-      const secondaryHtml = c.code === 'US'
-        ? '<span class="a-sub">美元本位</span>'
-        : (isUsd ? `<span>本币 ${fmtPct(locChg)}</span>` : `<span>USD ${fmtPct(usdChg)}</span>`);
-
-      const bdChg = bd.changes?.[currentTf];
-      const fxChg = fx.changes?.[currentTf];
-      const spTxt = bd.spreadVsUsBp != null
-        ? `vs美债 ${bd.spreadVsUsBp > 0 ? '+' : ''}${bd.spreadVsUsBp}bp`
-        : (c.code === 'US' ? '全球基准' : '');
-
-      let bond2yHtml = '';
-      if (bd2 && bd2.value != null) {
-        const cv = c.curve10_2Bp;
-        const cvCls = cv != null && cv < 0 ? 'neg' : (cv != null && cv < 25 ? 'warn-txt' : 'flat');
-        const cvStr = cv != null ? ` · 10-2 <span class="${cvCls}">${cv >= 0 ? '+' : ''}${cv}bp</span>` : '';
-        bond2yHtml = `<div class="a-micro"><span>2Y ${bd2.value.toFixed(2)}%${cvStr}</span></div>`;
-      }
-
-      const fxBot = fx.mode === 'fx_peg'
-        ? '<span class="a-sub">固定盯美元 3.75</span>'
-        : `<span>本币 ${fmtPct(fxChg)}</span><span class="a-sub">${fx.z4y != null ? `4Y:${fx.z4y}%` : ''}</span>`;
+      const eq = c.equity || {}, eqU = c.equityUsd || eq, bd = c.bond || {}, fx = c.fx || {};
+      const isExp = expandedCountry === c.code;
+      const locChg = eq.changes?.[currentTf];
+      const usdChg = eqU.changes?.[currentTf];
+      const bdChg  = bd.changes?.[currentTf];
+      const fxChg  = fx.changes?.[currentTf];
 
       const nameHtml = c.link
-        ? `<a href="${c.link}" title="进入美国详细宏观面板">${c.name} ↗</a>`
+        ? `<a href="${c.link}" onclick="event.stopPropagation()" title="进入美国详细宏观面板">${c.name} ↗</a>`
         : c.name;
 
-      const eqValDisplay = isUsd && c.code !== 'US'
-        ? '$' + fmtNum(activeEq.value)
-        : fmtNum(activeEq.value);
-      const eqUnit = isUsd && c.code !== 'US' ? '$' : 'pt';
+      // FX column: explicitly label US as '美元本位' & Saudi as '盯住美元'
+      let fxCellHtml;
+      if (c.code === 'US') {
+        fxCellHtml = `
+          <td class="num-cell" onclick="openChart('${safeAttr(fx.chartKey)}','🇺🇸 美元指数 DXY','pt','eq')" title="点击查看美元指数 DXY 历史走势">
+            <div class="n-main flat" style="font-family:var(--font);font-size:12.5px">美元本位</div>
+            <div class="n-sub">DXY ${fmtNum(fx.value, 1)}</div>
+          </td>`;
+      } else if (fx.mode === 'fx_peg') {
+        fxCellHtml = `
+          <td class="num-cell" onclick="openChart('${safeAttr(fx.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+fx.pair)}','','fx')">
+            <div class="n-main flat" style="font-family:var(--font);font-size:12.5px">盯住美元</div>
+            <div class="n-sub">${fx.pair} ${fmtNum(fx.value, 2)}</div>
+          </td>`;
+      } else {
+        fxCellHtml = `
+          <td class="num-cell" onclick="openChart('${safeAttr(fx.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+fx.pair)}','','fx')" title="点击查看 ${fx.pair} 汇率走势">
+            <div class="n-main">${fmtPct(fxChg, 1)}</div>
+            <div class="n-sub">${fx.pair} ${fmtNum(fx.value)}</div>
+          </td>`;
+      }
 
       html += `
-        <tr>
-          <td class="country-cell">
-            <div class="c-name"><span>${c.emoji}</span><span>${nameHtml}</span></div>
+        <tr class="data-row ${isExp ? 'expanded' : ''}" data-code="${c.code}">
+          <td class="country-cell" onclick="toggleCountry('${c.code}')">
+            <div class="c-top"><span class="c-caret">▸</span><span>${c.emoji}</span><span>${nameHtml}</span></div>
             <div class="c-role">${c.role}</div>
           </td>
-          <td class="asset-cell" onclick="openChart('${safeAttr(activeEq.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+activeEq.label)}','${eqUnit}','eq')" title="点击查看 ${activeEq.label} 历史走势 (最新 ${activeEq.date || '—'})">
-            <div class="a-top"><span class="a-lbl">${eqLoc.label || '—'}${isUsd && c.code !== 'US' ? ' (USD)' : ''}</span><span class="a-val">${eqValDisplay}</span></div>
-            <div class="a-bot"><span>${fmtPct(primaryChg)}</span><span class="a-sub">${activeEq.z4y != null ? `4Y:${activeEq.z4y}%` : ''}</span></div>
-            <div class="a-micro">${secondaryHtml}</div>
+          <td class="num-cell" onclick="openChart('${safeAttr(eq.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+eq.label)}','pt','eq')" title="点击查看 ${eq.label} 本币指数走势">
+            <div class="n-main">${fmtPct(locChg, 1)}</div>
+            <div class="n-sub">${eq.label || '—'}</div>
           </td>
-          <td class="asset-cell" onclick="openChart('${safeAttr(bd.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+bd.label)}','%','bond')" title="点击查看 ${bd.label} 收益率历史走势 (最新 ${bd.date || '—'})">
-            <div class="a-top"><span class="a-lbl">${bd.label || '—'}</span><span class="a-val">${bd.value != null ? bd.value.toFixed(2) + '%' : '—'}</span></div>
-            <div class="a-bot"><span>${fmtBp(bdChg, true)}</span><span class="a-sub">${spTxt}</span></div>
-            ${bond2yHtml}
+          <td class="num-cell" onclick="openChart('${safeAttr(eqU.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+eq.label+' (折美元)')}','${c.code==='US'?'pt':'$'}','eq')" title="点击查看 ${eq.label} 折美元历史走势">
+            <div class="n-main">${fmtPct(usdChg, 1)}</div>
+            <div class="n-sub">${c.code === 'US' ? '美元本位' : '折美元涨跌'}</div>
           </td>
-          <td class="asset-cell" onclick="openChart('${safeAttr(fx.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+fx.pair)}','','fx')" title="点击查看 ${fx.pair} 汇率历史走势 (最新 ${fx.date || '—'})">
-            <div class="a-top"><span class="a-lbl">${fx.pair || fx.label || '—'}</span><span class="a-val">${fmtNum(fx.value)}</span></div>
-            <div class="a-bot">${fxBot}</div>
+          <td class="num-cell" onclick="openChart('${safeAttr(bd.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · '+bd.label)}','%','bond')" title="点击查看 ${bd.label} 收益率历史走势">
+            <div class="n-main">${fmtBp(bdChg, true)}</div>
+            <div class="n-sub">现 ${bd.value != null ? bd.value.toFixed(2) + '%' : '—'}</div>
           </td>
-          <td style="text-align:right">
-            <span class="pill ${diag.cls}" title="${safeAttr(diag.tip)}">${diag.text}</span>
-          </td>
+          ${fxCellHtml}
         </tr>
       `;
+      if (isExp) html += buildCountryDetailRow(c);
     }
   }
   body.innerHTML = html;
 }
 
-// ── MODULE 2: RENDER CREDIT STRESS & BOND VOLATILITY ──
-function renderCreditStress(cs) {
-  const vEl = document.getElementById('stressVerdict');
-  const gEl = document.getElementById('stressGrid');
-  if (!cs) return;
-  const v = cs.verdict || {};
-  vEl.className = 'verdict-bar verdict-' + (v.level || 'calm');
-  vEl.innerHTML = `<span class="verdict-badge">${v.badge || '—'}</span><span class="verdict-detail">${v.detail || ''}</span>`;
+function renderMacroTable() {
+  const stripEl = document.getElementById('macroStrip');
+  const bodyEl = document.getElementById('macroBody');
+  const allStages = worldData?.stages || [];
+  const stages = getFilteredStages();
 
-  gEl.innerHTML = (cs.items || []).map(it => {
-    const val = it.value;
-    let lvCls = '', dotCls = 'dot-ok', dotTxt = '平稳';
-    if (val != null && it.danger != null && val >= it.danger) {
-      lvCls = 'lv-danger'; dotCls = 'dot-danger'; dotTxt = '危机区';
-    } else if ((val != null && it.warn != null && val >= it.warn) || it.trendWarn) {
-      lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '警戒区';
+  stripEl.innerHTML = allStages.map(st => {
+    const pmis = st.countries.map(c => c.macro?.pmi?.value).filter(v => v != null);
+    const cpis = st.countries.map(c => c.macro?.cpi?.value).filter(v => v != null);
+    const uns  = st.countries.map(c => c.macro?.unemp?.value).filter(v => v != null);
+    const mPmi = median(pmis), mCpi = median(cpis), mUn = median(uns);
+    const groupName = st.shortTitle.replace(/^[①②③④]\s*/, '');
+    return `
+      <div class="ms-box" style="cursor:pointer" onclick="setGroupFilter('${st.id}')">
+        <span class="grp-pill grp-${st.id}">${groupName}</span>
+        <div class="ms-nums">
+          <span>PMI <b class="${mPmi != null && mPmi >= 50 ? 'pos' : 'neg'}">${mPmi != null ? mPmi.toFixed(1) : '—'}</b></span>
+          <span>CPI <b class="${mCpi != null && mCpi >= 3.5 ? 'neg' : ''}">${mCpi != null ? mCpi.toFixed(1) + '%' : '—'}</b></span>
+          <span>失业 <b>${mUn != null ? mUn.toFixed(1) + '%' : '—'}</b></span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  let html = '';
+  for (const st of stages) {
+    html += `
+      <tr class="stage-group-row">
+        <td colspan="5">
+          <div class="sg-wrap"><span class="sg-title">${st.title}</span><span class="sg-sub">点击国家可展开股债汇全维档案；点击数字弹 10–56 年历史图</span></div>
+        </td>
+      </tr>
+    `;
+    for (const c of st.countries) {
+      const m = c.macro || {};
+      const pmi = m.pmi, cpi = m.cpi, un = m.unemp;
+      const diag = diagnoseMacroQuadrant(m);
+      const isExp = expandedCountry === c.code;
+      const nameHtml = c.link ? `<a href="${c.link}" onclick="event.stopPropagation()">${c.name} ↗</a>` : c.name;
+
+      const pmiCell = (pmi && pmi.value != null)
+        ? `<td class="num-cell" onclick="openChart('${safeAttr(pmi.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · 制造业 PMI ('+pmi.sub+')')}','pt','pmi')">
+             <div class="n-main ${pmi.value >= 50 ? 'pos' : 'neg'}">${pmi.value.toFixed(1)}</div>
+             <div class="n-sub"><span class="pmi-pill ${pmi.value >= 50 ? 'pmi-exp' : 'pmi-con'}">${pmi.value >= 50 ? '扩张' : '收缩'}</span>${fmtDelta(pmi.delta, '', false)} · ${pmi.date ? pmi.date.slice(0,7) : '—'}</div>
+           </td>`
+        : `<td><span class="na">—（无官方 PMI）</span></td>`;
+
+      const cpiCell = (cpi && cpi.value != null)
+        ? `<td class="num-cell" onclick="openChart('${safeAttr(cpi.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · 通胀 CPI YoY ('+cpi.sub+')')}','%','abs')">
+             <div class="n-main ${cpi.value >= 4.0 ? 'neg' : (cpi.value >= 3.0 ? 'warn-txt' : '')}">${cpi.value.toFixed(2)}%</div>
+             <div class="n-sub">较前值 ${fmtDelta(cpi.delta, 'pp', true)} · ${cpi.date ? cpi.date.slice(0,7) : '—'}</div>
+           </td>`
+        : `<td><span class="na">—</span></td>`;
+
+      const unCell = (un && un.value != null)
+        ? `<td class="num-cell" onclick="openChart('${safeAttr(un.chartKey)}','${safeAttr(c.emoji+' '+c.name+' · 失业率 ('+un.sub+')')}','%','abs')">
+             <div class="n-main">${un.value.toFixed(2)}%</div>
+             <div class="n-sub">较前值 ${fmtDelta(un.delta, 'pp', true)}${un.freq && un.freq !== '月频' ? `<span class="freq-tag">${un.freq}</span>` : ''} · ${un.date ? un.date.slice(0,7) : '—'}</div>
+           </td>`
+        : `<td><span class="na">—</span></td>`;
+
+      html += `
+        <tr class="data-row ${isExp ? 'expanded' : ''}" data-code="${c.code}">
+          <td class="country-cell" onclick="toggleCountry('${c.code}')">
+            <div class="c-top"><span class="c-caret">▸</span><span>${c.emoji}</span><span>${nameHtml}</span></div>
+            <div class="c-role">${c.role}</div>
+          </td>
+          ${pmiCell}
+          ${cpiCell}
+          ${unCell}
+          <td><span class="pill ${diag.cls}" title="${safeAttr(diag.tip)}">${diag.text}</span></td>
+        </tr>
+      `;
+      if (isExp) html += buildCountryDetailRow(c);
     }
-    const valStr = val == null ? '—' : (it.unit === 'bp' ? `${Math.round(val)} bp` : `${val.toFixed(1)} pt`);
-    const chgVal = it.changes?.[currentTf];
-    // For stress indicators, rising (+) = tighter/worse (red), falling (-) = calmer (green)
-    const chgHtml = it.mode === 'bp' ? fmtBp(chgVal, true) : fmtAbs(chgVal, 'pt', true);
-    const chartKind = it.mode === 'bp' ? 'bp' : 'abs';
-    return `
-      <div class="stress-box ${lvCls}" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.label)}','${safeAttr(it.unit)}','${chartKind}')">
-        <div class="sb-top">
-          <span class="sb-lbl">${it.label}</span>
-          <span class="sb-dot ${dotCls}">${dotTxt}</span>
-        </div>
-        <div class="sb-val-row">
-          <span class="sb-val">${valStr}</span>
-          <span class="sb-chg">${currentTf.toUpperCase()} ${chgHtml}</span>
-        </div>
-        <div class="sb-sub">${it.sub || ''}</div>
-        <div class="sb-meta"><span>最新 ${it.date || '—'}</span><span>${it.z4y != null ? `4Y水位 ${it.z4y}%` : ''}</span></div>
-      </div>
-    `;
-  }).join('');
+  }
+  bodyEl.innerHTML = html;
 }
 
-// ── MODULE 3: RENDER 2Y CARRY SPREADS & 10Y-2Y CURVES ──
-function renderCarryAndCurves(cc) {
-  const cEl = document.getElementById('carry2yList');
-  const cvEl = document.getElementById('curvesList');
-  if (!cc) return;
-
-  cEl.innerHTML = (cc.carry2y || []).map(it => {
-    const vStr = it.value != null ? `${it.value >= 0 ? '+' : ''}${Math.round(it.value)} bp` : '—';
-    const legStr = (it.aCur != null && it.bCur != null) ? `US ${it.aCur.toFixed(2)}% − 对方 ${it.bCur.toFixed(2)}%` : '';
-    const chgHtml = fmtBp(it.changes?.[currentTf], false);
-    return `
-      <div class="carry-row" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.emoji + ' ' + it.label)}','bp','bp')" title="点击查看 20 年 2Y 套息利差走势">
-        <div class="cr-left">
-          <div class="cr-name">${it.emoji} ${it.label}</div>
-          <div class="cr-sub">${it.sub} · ${legStr}</div>
-        </div>
-        <div class="cr-right">
-          <div class="cr-val">${vStr}</div>
-          <div class="cr-chg">${currentTf.toUpperCase()} ${chgHtml} ${it.z4y != null ? `· 4Y:${it.z4y}%` : ''}</div>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  cvEl.innerHTML = (cc.curves10_2 || []).map(it => {
-    const v = it.value;
-    const vStr = v != null ? `${v >= 0 ? '+' : ''}${Math.round(v)} bp` : '—';
-    const stCls = v == null ? 'cs-norm' : (v < 0 ? 'cs-inv' : (v < 25 ? 'cs-flat' : (v > 100 ? 'cs-steep' : 'cs-norm')));
-    const stShort = v == null ? '—' : (v < 0 ? '倒挂' : (v < 25 ? '偏平' : (v > 100 ? '陡峭' : '正斜率')));
-    const legStr = (it.aCur != null && it.bCur != null) ? `10Y ${it.aCur.toFixed(2)}% − 2Y ${it.bCur.toFixed(2)}%` : '';
-    const chgHtml = fmtBp(it.changes?.[currentTf], false);
-    return `
-      <div class="carry-row" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.emoji + ' ' + it.label + ' 期限曲线')}','bp','bp')" title="点击查看 20 年 10Y-2Y 曲线走势">
-        <div class="cr-left">
-          <div class="cr-name">${it.emoji} ${it.label}<span class="curve-state ${stCls}">${stShort}</span></div>
-          <div class="cr-sub">${it.sub} · ${legStr}</div>
-        </div>
-        <div class="cr-right">
-          <div class="cr-val ${v != null && v < 0 ? 'neg' : ''}">${vStr}</div>
-          <div class="cr-chg">${currentTf.toUpperCase()} ${chgHtml} ${it.z4y != null ? `· 4Y:${it.z4y}%` : ''}</div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-// ── MODULE 4: RENDER PHYSICAL SUPPLY-CHAIN HARD DATA ──
-function renderRealEconomy(stages) {
-  const el = document.getElementById('realGrid');
-  if (!stages || !stages.length) return;
-  el.innerHTML = stages.map(st => {
+function renderHardTab() {
+  const realEl = document.getElementById('realGrid');
+  const pulseEl = document.getElementById('pulseGrid');
+  const stages = worldData?.realEconomy || [];
+  realEl.innerHTML = stages.map(st => {
     const rows = (st.items || []).map(it => {
       let valStr = '—';
       if (it.value != null) {
         if (it.unit === '$/FEU') valStr = '$' + fmtNum(it.value, 0) + '/FEU';
         else if (it.unit === 'pt') valStr = fmtNum(it.value, 0) + ' pt';
-        else if (it.unit === '%') valStr = `${it.value > 0 ? '+' : ''}${it.value.toFixed(1)}%`;
+        else if (it.unit === '%') valStr = `${it.value > 0 ? '+' : '−'}${Math.abs(it.value).toFixed(1)}%`;
         else valStr = it.value.toFixed(1);
       }
-      let deltaHtml = '<span class="na">—</span>';
-      if (it.isPctDelta && it.pctDelta != null) {
-        deltaHtml = `较前值 ${fmtPct(it.pctDelta)}`;
-      } else if (it.delta != null) {
-        const cls = it.delta > 0.01 ? 'pos' : it.delta < -0.01 ? 'neg' : 'flat';
-        const suf = it.unit === '%' ? 'pp' : '';
-        deltaHtml = `较前值 <span class="${cls}">${it.delta > 0 ? '+' : ''}${it.delta.toFixed(1)}${suf}</span>`;
-      }
-      let pmiPill = '';
-      if (it.isPmi && it.value != null) {
-        pmiPill = it.value >= 50
-          ? '<span class="pmi-pill pmi-exp">扩张 ≥50</span>'
-          : '<span class="pmi-pill pmi-con">收缩 &lt;50</span>';
-      }
+      const deltaHtml = (it.isPctDelta && it.pctDelta != null)
+        ? `较前值 ${fmtPct(it.pctDelta, 1)}`
+        : (it.delta != null ? `较前值 ${fmtDelta(it.delta, it.unit === '%' ? 'pp' : '', false)}` : '<span class="na">—</span>');
       const chartKind = it.isPmi ? 'pmi' : (it.unit === '%' ? 'abs' : 'eq');
       return `
-        <div class="real-item" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.label)}','${safeAttr(it.unit)}','${chartKind}')" title="点击查看历史走势 (${it.firstDate || '—'} → ${it.date || '—'}，共 ${it.points} 期)">
-          <div class="ri-top">
-            <span class="ri-lbl">${it.label}</span>
-            <span class="ri-freq">${it.freq}</span>
-          </div>
-          <div class="ri-val-row">
-            <span class="ri-val">${valStr}</span>
-            <span class="ri-delta">${deltaHtml}</span>
-          </div>
-          <div class="ri-bot">
-            <span>${it.sub}</span>
-            <span>${pmiPill || (it.date || '—')}</span>
-          </div>
-          ${pmiPill ? `<div class="ri-bot" style="margin-top:2px"><span>前值 ${it.prevValue != null ? it.prevValue.toFixed(1) : '—'}</span><span>${it.date || '—'}</span></div>` : ''}
+        <div class="real-item" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.label)}','${safeAttr(it.unit)}','${chartKind}')">
+          <div class="ri-top"><span class="ri-lbl">${it.label}</span><span class="ri-freq">${it.freq}</span></div>
+          <div class="ri-val-row"><span class="ri-val">${valStr}</span><span class="ri-delta">${deltaHtml}</span></div>
+          <div class="ri-bot"><span>${it.sub}</span><span>${it.date || '—'}</span></div>
         </div>
       `;
     }).join('');
     return `
-      <div class="real-col ${st.cls}">
-        <div class="real-col-hd">
-          <span class="stage-badge">${st.badge}</span>
-          <span class="stage-cnt">${(st.items || []).length} 项硬指标</span>
-        </div>
+      <div class="real-col">
+        <div class="real-col-hd"><span class="grp-pill grp-${st.id}">${st.badge}</span></div>
         ${rows}
       </div>
     `;
   }).join('');
-}
 
-// ── RENDER GLOBAL PULSE ──
-function renderPulse(pulse) {
-  const el = document.getElementById('pulseGrid');
-  el.innerHTML = (pulse || []).map(p => {
+  pulseEl.innerHTML = (worldData?.pulse || []).map(p => {
     const vStr = p.value == null ? '—' : (p.unit === '%' ? p.value.toFixed(2) + '%' : (p.unit === '$' ? '$' + fmtNum(p.value, 2) : fmtNum(p.value)));
-    const cHtml = p.mode === 'bond' ? fmtBp(p.changes?.[currentTf], true) : fmtPct(p.changes?.[currentTf]);
+    const cHtml = p.mode === 'bond' ? fmtBp(p.changes?.[currentTf], true) : fmtPct(p.changes?.[currentTf], 1);
     return `
       <div class="pulse-box" onclick="openChart('${safeAttr(p.chartKey)}','${safeAttr(p.label)}','${safeAttr(p.unit)}','${safeAttr(p.mode)}')">
         <div class="p-lbl">${p.label}</div>
@@ -932,12 +1206,68 @@ function renderPulse(pulse) {
   }).join('');
 }
 
-// ── HOTSPOTS & CURATED GLOBAL MACRO NEWS ──
+function toggleCountry(code) {
+  expandedCountry = (expandedCountry === code) ? null : code;
+  if (currentTab === 'market') renderMarketTable();
+  if (currentTab === 'macro') renderMacroTable();
+}
+
+function setMatrixTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('#matrixTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('tabPanelMarket').style.display = tab === 'market' ? '' : 'none';
+  document.getElementById('tabPanelMacro').style.display  = tab === 'macro'  ? '' : 'none';
+  document.getElementById('tabPanelHard').style.display   = tab === 'hard'   ? '' : 'none';
+  document.getElementById('groupFilterBar').style.display = tab === 'hard'   ? 'none' : '';
+  if (worldData) {
+    if (tab === 'market') renderMarketTable();
+    else if (tab === 'macro') renderMacroTable();
+    else renderHardTab();
+  }
+}
+
+function setGroupFilter(grp) {
+  currentGroup = grp;
+  document.querySelectorAll('#groupFilterPills .fp-btn').forEach(b => b.classList.toggle('active', b.dataset.grp === grp));
+  if (worldData) {
+    if (currentTab === 'market') renderMarketTable();
+    else if (currentTab === 'macro') renderMacroTable();
+  }
+}
+
+function setTf(tf) {
+  currentTf = tf;
+  document.querySelectorAll('#tfGroup .tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
+  const fh = document.getElementById('filterHint');
+  if (fh) fh.textContent = `当前周期：${tf.toUpperCase()}（${TF_LABEL_ZH[tf] || tf}）· 切换页签自动保留分组与展开国家`;
+  rerenderAll();
+}
+
+function rerenderAll() {
+  if (!worldData) return;
+  renderAnchors();
+  renderStageCompare(worldData.stages || []);
+  renderCreditDrawer(worldData.creditStress);
+  renderCarryDrawer(worldData.carryAndCurves);
+  if (currentTab === 'market') renderMarketTable();
+  else if (currentTab === 'macro') renderMacroTable();
+  else renderHardTab();
+}
+
+// ── HOTSPOTS & CURATED NEWS ──
+function timeAgo(d) {
+  if (!d) return '';
+  const m = Math.max(0, Math.floor((Date.now() - new Date(d).getTime()) / 60000));
+  if (m < 60) return m + 'm ago';
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + 'h ago';
+  return Math.floor(h / 24) + 'd ago';
+}
 function renderHotspots(hotspots) {
   const bar = document.getElementById('hotspotsBar');
   const statusMap = { calm:'hotspot-calm', elevated:'hotspot-elevated', critical:'hotspot-critical' };
-  const labelMap = { calm:'⚪ 平静', elevated:'🟡 关注', critical:'🔴 紧张' };
-  const cardCls = { calm:'', elevated:'hs-elevated', critical:'hs-critical' };
+  const labelMap  = { calm:'⚪ 平静', elevated:'🟡 关注', critical:'🔴 紧张' };
+  const cardCls   = { calm:'', elevated:'hs-elevated', critical:'hs-critical' };
   bar.innerHTML = (hotspots || []).map(h => {
     const hlHtml = h.headline
       ? `<div class="hotspot-hl"><a href="${h.headline.url}" target="_blank" rel="noopener">▸ ${h.headline.title}</a><span class="hotspot-hl-meta">${h.headline.source} · ${timeAgo(h.headline.date)}${h.matchCount > 1 ? ` · ${h.matchCount}条` : ''}</span></div>`
@@ -952,15 +1282,6 @@ function renderHotspots(hotspots) {
       </div>
     `;
   }).join('');
-}
-
-function timeAgo(d) {
-  if (!d) return '';
-  const m = Math.max(0, Math.floor((Date.now() - new Date(d).getTime()) / 60000));
-  if (m < 60) return m + 'm ago';
-  const h = Math.floor(m / 60);
-  if (h < 24) return h + 'h ago';
-  return Math.floor(h / 24) + 'd ago';
 }
 function catClassOf(cat) {
   if (!cat) return 'cat-macro';
@@ -977,207 +1298,24 @@ function setNewsCat(cat) {
 function renderNews(articles) {
   const list = document.getElementById('newsList');
   const countEl = document.getElementById('newsCount');
-  if (!articles || !articles.length) {
-    list.innerHTML = '<div style="color:var(--text3);padding:12px 0;">暂无新闻</div>';
-    return;
-  }
-  const filtered = currentNewsCat === 'ALL'
-    ? articles
-    : articles.filter(a => a.category === currentNewsCat);
+  if (!articles || !articles.length) { list.innerHTML = '<div style="color:var(--text3);padding:12px 0;">暂无新闻</div>'; return; }
+  const filtered = currentNewsCat === 'ALL' ? articles : articles.filter(a => a.category === currentNewsCat);
   const top = filtered.slice(0, 14);
-  countEl.textContent = `显示 ${top.length} / ${filtered.length} 篇（总库 ${articles.length} 篇 · 6 大宏观/央行源）`;
-  if (!top.length) {
-    list.innerHTML = '<div style="color:var(--text3);padding:12px 0;">该分类暂无最新快讯</div>';
-    return;
-  }
+  countEl.textContent = `显示 ${top.length} / ${filtered.length} 篇（总库 ${articles.length} 篇）`;
+  if (!top.length) { list.innerHTML = '<div style="color:var(--text3);padding:12px 0;">该分类暂无快讯</div>'; return; }
   list.innerHTML = top.map(a => {
     const cat = a.category || '🌍 全球宏观';
     const src = a.source || a.domain || '';
     return `
       <div class="news-item">
-        <div class="news-title">
-          <span class="news-cat ${catClassOf(cat)}">${cat}</span>
-          <a href="${a.url}" target="_blank" rel="noopener">${a.title}</a>
-        </div>
-        <div class="news-meta">
-          <span class="news-src">${src}</span>
-          <span>·</span>
-          <span>${timeAgo(a.date || a.seendate)}</span>
-        </div>
+        <div class="news-title"><span class="news-cat ${catClassOf(cat)}">${cat}</span><a href="${a.url}" target="_blank" rel="noopener">${a.title}</a></div>
+        <div class="news-meta"><span class="news-src">${src}</span><span>·</span><span>${timeAgo(a.date || a.seendate)}</span></div>
       </div>
     `;
   }).join('');
 }
 
-// ── MODULE 4B: 18-COUNTRY MACRO FUNDAMENTALS TABLE (PMI / CPI YoY / UNEMPLOYMENT) ──
-function diagnoseMacroQuadrant(m) {
-  const pmi = m?.pmi?.value;
-  const cpi = m?.cpi?.value;
-  const un = m?.unemp?.value;
-  if (pmi == null && cpi == null) return { cls:'pill-calm', text:'⚪ 待更新', tip:'暂无宏观基本面数据' };
-  if (pmi == null) {
-    if (cpi >= 4.0) return { cls:'pill-fxrally', text:'🟠 高通胀观察', tip:`无官方 PMI；CPI 同比 ${cpi.toFixed(2)}%${un != null ? ' · 失业率 ' + un.toFixed(1) + '%' : ''}` };
-    return { cls:'pill-calm', text:'⚪ 无PMI参照', tip:`无官方制造业 PMI；CPI ${cpi.toFixed(2)}%` };
-  }
-  if (pmi >= 50 && cpi != null && cpi >= 3.0) {
-    return { cls:'pill-fxrally', text:'🟠 扩张+高通胀', tip:`制造业扩张 (PMI ${pmi.toFixed(1)}) 但通胀偏粘 (CPI ${cpi.toFixed(2)}%)，央行降息受限` };
-  }
-  if (pmi >= 50) {
-    return { cls:'pill-strong', text:'🟢 温和扩张', tip:`制造业扩张 (PMI ${pmi.toFixed(1)}) 且通胀可控 (CPI ${cpi != null ? cpi.toFixed(2) + '%' : '—'})` };
-  }
-  if (pmi < 50 && cpi != null && cpi >= 3.5) {
-    return { cls:'pill-triple', text:'🔴 滞胀承压', tip:`制造业收缩 (PMI ${pmi.toFixed(1)}) 叠加高通胀 (CPI ${cpi.toFixed(2)}%)，政策两难` };
-  }
-  if (pmi < 50 && cpi != null && cpi < 2.0) {
-    return { cls:'pill-safe', text:'🔵 偏弱/低通胀', tip:`制造业收缩 (PMI ${pmi.toFixed(1)}) 且通胀偏低 (CPI ${cpi.toFixed(2)}%)，内需不足/具备宽松空间` };
-  }
-  return { cls:'pill-yield', text:'🟡 收缩观察', tip:`制造业低于荣枯线 (PMI ${pmi.toFixed(1)})，通胀 ${cpi != null ? cpi.toFixed(2) + '%' : '—'}` };
-}
-
-function renderMacroTable(stages) {
-  const stripEl = document.getElementById('macroStrip');
-  const bodyEl = document.getElementById('macroBody');
-  if (!stripEl || !bodyEl || !stages || !stages.length) return;
-
-  const med = arr => {
-    if (!arr.length) return null;
-    const s = [...arr].sort((a, b) => a - b);
-    const m = s.length >> 1;
-    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-  };
-  const fmtDelta = (d, suf, invertColor) => {
-    if (d == null || !Number.isFinite(d)) return '<span class="na">—</span>';
-    let cls = 'flat';
-    if (Math.abs(d) >= 0.01) cls = invertColor ? (d > 0 ? 'neg' : 'pos') : (d > 0 ? 'pos' : 'neg');
-    const dec = Math.abs(d) < 0.1 && d !== 0 ? 2 : 1;
-    return `<span class="${cls}">${d > 0 ? '+' : ''}${d.toFixed(dec)}${suf}</span>`;
-  };
-
-  // Top 4-stage median summary pills
-  stripEl.innerHTML = stages.map((st, idx) => {
-    const pmis = st.countries.map(c => c.macro?.pmi?.value).filter(v => v != null);
-    const cpis = st.countries.map(c => c.macro?.cpi?.value).filter(v => v != null);
-    const uns  = st.countries.map(c => c.macro?.unemp?.value).filter(v => v != null);
-    const mPmi = med(pmis), mCpi = med(cpis), mUn = med(uns);
-    const pmiCls = mPmi == null ? '' : (mPmi >= 50 ? 'pos' : 'neg');
-    const cpiCls = mCpi == null ? '' : (mCpi >= 3.5 ? 'neg' : (mCpi < 1.5 ? 'flat' : ''));
-    return `
-      <div class="ms-box stage-${idx + 1}">
-        <span class="stage-badge">${st.shortTitle}</span>
-        <div class="ms-nums">
-          <span>PMI <b class="${pmiCls}">${mPmi != null ? mPmi.toFixed(1) : '—'}</b></span>
-          <span>CPI <b class="${cpiCls}">${mCpi != null ? mCpi.toFixed(1) + '%' : '—'}</b></span>
-          <span>失业 <b>${mUn != null ? mUn.toFixed(1) + '%' : '—'}</b></span>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  let html = '';
-  for (const st of stages) {
-    html += `
-      <tr class="stage-group-row">
-        <td colspan="5">
-          <div class="sg-wrap">
-            <span class="sg-title">${st.title}</span>
-            <span class="sg-sub">点击任一数字可弹出 10–56 年宏观历史走势图</span>
-          </div>
-        </td>
-      </tr>
-    `;
-    for (const c of st.countries) {
-      const m = c.macro || {};
-      const pmi = m.pmi, cpi = m.cpi, un = m.unemp;
-      const diag = diagnoseMacroQuadrant(m);
-
-      // PMI cell
-      let pmiCell;
-      if (pmi && pmi.value != null) {
-        const pill = pmi.value >= 50
-          ? '<span class="pmi-pill pmi-exp">扩张 ≥50</span>'
-          : '<span class="pmi-pill pmi-con">收缩 &lt;50</span>';
-        pmiCell = `
-          <td class="asset-cell" onclick="openChart('${safeAttr(pmi.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · 制造业 PMI (' + pmi.sub + ')')}','pt','pmi')" title="点击查看历史走势 (${pmi.firstDate || '—'} → ${pmi.date || '—'}，共 ${pmi.points} 期)">
-            <div class="a-top"><span class="a-lbl">${pmi.sub}</span><span class="a-val ${pmi.value >= 50 ? 'pos' : 'neg'}">${pmi.value.toFixed(1)}</span></div>
-            <div class="a-bot"><span>${pill} ${fmtDelta(pmi.delta, '', false)}</span><span class="a-sub">${pmi.date ? pmi.date.slice(0, 7) : '—'}</span></div>
-          </td>`;
-      } else {
-        pmiCell = `<td><span class="na">—（无官方制造业 PMI）</span></td>`;
-      }
-
-      // CPI YoY cell
-      let cpiCell;
-      if (cpi && cpi.value != null) {
-        const vCls = cpi.value >= 4.0 ? 'neg' : (cpi.value >= 3.0 ? 'warn-txt' : (cpi.value < 1.0 ? 'flat' : ''));
-        cpiCell = `
-          <td class="asset-cell" onclick="openChart('${safeAttr(cpi.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · 通胀 CPI YoY (' + cpi.sub + ')')}','%','abs')" title="点击查看历史走势 (${cpi.firstDate || '—'} → ${cpi.date || '—'}，共 ${cpi.points} 期)">
-            <div class="a-top"><span class="a-lbl">${cpi.sub}</span><span class="a-val ${vCls}">${cpi.value.toFixed(2)}%</span></div>
-            <div class="a-bot"><span>较前值 ${fmtDelta(cpi.delta, 'pp', true)}</span><span class="a-sub">${cpi.date ? cpi.date.slice(0, 7) : '—'}</span></div>
-          </td>`;
-      } else {
-        cpiCell = `<td><span class="na">—</span></td>`;
-      }
-
-      // Unemployment cell
-      let unCell;
-      if (un && un.value != null) {
-        const fTag = un.freq && un.freq !== '月频' ? `<span class="freq-tag">${un.freq}</span>` : '';
-        unCell = `
-          <td class="asset-cell" onclick="openChart('${safeAttr(un.chartKey)}','${safeAttr(c.emoji + ' ' + c.name + ' · 失业率 (' + un.sub + ')')}','%','abs')" title="点击查看历史走势 (${un.firstDate || '—'} → ${un.date || '—'}，共 ${un.points} 期)">
-            <div class="a-top"><span class="a-lbl">${un.sub}${fTag}</span><span class="a-val">${un.value.toFixed(2)}%</span></div>
-            <div class="a-bot"><span>较前值 ${fmtDelta(un.delta, 'pp', true)}</span><span class="a-sub">${un.date ? un.date.slice(0, 7) : '—'}</span></div>
-          </td>`;
-      } else {
-        unCell = `<td><span class="na">—</span></td>`;
-      }
-
-      const nameHtml = c.link ? `<a href="${c.link}" title="进入美国详细宏观面板">${c.name} ↗</a>` : c.name;
-      html += `
-        <tr>
-          <td class="country-cell">
-            <div class="c-name"><span>${c.emoji}</span><span>${nameHtml}</span></div>
-            <div class="c-role">${c.role}</div>
-          </td>
-          ${pmiCell}
-          ${cpiCell}
-          ${unCell}
-          <td style="text-align:right">
-            <span class="pill ${diag.cls}" title="${safeAttr(diag.tip)}">${diag.text}</span>
-          </td>
-        </tr>
-      `;
-    }
-  }
-  bodyEl.innerHTML = html;
-}
-
-// ── SWITCHES (TIMEFRAME & CURRENCY) ──
-function rerenderAll() {
-  if (!worldData) return;
-  renderFlow(worldData.stages || []);
-  renderMatrix(worldData.stages || []);
-  renderCreditStress(worldData.creditStress);
-  renderCarryAndCurves(worldData.carryAndCurves);
-  renderRealEconomy(worldData.realEconomy || []);
-  renderMacroTable(worldData.stages || []);
-  renderPulse(worldData.pulse || []);
-}
-function setTf(tf) {
-  currentTf = tf;
-  document.querySelectorAll('#tfGroup .tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
-  rerenderAll();
-}
-function setCcy(ccy) {
-  currentCcy = ccy;
-  document.querySelectorAll('#ccyGroup .ccy-btn').forEach(b => {
-    const active = b.dataset.ccy === ccy;
-    b.classList.toggle('active', active && ccy === 'local');
-    b.classList.toggle('usd-active', active && ccy === 'usd');
-  });
-  rerenderAll();
-}
-
-// ── CHART MODAL (+ AI CDS CONSTITUENT BREAKDOWN PANEL) ──
+// ── CHART MODAL (+ AI CDS 12-COMPANY BREAKDOWN) ──
 function renderAiCdsBreakdown(activeKey) {
   const extraEl = document.getElementById('modalExtra');
   const bd = worldData?.creditStress?.aiCdsBreakdown;
@@ -1190,15 +1328,9 @@ function renderAiCdsBreakdown(activeKey) {
     const isAct = activeKey === c.chartKey;
     const vCls = c.value >= 250 ? 'neg' : (c.value >= 120 ? 'warn-txt' : '');
     return `
-      <div class="cds-chip ${isAct ? 'active-chip' : ''}" onclick="openChart('${safeAttr(c.chartKey)}','${safeAttr(c.name + ' 5Y CDS (' + c.ticker + ')')}','bp','bp')" title="点击查看 ${c.name} 5Y CDS 历史走势 (${c.date || '—'})">
-        <div class="cds-chip-l">
-          <div class="cds-chip-name">${c.name}</div>
-          <div class="cds-chip-sub">${c.ticker} · ${c.rating} · ${c.date || '—'}</div>
-        </div>
-        <div class="cds-chip-r">
-          <div class="cds-chip-val ${vCls}">${c.value != null ? Math.round(c.value) + ' bp' : '—'}</div>
-          <div class="cds-chip-chg">1M ${fmtBp(c.chg1m, true)}</div>
-        </div>
+      <div class="cds-chip ${isAct ? 'active-chip' : ''}" onclick="openChart('${safeAttr(c.chartKey)}','${safeAttr(c.name + ' 5Y CDS (' + c.ticker + ')')}','bp','bp')">
+        <div><div class="cds-chip-name">${c.name}</div><div class="cds-chip-sub">${c.ticker} · ${c.rating} · ${c.date || '—'}</div></div>
+        <div class="cds-chip-r"><div class="cds-chip-val ${vCls}">${c.value != null ? Math.round(c.value) + ' bp' : '—'}</div><div class="cds-chip-chg">1M ${fmtBp(c.chg1m, true)}</div></div>
       </div>
     `;
   };
@@ -1230,21 +1362,15 @@ async function openChart(key, title, unit, kind) {
     const res = await fetch('/api/chart?key=' + encodeURIComponent(key));
     const json = await res.json();
     modalSeries = json.data || [];
-    if (!modalSeries.length) {
-      document.getElementById('modalSub').textContent = '暂无历史数据';
-      return;
-    }
+    if (!modalSeries.length) { document.getElementById('modalSub').textContent = '暂无历史数据'; return; }
     document.getElementById('modalSub').textContent = `${modalSeries[0][0]} → ${modalSeries[modalSeries.length - 1][0]} (${modalSeries.length.toLocaleString()} 期观测)`;
     drawModalChart();
   } catch (e) {
     document.getElementById('modalSub').textContent = '加载失败: ' + e.message;
   }
 }
-function closeModal() {
-  document.getElementById('chartModal').classList.remove('open');
-}
+function closeModal() { document.getElementById('chartModal').classList.remove('open'); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
 function setModalRange(yr) {
   modalYears = yr;
   document.querySelectorAll('#modalRanges .tf-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.yr) === yr));
@@ -1265,15 +1391,10 @@ function drawModalChart() {
   const u = modalMeta.unit === '%' ? '%' : (modalMeta.unit === 'bp' ? ' bp' : (modalMeta.unit === '$/FEU' ? ' $/FEU' : ''));
   const pre = modalMeta.unit === '$' ? '$' : '';
   let diffTxt = '—';
-  if (modalMeta.kind === 'bond') {
-    diffTxt = `${cur - first >= 0 ? '+' : ''}${Math.round((cur - first) * 100)} bp`;
-  } else if (modalMeta.kind === 'bp') {
-    diffTxt = `${cur - first >= 0 ? '+' : ''}${Math.round(cur - first)} bp`;
-  } else if (modalMeta.kind === 'abs' || modalMeta.kind === 'pmi') {
-    diffTxt = `${cur - first >= 0 ? '+' : ''}${(cur - first).toFixed(1)}${modalMeta.unit === '%' ? 'pp' : ''}`;
-  } else if (first > 0) {
-    diffTxt = `${cur >= first ? '+' : ''}${((cur / first - 1) * 100).toFixed(1)}%`;
-  }
+  if (modalMeta.kind === 'bond') diffTxt = `${cur - first >= 0 ? '+' : '−'}${Math.round(Math.abs(cur - first) * 100)} bp`;
+  else if (modalMeta.kind === 'bp') diffTxt = `${cur - first >= 0 ? '+' : '−'}${Math.round(Math.abs(cur - first))} bp`;
+  else if (modalMeta.kind === 'abs' || modalMeta.kind === 'pmi') diffTxt = `${cur - first >= 0 ? '+' : '−'}${Math.abs(cur - first).toFixed(1)}${modalMeta.unit === '%' ? 'pp' : ''}`;
+  else if (first > 0) diffTxt = `${cur >= first ? '+' : '−'}${Math.abs((cur / first - 1) * 100).toFixed(1)}%`;
 
   document.getElementById('modalStats').innerHTML = `
     <span>最新 <b>${pre}${fmtNum(cur)}${u}</b></span>
@@ -1317,16 +1438,12 @@ function drawModalChart() {
   });
 }
 
-// ── FETCH & REFRESH ──
+// ── FETCH & AUTO-REFRESH ──
 let nextRefresh;
 async function fetchWorld() {
   try {
     const res = await fetch('/api/world');
     worldData = await res.json();
-    const parts = [];
-    if (worldData.us10y != null) parts.push(`美债 10Y = ${worldData.us10y.toFixed(2)}%`);
-    if (worldData.us2y != null) parts.push(`2Y = ${worldData.us2y.toFixed(2)}%`);
-    if (parts.length) document.getElementById('us10yRef').textContent = '锚点：' + parts.join(' · ');
     rerenderAll();
     renderHotspots(worldData.hotspots || []);
     document.getElementById('updateTime').textContent = new Date(worldData.updated).toLocaleTimeString('en-US', { hour12: false });
