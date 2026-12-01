@@ -73,6 +73,7 @@
     .cmp-table tbody td:first-child { text-align:left; font-family:var(--font); }
     .cmp-table tbody tr.cmp-row { cursor:pointer; transition:background .12s; }
     .cmp-table tbody tr.cmp-row:hover td { background:var(--row-hover); }
+    .cmp-table tbody tr.cmp-row.active-grp td { background:#eff6ff; }
     .cmp-table tbody tr:last-child td { border-bottom:none; }
 
     .grp-cell { display:flex; align-items:center; gap:10px; }
@@ -91,22 +92,18 @@
     .outlier-notes.plain { background:#fafbfd; border-top:1px solid var(--border); color:var(--text2); font-size:11.5px; }
     .footnote-line { font-size:11.5px; color:var(--text3); margin-top:2px; }
 
-    /* SECTION 2: COLLAPSIBLE RECENT RISK & CARRY DRAWERS */
-    .drawer-stack { display:flex; flex-direction:column; gap:12px; margin-bottom:18px; }
-    .drawer-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; transition:box-shadow .16s; }
-    .drawer-card:hover { box-shadow:0 4px 16px rgba(15,23,42,0.06); }
-    .drawer-bar { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 20px; cursor:pointer; user-select:none; transition:background .14s; }
-    .drawer-bar:hover { filter:brightness(0.99); }
-    .drawer-bar.lv-calm        { background:#ecfdf5; color:#065f46; border-left:4px solid #10b981; }
-    .drawer-bar.lv-equity_only { background:#eff6ff; color:#1e40af; border-left:4px solid #3b82f6; }
-    .drawer-bar.lv-warn        { background:#fffbeb; color:#92400e; border-left:4px solid #f59e0b; }
-    .drawer-bar.lv-crisis      { background:#fff1f2; color:#9f1239; border-left:4px solid #f43f5e; }
-    .drawer-bar.lv-carry       { background:#ffffff; color:#1e293b; border-left:4px solid #6366f1; }
-    .drawer-title-wrap { display:flex; flex-direction:column; gap:2px; }
-    .drawer-headline { font-size:13.5px; font-weight:800; line-height:1.35; }
-    .drawer-sub { font-size:11.5px; opacity:.86; font-family:var(--mono); }
-    .drawer-toggle { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.78); border:1px solid rgba(15,23,42,0.1); color:inherit; white-space:nowrap; }
-    .drawer-body { display:none; border-top:1px solid var(--border); background:#fff; }
+    /* COMPACT 1-LINE RECENT RISK & RATES STRIP RIGHT UNDER HEADLINE */
+    .recent-strip { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:9px 22px; border-bottom:1px solid var(--border); font-size:12.5px; }
+    .recent-strip.lv-calm        { background:#ecfdf5; color:#065f46; }
+    .recent-strip.lv-equity_only { background:#eff6ff; color:#1e40af; }
+    .recent-strip.lv-warn        { background:#fffbeb; color:#92400e; }
+    .recent-strip.lv-crisis      { background:#fff1f2; color:#9f1239; }
+    .recent-msg { font-weight:700; line-height:1.4; }
+    .recent-actions { display:inline-flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .strip-btn { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,0.85); border:1px solid rgba(15,23,42,0.12); color:var(--text); cursor:pointer; font-family:var(--font); transition:.14s; white-space:nowrap; }
+    .strip-btn:hover { background:#fff; border-color:var(--accent); color:var(--accent-dark); }
+    .strip-btn.open { background:#1e293b; border-color:#1e293b; color:#fff; }
+    .drawer-body { display:none; border-bottom:1px solid var(--border); background:#fff; }
     .drawer-body.open { display:block; }
 
     /* CREDIT STRESS INSIDE DRAWER */
@@ -354,21 +351,46 @@
     </div>
   </div>
 
-  <!-- SECTION 1: ONE-LINE CONCLUSION + 4-GROUP HORIZONTAL COMPARISON TABLE -->
+  <!-- SECTION 1: HEADLINE + 1-LINE RECENT RISK/RATES STRIP + 4-GROUP HORIZONTAL COMPARISON TABLE -->
   <div class="card" id="stageCompareCard">
     <div class="hero-headline">
       <div class="hero-title" id="heroHeadline">正在汇总全球四大产业组表现...</div>
-      <div class="hero-sub" id="heroSub">表内统一显示组内中位数（不受单国极端值拉偏）；点击任一产业组可筛选下方 18 国明细</div>
+      <div class="hero-sub" id="heroSub">表内统一显示组内中位数（不受单国极端值拉偏）；点击任一产业组，下方 18 国明细立即筛选对应国家</div>
     </div>
+
+    <!-- COMPACT 1-LINE RECENT RISK & RATES STRIP (EXPLICIT HORIZON, EXPANDS INLINE ON CLICK) -->
+    <div class="recent-strip lv-calm" id="recentStrip">
+      <span class="recent-msg" id="creditHeadline">近期风险｜加载中...</span>
+      <span class="recent-actions">
+        <button class="strip-btn" id="creditToggle" onclick="toggleDrawer('credit')">查看 8 项指标 ▾</button>
+        <button class="strip-btn" id="carryToggle" onclick="toggleDrawer('carry')">利率与汇率 ▾</button>
+      </span>
+    </div>
+    <div class="drawer-body" id="creditDrawerBody">
+      <div class="stress-grid" id="stressGrid"></div>
+    </div>
+    <div class="drawer-body" id="carryDrawerBody">
+      <div class="carry-split">
+        <div class="carry-col">
+          <div class="sub-hd">💱 4 大核心 2Y 套息利差（US 2Y − 他国 2Y）<span>单位: bp · 点看 20 年图</span></div>
+          <div class="carry-list" id="carry2yList"></div>
+        </div>
+        <div class="carry-col">
+          <div class="sub-hd">📐 5 大核心经济体 10Y − 2Y 期限曲线<span>&lt;0bp 倒挂 · 0~25bp 偏平</span></div>
+          <div class="carry-list" id="curvesList"></div>
+        </div>
+      </div>
+    </div>
+
     <div class="tbl-wrap">
       <table class="cmp-table">
         <thead>
           <tr>
-            <th>产业组（按本币股市中位排序）</th>
+            <th>产业组（按本币股市中位排序 · 点击筛选下方国家）</th>
             <th>本币股市涨跌</th>
             <th>折美元涨跌</th>
             <th>10 年债息变动</th>
-            <th>非美货币兑美元</th>
+            <th>浮动货币兑美元</th>
             <th style="width:90px">均值对照</th>
           </tr>
         </thead>
@@ -380,45 +402,7 @@
     <div id="outlierNotes"></div>
   </div>
 
-  <!-- SECTION 2: RECENT CREDIT RISK & CARRY/CURVES (EXPLICIT TIME HORIZON, COLLAPSIBLE) -->
-  <div class="drawer-stack">
-    <div class="drawer-card" id="creditDrawer">
-      <div class="drawer-bar lv-calm" id="creditDrawerBar" onclick="toggleDrawer('credit')">
-        <div class="drawer-title-wrap">
-          <div class="drawer-headline" id="creditHeadline">近期信用风险｜加载中...</div>
-          <div class="drawer-sub" id="creditSub"></div>
-        </div>
-        <span class="drawer-toggle" id="creditToggle">展开 8 项详情 ▾</span>
-      </div>
-      <div class="drawer-body" id="creditDrawerBody">
-        <div class="stress-grid" id="stressGrid"></div>
-      </div>
-    </div>
-
-    <div class="drawer-card" id="carryDrawer">
-      <div class="drawer-bar lv-carry" id="carryDrawerBar" onclick="toggleDrawer('carry')">
-        <div class="drawer-title-wrap">
-          <div class="drawer-headline" id="carryHeadline">近期套息与利率曲线｜加载中...</div>
-          <div class="drawer-sub" id="carrySub"></div>
-        </div>
-        <span class="drawer-toggle" id="carryToggle">展开 2Y 利差与 5 国曲线 ▾</span>
-      </div>
-      <div class="drawer-body" id="carryDrawerBody">
-        <div class="carry-split">
-          <div class="carry-col">
-            <div class="sub-hd">💱 4 大核心 2Y 套息利差（US 2Y − 他国 2Y）<span>单位: bp · 点看 20 年图</span></div>
-            <div class="carry-list" id="carry2yList"></div>
-          </div>
-          <div class="carry-col">
-            <div class="sub-hd">📐 5 大核心经济体 10Y − 2Y 期限曲线<span>&lt;0bp 倒挂 · 0~25bp 偏平</span></div>
-            <div class="carry-list" id="curvesList"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 3: UNIFIED 18-COUNTRY MATRIX (3 TABS + GROUP FILTER + EXPANDABLE ARCHIVE) -->
+  <!-- SECTION 2 (DIRECTLY BELOW 4-GROUP TABLE!): UNIFIED 18-COUNTRY MATRIX -->
   <div class="card" id="unifiedMatrixCard">
     <div class="matrix-head">
       <div class="matrix-head-left">
@@ -744,6 +728,8 @@ function renderStageCompare(stages) {
     return {
       st, medLoc, avgLoc, medUsd, avgUsd, medBp, avgBp, medFx, avgFx,
       hasUsDxy: st.countries.some(c => c.code === 'US'),
+      hasPegFx: st.countries.some(c => c.fx?.mode === 'fx_peg'),
+      floatFxCnt: fxArr.length,
       outlierExpl,
     };
   });
@@ -777,11 +763,14 @@ function renderStageCompare(stages) {
   sorted.forEach((row, idx) => {
     const st = row.st;
     const isExp = !!expandedCompareGroups[st.id];
+    const isSel = currentGroup === st.id;
     const groupName = st.shortTitle.replace(/^[①②③④]\s*/, '');
-    const fxStar = row.hasUsDxy ? '<span title="消费与金融组仅计入欧/英/瑞非美货币，已剔除美国 DXY" style="color:var(--text3);margin-left:2px">*</span>' : '';
+    let fxNoteMark = '';
+    if (row.hasUsDxy) fxNoteMark = `<span title="仅计 ${row.floatFxCnt} 种非美货币（欧/英/瑞），已剔除美国 DXY" style="color:var(--text3);margin-left:2px">*</span>`;
+    else if (row.hasPegFx) fxNoteMark = `<span title="仅计 ${row.floatFxCnt} 种浮动货币（剔除盯住美元的沙特里亚尔）" style="color:var(--text3);margin-left:2px">†</span>`;
     const leadTag = idx === 0 ? '<span class="grp-lead">领跑</span>' : '';
     rowsHtml += `
-      <tr class="cmp-row" onclick="jumpToGroup('${st.id}')">
+      <tr class="cmp-row ${isSel ? 'active-grp' : ''}" onclick="jumpToGroup('${st.id}')">
         <td>
           <div class="grp-cell">
             <span class="grp-pill grp-${st.id}">${groupName}</span>
@@ -792,7 +781,7 @@ function renderStageCompare(stages) {
         <td>${fmtPct(row.medLoc, 1)}</td>
         <td>${fmtPct(row.medUsd, 1)}</td>
         <td>${fmtBp(row.medBp, true)}</td>
-        <td>${fmtPct(row.medFx, 1)}${fxStar}</td>
+        <td>${fmtPct(row.medFx, 1)}${fxNoteMark}</td>
         <td>
           <button class="cmp-detail-btn" onclick="event.stopPropagation(); toggleCompareMean('${st.id}')">${isExp ? '收起 ▴' : '均值 ▾'}</button>
         </td>
@@ -813,15 +802,17 @@ function renderStageCompare(stages) {
   });
   bodyEl.innerHTML = rowsHtml;
 
-  // Render outlier callout ONLY when mean vs median would mislead + concise DXY footnote
+  // Render outlier callout ONLY when mean vs median would mislead + explicit DXY & floating-FX footnotes
   const expls = sorted.map(r => r.outlierExpl).filter(Boolean);
-  const dxyFootnote = `<div class="footnote-line">* 消费与金融组「非美货币兑美元」仅计入欧元、英镑、瑞郎；美国为美元本位，美元指数 DXY 已单列于页面顶部。</div>`;
+  const fxFootnotes = `
+    <div class="footnote-line">* 消费与金融组仅计 3 种非美货币（欧/英/瑞），美国为美元本位（DXY 见顶部）；† 资源国仅计 5 种浮动货币（澳/巴/智/加/印尼），沙特里亚尔固定盯住美元未计入。</div>
+  `;
   if (expls.length) {
     noteEl.className = 'outlier-notes';
-    noteEl.innerHTML = expls.map(e => `<div>💡 ${e}</div>`).join('') + dxyFootnote;
+    noteEl.innerHTML = expls.map(e => `<div>💡 ${e}</div>`).join('') + fxFootnotes;
   } else {
     noteEl.className = 'outlier-notes plain';
-    noteEl.innerHTML = dxyFootnote;
+    noteEl.innerHTML = fxFootnotes;
   }
 }
 
@@ -830,72 +821,88 @@ function toggleCompareMean(stageId) {
   renderStageCompare(worldData?.stages || []);
 }
 function jumpToGroup(stageId) {
-  setGroupFilter(stageId);
-  document.getElementById('unifiedMatrixCard')?.scrollIntoView({ behavior:'smooth', block:'start' });
+  // Toggle: clicking active group returns to all 18 countries; clicking a group filters matrix right underneath immediately!
+  const nextGrp = (currentGroup === stageId) ? 'all' : stageId;
+  setGroupFilter(nextGrp);
+  renderStageCompare(worldData?.stages || []);
 }
 
-// ── CUT 3: RECENT CREDIT RISK & CARRY DRAWERS (EXPLICIT TIME HORIZON, COLLAPSED BY DEFAULT) ──
+// ── COMPACT RECENT RISK & RATES INLINE DRAWERS (EXPLICIT TIME HORIZON) ──
 function toggleDrawer(which) {
+  const other = which === 'credit' ? 'carry' : 'credit';
   drawerOpen[which] = !drawerOpen[which];
-  const body = document.getElementById(which + 'DrawerBody');
-  const tog = document.getElementById(which + 'Toggle');
-  if (body) body.classList.toggle('open', drawerOpen[which]);
-  if (tog) {
-    if (which === 'credit') tog.textContent = drawerOpen[which] ? '收起详情 ▴' : '展开 8 项详情 ▾';
-    if (which === 'carry')  tog.textContent = drawerOpen[which] ? '收起曲线 ▴' : '展开 2Y 利差与 5 国曲线 ▾';
+  if (drawerOpen[which]) drawerOpen[other] = false;
+  for (const k of ['credit', 'carry']) {
+    const body = document.getElementById(k + 'DrawerBody');
+    const btn = document.getElementById(k + 'Toggle');
+    if (body) body.classList.toggle('open', drawerOpen[k]);
+    if (btn) {
+      btn.classList.toggle('open', drawerOpen[k]);
+      if (k === 'credit') btn.textContent = drawerOpen[k] ? '收起 8 项指标 ▴' : '查看 8 项指标 ▾';
+      if (k === 'carry')  btn.textContent = drawerOpen[k] ? '收起利率与汇率 ▴' : '利率与汇率 ▾';
+    }
   }
 }
 
 function renderCreditDrawer(cs) {
   if (!cs) return;
   const v = cs.verdict || {};
-  const bar = document.getElementById('creditDrawerBar');
+  const strip = document.getElementById('recentStrip');
   const hd = document.getElementById('creditHeadline');
-  const sub = document.getElementById('creditSub');
   const grid = document.getElementById('stressGrid');
 
-  bar.className = 'drawer-bar lv-' + (v.level || 'calm');
+  if (strip) strip.className = 'recent-strip lv-' + (v.level || 'calm');
   const items = cs.items || [];
   const hy = items.find(i => (i.chartKey || '').includes('BAMLH0A0HYM2'));
-  const mv = items.find(i => i.chartKey === 'val:WLD_MOVE');
-  const vx = items.find(i => i.chartKey === '^VIX');
-  const ai = items.find(i => i.isAiCds);
-
   const lvIcon = { calm:'🟢', equity_only:'🔵', warn:'🟡', crisis:'🔴' }[v.level] || '🟢';
-  // Explicit time horizon right in headline so 1Y page never confuses recent 2M risk!
+
+  // Crisp single-line recent risk alert with explicit timeframe right below the annual headline
   if (hy && hy.value != null) {
-    const w2m = hy.widen2m;
-    const wStr = w2m != null ? `近两个月${w2m >= 0 ? '扩大 ' + Math.round(w2m) : '收窄 ' + Math.round(Math.abs(w2m))} bp` : '';
-    const pkStr = (hy.peak2m && hy.peak2m > hy.value) ? `（曾触 ${hy.peak2m} bp）` : '';
-    hd.textContent = `近期信用风险 ${lvIcon}｜美国高收益债利差${wStr ? wStr + '，' : ''}现为 ${Math.round(hy.value)} bp${pkStr}。`;
+    const c1m = hy.changes?.['1m'];
+    const c2m = hy.widen2m;
+    const m1Txt = c1m != null ? `近一个月，美国高收益债利差${c1m >= 0 ? '扩大 ' + Math.round(c1m) : '收窄 ' + Math.round(Math.abs(c1m))} bp，` : '美国高收益债利差';
+    const m2Txt = c2m != null ? `（近两个月 ${c2m >= 0 ? '+' : '−'}${Math.round(Math.abs(c2m))} bp）` : '';
+    hd.textContent = `${lvIcon} ${m1Txt}现为 ${Math.round(hy.value)} bp${m2Txt}。`;
   } else {
-    hd.textContent = `近期信用风险 ${lvIcon}｜${v.badge || ''}`;
+    hd.textContent = `${lvIcon} ${v.badge || ''}`;
   }
-  const subParts = [];
-  if (mv?.value != null) subParts.push(`美债波动 MOVE ${mv.value.toFixed(1)}`);
-  if (vx?.value != null) subParts.push(`美股 VIX ${vx.value.toFixed(1)}`);
-  if (ai?.value != null) subParts.push(`AI 7 巨头 5Y CDS 均值 ${Math.round(ai.value)} bp（中位 ${ai.coreMedian != null ? Math.round(ai.coreMedian) : '—'} bp）`);
-  subParts.push(`最新截至 ${hy?.date || mv?.date || '—'}`);
-  sub.textContent = subParts.join(' · ');
 
   grid.innerHTML = items.map(it => {
     const val = it.value;
     let lvCls = '', dotCls = 'dot-ok', dotTxt = '平稳';
-    if (val != null && it.danger != null && val >= it.danger) {
-      lvCls = 'lv-danger'; dotCls = 'dot-danger'; dotTxt = '危机区';
-    } else if ((val != null && it.warn != null && val >= it.warn) || it.trendWarn) {
-      lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '警戒区';
+    let cardTitle = it.label;
+    let cardSub = it.sub || '';
+    if (it.isAiCds) {
+      // Specific factual description instead of alarming '危机区' so readers don't misread all 7 hyperscalers as in crisis!
+      cardTitle = 'AI 企业违约保险（5Y CDS）';
+      const medStr = it.coreMedian != null ? Math.round(it.coreMedian) : '—';
+      const avgStr = val != null ? Math.round(val) : '—';
+      const isHigh = (val != null && val >= 130) || (it.z4y != null && it.z4y >= 85);
+      if (isHigh) {
+        lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '近四年高位';
+        cardSub = `AI 企业违约保险成本处于近四年高位 · 7 家均值 ${avgStr} bp，中位数 ${medStr} bp（点看 12 家成分明细）`;
+      } else if (val != null && val >= 90) {
+        lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '偏高';
+        cardSub = `7 家核心均值 ${avgStr} bp，中位数 ${medStr} bp（点看 12 家成分明细）`;
+      } else {
+        cardSub = `7 家核心均值 ${avgStr} bp，中位数 ${medStr} bp（点看 12 家成分明细）`;
+      }
+    } else {
+      if (val != null && it.danger != null && val >= it.danger) {
+        lvCls = 'lv-danger'; dotCls = 'dot-danger'; dotTxt = '高压区';
+      } else if ((val != null && it.warn != null && val >= it.warn) || it.trendWarn) {
+        lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '警戒区';
+      }
     }
     const valStr = val == null ? '—' : (it.unit === 'bp' ? `${Math.round(val)} bp` : `${val.toFixed(1)} pt`);
-    // Inside recent credit drawer, always show recent 1M move (explicit!) so it stays consistent with the recent horizon
     const chgVal = it.changes?.['1m'];
     const chgHtml = it.mode === 'bp' ? fmtBp(chgVal, true) : fmtAbs(chgVal, 'pt', true);
     const chartKind = it.mode === 'bp' ? 'bp' : 'abs';
     return `
-      <div class="stress-box ${lvCls}" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(it.label)}','${safeAttr(it.unit)}','${chartKind}')">
-        <div class="sb-top"><span class="sb-lbl">${it.label}</span><span class="sb-dot ${dotCls}">${dotTxt}</span></div>
+      <div class="stress-box ${lvCls}" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(cardTitle)}','${safeAttr(it.unit)}','${chartKind}')">
+        <div class="sb-top"><span class="sb-lbl">${cardTitle}</span><span class="sb-dot ${dotCls}">${dotTxt}</span></div>
         <div class="sb-val-row"><span class="sb-val">${valStr}</span><span class="sb-chg">近1月 ${chgHtml}</span></div>
-        <div class="sb-sub">${it.sub || ''}</div>
+        <div class="sb-sub">${cardSub}</div>
         <div class="sb-meta"><span>最新 ${it.date || '—'}</span><span>${it.z4y != null ? `4Y水位 ${it.z4y}%` : ''}</span></div>
       </div>
     `;
@@ -904,25 +911,8 @@ function renderCreditDrawer(cs) {
 
 function renderCarryDrawer(cc) {
   if (!cc) return;
-  const hd = document.getElementById('carryHeadline');
-  const sub = document.getElementById('carrySub');
   const cEl = document.getElementById('carry2yList');
   const cvEl = document.getElementById('curvesList');
-
-  const jp = (cc.carry2y || []).find(x => x.id === 'us_jp_2y');
-  const cn = (cc.carry2y || []).find(x => x.id === 'us_cn_2y');
-  const de = (cc.carry2y || []).find(x => x.id === 'us_de_2y');
-  const usCv = (cc.curves10_2 || []).find(x => x.id === 'us_10_2');
-
-  const p1 = jp?.value != null ? `美日 2Y 利差 +${Math.round(jp.value)} bp` : '';
-  const p2 = cn?.value != null ? `美中 +${Math.round(cn.value)} bp` : '';
-  const p3 = usCv?.value != null ? `美债 10Y−2Y ${usCv.value >= 0 ? '+' : '−'}${Math.round(Math.abs(usCv.value))} bp` : '';
-  hd.textContent = `近期短端套息与利率曲线｜${[p1, p2, p3].filter(Boolean).join(' · ')}`;
-  const subP = [];
-  if (jp?.changes?.['1m'] != null) subP.push(`美日 2Y 近1月 ${jp.changes['1m'] >= 0 ? '+' : '−'}${Math.round(Math.abs(jp.changes['1m']))}bp`);
-  if (de?.value != null) subP.push(`美德 2Y +${Math.round(de.value)}bp`);
-  subP.push(`全周期对照：当前页面 ${currentTf.toUpperCase()} 变动见展开详情`);
-  sub.textContent = subP.join(' · ');
 
   cEl.innerHTML = (cc.carry2y || []).map(it => {
     const vStr = it.value != null ? `${it.value >= 0 ? '+' : '−'}${Math.round(Math.abs(it.value))} bp` : '—';
@@ -1230,6 +1220,7 @@ function setGroupFilter(grp) {
   currentGroup = grp;
   document.querySelectorAll('#groupFilterPills .fp-btn').forEach(b => b.classList.toggle('active', b.dataset.grp === grp));
   if (worldData) {
+    renderStageCompare(worldData.stages || []);
     if (currentTab === 'market') renderMarketTable();
     else if (currentTab === 'macro') renderMacroTable();
   }
