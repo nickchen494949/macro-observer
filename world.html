@@ -1071,7 +1071,9 @@ function renderCreditDrawer(cs, hotspots) {
     const medStr = ai.coreMedian != null ? `（中位 ${Math.round(ai.coreMedian)} bp）` : '';
     segs.push(`<span class="recent-link" onclick="openChart('${safeAttr(ai.chartKey)}','AI 企业违约保险（5Y CDS）','bp','bp')" title="点击查看 12 家 AI 企业 5Y CDS 明细">AI 7 家违约保险均值 ${Math.round(ai.value)} bp${medStr}</span>`);
   }
-  const activeHs = (hotspots || []).filter(h => h.status === 'critical' || h.status === 'elevated');
+  const activeHs = (hotspots || [])
+    .filter(h => h.status === 'critical' || h.status === 'elevated')
+    .sort((a, b) => (b.status === 'critical' ? 2 : 1) - (a.status === 'critical' ? 2 : 1));
   if (activeHs.length) {
     const hs0 = activeHs[0];
     const dot = hs0.status === 'critical' ? '🔴' : '🟡';

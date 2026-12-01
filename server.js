@@ -1523,7 +1523,7 @@ function computeLuxuryKShape() {
 const WORLD_STAGE_CONFIGS = [
   {
     id: 'upstream',
-    title: '⛏️ 一、资源国：能源、矿产与大宗原材料',
+    title: '⛏️ 资源国：能源、矿产与大宗原材料',
     shortTitle: '① 资源国',
     subtitle: '铁矿 / 铜 / 石油 / 锂 / 农产品出口核心 · 最先感知全球通胀与补库周期',
     countries: [
@@ -1549,7 +1549,7 @@ const WORLD_STAGE_CONFIGS = [
   },
   {
     id: 'chips',
-    title: '🔬 二、芯片与设备国：高端算力、存储与工业母机',
+    title: '🔬 芯片与设备国：高端算力、存储与工业母机',
     shortTitle: '② 芯片与设备',
     subtitle: 'AI 算力代工 + HBM 存储 + 工业母机心脏 · 全球资本开支最灵敏温度计',
     countries: [
@@ -1569,7 +1569,7 @@ const WORLD_STAGE_CONFIGS = [
   },
   {
     id: 'factory',
-    title: '🏭 三、制造与组装国：世界工厂与近岸代工',
+    title: '🏭 制造与组装国：世界工厂与近岸代工',
     shortTitle: '③ 制造与组装',
     subtitle: '把资源矿产与高端芯片组装成终端商品 · 盯紧全球外贸订单与关税冲击',
     countries: [
@@ -1589,7 +1589,7 @@ const WORLD_STAGE_CONFIGS = [
   },
   {
     id: 'demand',
-    title: '🏦 四、消费与金融中心：终端需求与全球定价锚',
+    title: '🏦 消费与金融中心：终端需求与全球定价锚',
     shortTitle: '④ 消费与金融',
     subtitle: '全球需求终点 + 美元利率总锚与避险资金中枢',
     countries: [
@@ -4553,14 +4553,36 @@ const server = http.createServer(async (req, res) => {
       return Number.isFinite(ts) && (Date.now() - ts) <= 7 * 86400000;
     });
     const HOTSPOT_DEFS = [
-      { id:'hormuz',  name:'Hormuz 霍尔木兹', re:/hormuz|\biran\b|\birgc\b|persian gulf|gulf of oman/i },
-      { id:'ukraine', name:'俄乌战局',        re:/\bukraine\b|\brussia\b|\bkremlin\b|\bkyiv\b|\bputin\b|\bzelensky\b|black sea/i },
-      { id:'taiwan',  name:'台湾海峡',        re:/taiwan strait|cross-strait|pla navy|south china sea|\btaiwan\b.*(?:china|military|drill|missile|navy|war|blockade|invasion|defense)/i },
-      { id:'redsea',  name:'红海航运',        re:/red sea|\bhouthi\b|bab el-mandeb|suez canal|\byemen\b/i },
-      { id:'korea',   name:'朝鲜半岛',        re:/north korea|\bpyongyang\b|korean peninsula|\bkim jong\b|\bicbm\b/i },
+      {
+        id:'hormuz',
+        name:'Hormuz 霍尔木兹',
+        directRe:/hormuz|persian gulf|gulf of oman/i,
+        re:/\birgc\b|\biran(?:ian)?\b(?!-backed).{0,60}(?:strait|tankers?|mines?|navy|blockade|seized?|missiles?|airstrikes?|strikes?|drones?|attacks?|nuclear)|(?:strait|tankers?|mines?|navy|blockade|seized?|missiles?|airstrikes?|strikes?|drones?|attacks?)\b.{0,60}\biran(?:ian)?\b/i,
+        exclude:/\bhouthi|\byemen\b|\briyadh\b|\bred sea\b|\bhezbollah\b|\blebanon\b|\bgaza\b/i,
+      },
+      {
+        id:'ukraine',
+        name:'俄乌战局',
+        re:/\bukrain(?:e|ian)\b|\brussia(?:n)?\b|\bkremlin\b|\bkyiv\b|\bputin\b|\bzelensky\b|black sea/i,
+      },
+      {
+        id:'taiwan',
+        name:'台湾海峡',
+        re:/taiwan strait|cross-strait|pla navy|south china sea|\btaiwan\b.*(?:china|military|drill|missile|navy|war|blockade|invasion|defense)/i,
+      },
+      {
+        id:'redsea',
+        name:'红海 / 胡塞航运',
+        re:/red sea|\bhouthi(?:s)?\b|bab el-mandeb|suez canal|\byemen\b/i,
+      },
+      {
+        id:'korea',
+        name:'朝鲜半岛',
+        re:/north korea|\bpyongyang\b|korean peninsula|\bkim jong\b|\bicbm\b/i,
+      },
     ];
-    const GEO_CRIT_RE = /\bwar\b|naval mine|\bmine\b|attack|missile|airstrike|\bstrike\b|blockade|tanker|invasion|shelling|\bbomb\b|drone|irgc|clash|sunk|seized|escalation|nuclear|artillery/i;
-    const GEO_ELEV_RE = /tension|sanction|drill|exercise|warn|threat|deploy|standoff|disrupt|shipping|ceasefire|military|troops|navy|oil supply|embargo/i;
+    const GEO_CRIT_RE = /(?<!pre-|post-)\bwar\b(?!\s+(?:lows?|highs?|levels?|era|premium))|naval mines?|\bmines?\b|attacks?|missiles?|airstrikes?|\bstrikes?\b|blockade|tankers?|invasion|shelling|\bbombs?\b|drones?|irgc|clash|sunk|seized|escalat(?:es?|ion)|nuclear|artillery/i;
+    const GEO_ELEV_RE = /tensions?|sanctions?|drills?|exercise|warns?|threats?|deploy|standoff|disrupt|shipping|ceasefire|military|troops|navy|oil supply|embargo/i;
     const SEV_RANK = { calm: 0, elevated: 1, critical: 2 };
 
     const hotspots = HOTSPOT_DEFS.map(def => {
@@ -4569,7 +4591,9 @@ const server = http.createServer(async (req, res) => {
       let matchCount = 0;
       for (const a of liveArticles) {
         const title = a.title || '';
-        if (!def.re.test(title)) continue;
+        const matched = (def.directRe && def.directRe.test(title))
+          || (def.re.test(title) && !(def.exclude && def.exclude.test(title)));
+        if (!matched) continue;
         let lv = 'calm';
         if (GEO_CRIT_RE.test(title)) lv = 'critical';
         else if (GEO_ELEV_RE.test(title)) lv = 'elevated';
