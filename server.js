@@ -703,6 +703,26 @@ async function updateInflationForecast() {
   });
 }
 
+async function updateSectorEps() {
+  console.log('  📊 Updating Yardeni S&P 500 Sector Operating EPS (Fig 11)...');
+  return new Promise((resolve) => {
+    execFile(PYTHON_BIN, [path.join(__dirname, 'scripts', 'sector_eps', 'update_yardeni_auto.py')], { timeout: 90000 }, (err, stdout) => {
+      try {
+        if (err) throw err;
+        const res = JSON.parse((stdout || '').trim());
+        if (res && res.ok) {
+          console.log(`  ✅ Yardeni Sector EPS synced: ${res.quarter} (added ${res.added}, revised ${res.revised}, total ${res.totalRows})`);
+        } else {
+          throw new Error(res?.error || 'unknown error');
+        }
+      } catch (e) {
+        console.log(`  ⚠️  Yardeni Sector EPS update failed: ${e.message}`);
+      }
+      resolve();
+    });
+  });
+}
+
 // ============================================
 // BOFA GLOBAL FUND MANAGER SURVEY CASH LEVEL (%)
 // ============================================
@@ -1304,6 +1324,7 @@ const dataWatchdog = createDataWatchdog({
     shiller:           () => updateShillerValuation(),
     sep:               () => updateSepPath(),
     inflationForecast: () => updateInflationForecast(),
+    sectorEps:         () => updateSectorEps(),
   },
 });
 
