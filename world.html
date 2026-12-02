@@ -1742,7 +1742,7 @@ function renderDataHealthTable() {
   if (!_dhReport) return;
   const s = _dhReport.summary;
   const sub = document.getElementById('dhModalSub');
-  if (sub) sub.textContent = `14 项监控中：${s.ok} 项正常 · ${s.due} 项待更新 · ${s.retrying} 项重试中 · ${s.error} 项异常 · 最近审计 ${new Date(s.checkedAt).toLocaleTimeString('en-US',{hour12:false})}`;
+  if (sub) sub.textContent = `${s.total} 项监控中：${s.ok} 项正常 · ${s.due} 项待更新 · ${s.retrying} 项重试中 · ${s.error} 项异常 · 最近审计 ${new Date(s.checkedAt).toLocaleTimeString('en-US',{hour12:false})}`;
   const body = document.getElementById('dhTableBody');
   if (!body) return;
   const badge = (st) => {
