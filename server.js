@@ -44,8 +44,8 @@ const ENABLE_INFLATION_FORECAST = false;
 // ALL INDICATORS
 // ============================================
 const FRED_SERIES_IDS = [
-  // Interest rates
-  'DFII10','BAMLH0A0HYM2','BAMLC0A0CM','SOFR','IORB',
+  // Interest rates & Money-market plumbing
+  'DFII10','BAMLH0A0HYM2','BAMLC0A0CM','SOFR','IORB','RPONTTLD','DFEDTARL','DFEDTARU',
   'DFF','DGS3MO','DGS1','DGS2','DGS3','DGS5','DGS7','DGS10','DGS20','DGS30','T10Y3M',
   // Commodities (daily)
   'DCOILWTICO',   // WTI Crude Oil
@@ -128,6 +128,7 @@ const RATE_ROWS = [
   { id:'tip_yield_10y_tips', label:'TIP Yield (10Y TIPS)',   series:'DFII10',                          unit:'%',  bpChanges:true },
   { id:'-_hy-ig', label:'(垃圾-优质) 利差 HY-IG',  computed:'spread', a:'BAMLH0A0HYM2', b:'BAMLC0A0CM', unit:'bp', bpValue:true },
   { id:'sofr-iorb', label:'(SOFR-IORB) 利差',       computed:'spread_pct', a:'SOFR', b:'IORB',            unit:'bp' },
+  { id:'srf_overnight', label:'美联储 SRF 日用量 (Standing Repo)', series:'RPONTTLD', unit:'$B', absoluteChanges:true },
   { id:'fed_fund_rate', label:'Fed Fund Rate',          series:'DFF',                             unit:'%',  bpChanges:true },
   { id:'fed_path_12m', label:'Fed Fund Futures (12M Path)', computed:'fed_path_12m', unit:'bp' },
   { id:'03m', label:'03M',                    series:'DGS3MO',                          unit:'%',  bpChanges:true },
@@ -214,6 +215,7 @@ const MACRO_TRANSMISSION_ROWS = [
   // ── Liquidity ───────────────────────────────────────────
   { id:'tga_balance', label:'TGA Balance',               series:'WTREGEN',         unit:'$B',  transform:'÷1000',   absoluteChanges:true },
   { id:'rrp_overnight', label:'RRP Overnight',             series:'RRPONTSYD',       unit:'$B',  absoluteChanges:true },
+  { id:'srf_overnight', label:'SRF Standing Repo (常备回购)', series:'RPONTTLD',     unit:'$B',  absoluteChanges:true },
   { id:'bank_reserves', label:'Bank Reserves',             series:'WRESBAL',         unit:'$B',  transform:'÷1000',   absoluteChanges:true },
   // ── Inflation Breakdown ─────────────────────────────────
   { id:'ppi_final_demand_yoy', label:'PPI Final Demand (YoY)',    series:'PPIFIS',          unit:'%',   transform:'yoy',     absoluteChanges:true },
@@ -346,13 +348,14 @@ const AI_CREDIT_GROUPS = [
 
 const CTA_ETF_UPDATE_SYMBOLS = ['SPY', 'QQQ', 'IWM', 'IEF', 'USO', 'GLD'];
 
-// World overview tickers (global indices, USD, JPY)
+// World overview tickers (global indices, USD, JPY, equity vol term structure)
 const WORLD_YAHOO_SYMBOLS = [
   '^STOXX',     // Euro Stoxx 600
   '^N225',      // Nikkei 225
   '000001.SS',  // Shanghai Composite
   'DX-Y.NYB',   // US Dollar Index (DXY)
   'JPY=X',      // USD/JPY
+  '^VIX3M',     // CBOE 3-Month Volatility Index (for VIX / VIX3M term structure)
 ];
 
 function allYahooSymbols() {
@@ -1503,7 +1506,176 @@ function computeSpread(a, b, mult = 1) {
   const da = store.fred[a], db = store.fred[b];
   if (!da || !db) return null;
   const mapB = new Map(db);
-  return da.filter(([d]) => mapB.has(d)).map(([d, v]) => [d, (v - mapB.get(d)) * mult]);
+  return da.filter(([d]) => mapB.has(d)).map(([d, v]) => [d, +((v - mapB.get(d)) * mult).toFixed(2)]);
+}
+
+function computeVixRatioSeries() {
+  const vix = store.yahoo['^VIX'];
+  const vix3m = store.yahoo['^VIX3M'];
+  if (!vix || !vix3m || !vix.length || !vix3m.length) return [];
+  const map3m = new Map(vix3m);
+  const out = [];
+  for (const [d, v] of vix) {
+    const v3 = map3m.get(d);
+    if (v != null && v3 != null && v > 0 && v3 > 0) {
+      out.push([d, +(v / v3).toFixed(3)]);
+    }
+  }
+  return out;
+}
+
+// Official Federal Reserve scheduled FOMC decision dates (2026-2028)
+const FOMC_DECISION_DATES = [
+  '2026-01-28','2026-03-18','2026-04-29','2026-06-17','2026-07-29','2026-09-16','2026-10-28','2026-12-09',
+  '2027-01-27','2027-03-17','2027-04-28','2027-06-09','2027-07-28','2027-09-15','2027-10-27','2027-11-17',
+  '2028-01-26',
+];
+
+function computeFedTerminalSeries() {
+  const hist = store.valuation['FED_PATH_HISTORY'] || [];
+  const out = [];
+  for (const [dateStr, arr] of hist) {
+    if (!Array.isArray(arr) || !arr.length) continue;
+    const rates = arr.map(x => Number(x.rate)).filter(Number.isFinite);
+    if (!rates.length) continue;
+    const r0 = rates[0];
+    const maxR = Math.max(...rates);
+    const minR = Math.min(...rates);
+    // Pick peak in hiking cycles, trough in cutting cycles
+    const term = (maxR - r0 >= r0 - minR) ? maxR : minR;
+    out.push([dateStr, +term.toFixed(3)]);
+  }
+  return out;
+}
+
+function computeFedPricing() {
+  const hist = store.valuation['FED_PATH_HISTORY'] || [];
+  if (!hist.length) return null;
+  const [asOf, curve] = hist[hist.length - 1];
+  if (!Array.isArray(curve) || !curve.length) return null;
+
+  const todayEt = etNow().date;
+  const nextDate = FOMC_DECISION_DATES.find(d => d >= todayEt) || null;
+  const daysUntil = nextDate
+    ? Math.max(0, Math.round((Date.parse(nextDate + 'T00:00:00Z') - Date.parse(todayEt + 'T00:00:00Z')) / 86400000))
+    : null;
+
+  // Target range from official FRED DFEDTARL / DFEDTARU (fallback to DFF band)
+  const dffArr = store.fred['DFF'] || [];
+  const dffLatest = dffArr.length ? Number(dffArr[dffArr.length - 1][1]) : null;
+  const tarLArr = store.fred['DFEDTARL'] || [];
+  const tarUArr = store.fred['DFEDTARU'] || [];
+  let tarL = tarLArr.length ? Number(tarLArr[tarLArr.length - 1][1]) : null;
+  let tarU = tarUArr.length ? Number(tarUArr[tarUArr.length - 1][1]) : null;
+  if (tarL == null || tarU == null) {
+    const base = dffLatest != null ? Math.floor(dffLatest * 4) / 4 : 3.75;
+    tarL = base; tarU = base + 0.25;
+  }
+
+  // Prevailing pre-meeting EFFR anchor: 5-day median DFF clamped to [tarL, tarU] (avoids 1bp month-end repo noise)
+  const recentDff = dffArr.slice(-5).map(x => Number(x[1])).filter(Number.isFinite).sort((a, b) => a - b);
+  let effrAnchor = recentDff.length ? recentDff[recentDff.length >> 1] : (tarL + tarU) / 2;
+  effrAnchor = Math.max(tarL, Math.min(tarU, effrAnchor));
+
+  const curveMap = new Map(curve.map(x => [x.month, Number(x.rate)]));
+  const meetMonthSet = new Set(FOMC_DECISION_DATES.map(d => d.slice(0, 7)));
+
+  let impliedPostRate = null;
+  let impliedMoveBp = null;
+  let outcomes = [];
+  if (nextDate) {
+    const ym = nextDate.slice(0, 7);
+    const yr = parseInt(ym.slice(0, 4), 10);
+    const mo = parseInt(ym.slice(5, 7), 10);
+    const daysInMonth = new Date(Date.UTC(yr, mo, 0)).getUTCDate();
+    const meetDay = parseInt(nextDate.slice(8, 10), 10);
+    const postDays = daysInMonth - meetDay;
+    const nextYm = mo === 12 ? `${yr + 1}-01` : `${yr}-${String(mo + 1).padStart(2, '0')}`;
+    const rMeet = curveMap.get(ym);
+
+    // Standard CME FedWatch convention: for end-of-month meetings (<=5 post days) followed by a non-meeting month, use next month ZQ directly
+    if (postDays <= 5 && !meetMonthSet.has(nextYm) && curveMap.has(nextYm)) {
+      impliedPostRate = curveMap.get(nextYm);
+    } else if (rMeet != null && postDays > 0) {
+      impliedPostRate = (daysInMonth * rMeet - meetDay * effrAnchor) / postDays;
+    } else if (curveMap.has(nextYm)) {
+      impliedPostRate = curveMap.get(nextYm);
+    }
+
+    if (impliedPostRate != null && Number.isFinite(impliedPostRate)) {
+      impliedMoveBp = +((impliedPostRate - effrAnchor) * 100).toFixed(1);
+      const kLow = Math.floor(impliedMoveBp / 25);
+      const kHigh = kLow + 1;
+      const pHigh = Math.max(0, Math.min(100, Math.round(((impliedMoveBp - kLow * 25) / 25) * 100)));
+      const pLow = 100 - pHigh;
+      const mkOutcome = (k, prob) => {
+        const bp = k * 25;
+        const lo = +(tarL + bp / 100).toFixed(2);
+        const hi = +(tarU + bp / 100).toFixed(2);
+        return {
+          moveBp: bp,
+          label: bp === 0 ? '按兵不动' : `${bp > 0 ? '+' : ''}${bp}bp`,
+          range: `${lo.toFixed(2)}–${hi.toFixed(2)}%`,
+          prob,
+        };
+      };
+      outcomes = [mkOutcome(kLow, pLow), mkOutcome(kHigh, pHigh)]
+        .filter(o => o.prob > 0)
+        .sort((a, b) => b.prob - a.prob);
+    }
+  }
+
+  // Market Implied Terminal Rate across forward ZQ curve
+  const nextYmKey = nextDate ? nextDate.slice(0, 7) : curve[0].month;
+  const fwd = curve.filter(x => x.month >= nextYmKey && Number.isFinite(Number(x.rate)));
+  const scan = fwd.length ? fwd : curve;
+  let maxPt = scan[0], minPt = scan[0];
+  for (const pt of scan) {
+    if (Number(pt.rate) > Number(maxPt.rate)) maxPt = pt;
+    if (Number(pt.rate) < Number(minPt.rate)) minPt = pt;
+  }
+  const upMove = Number(maxPt.rate) - effrAnchor;
+  const dnMove = effrAnchor - Number(minPt.rate);
+  let termPt = scan[scan.length - 1], cycleDir = 'flat';
+  if (upMove >= dnMove && upMove > 0.05) { termPt = maxPt; cycleDir = 'hike'; }
+  else if (dnMove > 0.05) { termPt = minPt; cycleDir = 'cut'; }
+
+  const terminalRate = +Number(termPt.rate).toFixed(2);
+  const terminalMonth = termPt.month;
+  const terminalDeltaBp = Math.round((terminalRate - effrAnchor) * 100);
+
+  const tailOutcomes = outcomes.filter(o => Math.abs(o.moveBp) >= 50);
+  const tailProb = tailOutcomes.reduce((s, o) => s + o.prob, 0);
+  const tailOutcome = tailOutcomes[0] || null;
+  const baseOutcome = outcomes[0] || null;
+  const level = tailProb >= 25 ? 'danger' : (tailProb >= 10 ? 'warn' : 'calm');
+
+  const nextMeetingLabel = nextDate ? `${nextDate.slice(5, 7)}/${nextDate.slice(8, 10)}` : '—';
+  const probTxt = outcomes.map(o => `${o.label} ${o.prob}%`).join(' · ');
+  const termMoShort = terminalMonth ? terminalMonth.slice(2) : '—';
+  const summaryLine = `${nextMeetingLabel} FOMC: ${probTxt || '—'} · 终端 ${terminalRate.toFixed(2)}% (${termMoShort})`;
+
+  return {
+    asOf,
+    nextMeetingDate: nextDate,
+    nextMeetingLabel,
+    daysUntil,
+    currentRange: `${tarL.toFixed(2)}–${tarU.toFixed(2)}%`,
+    effrAnchor: +effrAnchor.toFixed(2),
+    impliedPostRate: impliedPostRate != null ? +impliedPostRate.toFixed(3) : null,
+    impliedMoveBp,
+    outcomes,
+    baseOutcome,
+    tailOutcome,
+    tailProb,
+    terminalRate,
+    terminalMonth,
+    terminalDeltaBp,
+    cycleDir,
+    level,
+    summaryLine,
+    chartKey: 'fed_terminal',
+  };
 }
 
 function computeLuxuryComposite() {
@@ -1948,14 +2120,16 @@ function buildDashboard() {
     }
 
     const alreadyBp = (r.unit === 'bp' && !r.bpValue);
-    const m = calcMetrics(vals, r.bpChanges || !!r.bpValue || alreadyBp);
-    const chartKey = r.computed ? `spread:${r.a}:${r.b}` : (r.series || r.yahoo || '');
+    const m = calcMetrics(vals, r.bpChanges || !!r.bpValue || alreadyBp || !!r.absoluteChanges);
+    const chartKey = r.computed === 'spread_pct'
+      ? `spread:${r.a}:${r.b}:_pct`
+      : (r.computed ? `spread:${r.a}:${r.b}` : (r.series || r.yahoo || ''));
     let changes = m?.changes || {};
     if (r.bpChanges && m) {
       changes = {};
       for (const [p, v] of Object.entries(m.changes)) changes[p] = v != null ? +(v * 100).toFixed(1) : null;
     }
-    return { id: r.id, label: r.label, unit: r.unit, chartKey, bpChanges: r.bpChanges || false,
+    return { id: r.id, label: r.label, unit: r.unit, chartKey, bpChanges: r.bpChanges || false, absoluteChanges: r.absoluteChanges || false,
       ...(m || { current:null, zscore:null, zscoreAll:null, changes:{} }), changes };
   });
 
@@ -2447,6 +2621,24 @@ function buildDashboard() {
     yahooLoaded: Object.keys(store.yahoo).length,
     rates, commodities, stocks, luxury, aiCredit,
     fedPathHistory: store.valuation['FED_PATH_HISTORY'] || [],
+    fedPricing: computeFedPricing(),
+    vixRatio: (() => {
+      const vr = computeVixRatioSeries();
+      if (!vr.length) return null;
+      const last = vr[vr.length - 1];
+      const prev = vr.length >= 2 ? vr[vr.length - 2] : null;
+      const peak5 = vr.slice(-5).reduce((mx, p) => (p[1] > mx[1] ? p : mx), vr[vr.length - 1]);
+      const vixArr = store.yahoo['^VIX'] || [], v3Arr = store.yahoo['^VIX3M'] || [];
+      return {
+        value: last[1], date: last[0],
+        delta1d: prev ? +(last[1] - prev[1]).toFixed(3) : null,
+        peak5d: peak5[1], peak5dDate: peak5[0],
+        vix: vixArr.length ? vixArr[vixArr.length - 1][1] : null,
+        vix3m: v3Arr.length ? v3Arr[v3Arr.length - 1][1] : null,
+        inverted: last[1] >= 1.0,
+        chartKey: 'vix_ratio',
+      };
+    })(),
     yieldCurveHistory: buildYieldCurveHistory(),
     sepHistory: (store.valuation['SEP_HISTORY'] || []).filter(([_d, curve]) => curve.length >= 3),
     sepCorePceHistory: (store.valuation['SEP_CORE_PCE_HISTORY'] || []).filter(([_d, curve]) => curve.length >= 2),
@@ -3669,7 +3861,13 @@ const server = http.createServer(async (req, res) => {
     const params = new URL(req.url, 'http://localhost').searchParams;
     const key = params.get('key') || '';
     let data = null;
-    if (key.startsWith('spread:')) {
+    if (key === 'sofr_iorb') {
+      data = computeSpread('SOFR', 'IORB', 100);
+    } else if (key === 'vix_ratio') {
+      data = computeVixRatioSeries();
+    } else if (key === 'fed_terminal') {
+      data = computeFedTerminalSeries();
+    } else if (key.startsWith('spread:')) {
       const [, a, b] = key.split(':');
       data = computeSpread(a, b, key.includes('_pct') ? 100 : 1);
     } else if (key === 'lux:composite') {
@@ -4550,6 +4748,71 @@ const server = http.createServer(async (req, res) => {
       ? (coreVals.length % 2 ? coreVals[coreVals.length >> 1] : +((coreVals[(coreVals.length >> 1) - 1] + coreVals[coreVals.length >> 1]) / 2).toFixed(1))
       : null;
 
+    // 2b. Dollar Money-Market Plumbing (SOFR - IORB + Fed SRF Daily Usage), Fed Pricing & VIX/VIX3M Structure
+    const sofrIorbVals = computeSpread('SOFR', 'IORB', 100) || [];
+    const srfVals      = store.fred['RPONTTLD'] || [];
+    const vixRatioVals = computeVixRatioSeries();
+    const fedTermVals  = computeFedTerminalSeries();
+    const fedPricing   = computeFedPricing();
+
+    const srfRecent5   = srfVals.slice(-5);
+    const srfPeak5Pt   = srfRecent5.length ? srfRecent5.reduce((mx, p) => (p[1] > mx[1] ? p : mx), srfRecent5[0]) : null;
+    const srfPeak5     = srfPeak5Pt ? +Number(srfPeak5Pt[1]).toFixed(1) : null;
+    const srfPeak5Date = srfPeak5Pt ? srfPeak5Pt[0] : null;
+
+    const vrRecent5    = vixRatioVals.slice(-5);
+    const vrPeak5Pt    = vrRecent5.length ? vrRecent5.reduce((mx, p) => (p[1] > mx[1] ? p : mx), vrRecent5[0]) : null;
+    const vrPeak5      = vrPeak5Pt ? +Number(vrPeak5Pt[1]).toFixed(2) : null;
+    const vrPeak5Date  = vrPeak5Pt ? vrPeak5Pt[0] : null;
+
+    const vixArrLast   = (store.yahoo['^VIX'] || []).slice(-1)[0];
+    const vix3mArrLast = (store.yahoo['^VIX3M'] || []).slice(-1)[0];
+
+    const vixRatioPack = buildPackFromVals(vixRatioVals, 'VIX / VIX3M 恐慌结构', 'vix_ratio', 'abs', {
+      unit: 'x', warn: 0.95, danger: 1.00,
+      peak5d: vrPeak5, peak5dDate: vrPeak5Date,
+      vixLatest: vixArrLast ? +Number(vixArrLast[1]).toFixed(1) : null,
+      vix3mLatest: vix3mArrLast ? +Number(vix3mArrLast[1]).toFixed(1) : null,
+      sub: `1M÷3M 波动期限比（>1.0 倒挂=抢买保护${vixArrLast && vix3mArrLast ? ` · ${vixArrLast[1].toFixed(1)}/${vix3mArrLast[1].toFixed(1)}` : ''}${vrPeak5 != null ? ` · 5日峰 ${vrPeak5.toFixed(2)}` : ''}）`,
+    });
+    const sofrIorbPack = buildPackFromVals(sofrIorbVals, 'SOFR − IORB 美元水管', 'sofr_iorb', 'bp', {
+      unit: 'bp', warn: 5.01, danger: 15,
+      sub: '银行间隔夜拆借−准备金利率（平时≤0 · >+5bp 现金吃紧亮黄灯）',
+    });
+    const srfPack = buildPackFromVals(srfVals, '美联储 SRF 日用量', 'RPONTTLD', 'abs', {
+      unit: '$B', warn: 20, danger: 50,
+      peak5d: srfPeak5, peak5dDate: srfPeak5Date,
+      trendWarn: srfPeak5 != null && srfPeak5 >= 20,
+      sub: `Standing Repo 流动性窗口（≥$20B 黄灯${srfPeak5 != null ? ` · 近5日峰 $${srfPeak5.toFixed(1)}B (${srfPeak5Date?.slice(5) || ''})` : ''}）`,
+    });
+    const fedTermPack = buildPackFromVals(fedTermVals, 'Fed 隐含终端利率', 'fed_terminal', 'bond', {
+      unit: '%', isFedPricing: true, fedPricing,
+      sub: fedPricing
+        ? `${fedPricing.nextMeetingLabel} FOMC: ${fedPricing.outcomes.map(o => `${o.label} ${o.prob}%`).join(' / ')} · 终端 ${fedPricing.terminalMonth?.slice(2) || ''}`
+        : 'CME 联邦基金期货隐含终端利率',
+    });
+
+    const siVal = sofrIorbPack.value, srfVal = srfPack.value, vrVal = vixRatioPack.value;
+    const plumbingLevel = (siVal != null && siVal >= 15) || (srfVal != null && srfVal >= 50)
+      ? 'danger'
+      : ((siVal != null && siVal > 5) || (srfVal != null && srfVal >= 20) || (srfPeak5 != null && srfPeak5 >= 20) ? 'warn' : 'calm');
+    const plumbing = {
+      level: plumbingLevel,
+      sofrIorb: sofrIorbPack,
+      srf: srfPack,
+      srfPeak5d: srfPeak5,
+      srfPeak5dDate: srfPeak5Date,
+    };
+    const volStructure = {
+      level: vrVal != null && vrVal >= 1.0 ? 'danger' : (vrVal != null && vrVal >= 0.95 ? 'warn' : 'calm'),
+      inverted: vrVal != null && vrVal >= 1.0,
+      ratio: vixRatioPack,
+      vixLatest: vixRatioPack.vixLatest,
+      vix3mLatest: vixRatioPack.vix3mLatest,
+      peak5d: vrPeak5,
+      peak5dDate: vrPeak5Date,
+    };
+
     const movePack  = buildPackFromVals(store.valuation['WLD_MOVE'],       'MOVE 美债波动率',   'val:WLD_MOVE',        'abs', { unit:'pt', sub:'ICE BofA 美债隐含波动（≥100警戒 / ≥120危机）', warn:100, danger:120 });
     const vixPack   = buildPackFromVals(store.yahoo['^VIX'],               'VIX 美股恐慌指数',  '^VIX',                'abs', { unit:'pt', sub:'标普500 30日波动（对照MOVE辨别股市回调vs危机）', warn:22,  danger:30  });
     const usHyPack  = buildPackFromVals(usHyBpVals,                        'US HY OAS 垃圾债利差','wldbp:BAMLH0A0HYM2', 'bp',  {
@@ -4569,33 +4832,34 @@ const server = http.createServer(async (req, res) => {
     const mv = movePack.value, vx = vixPack.value, hy = usHyPack.value, em = emOasPack.value, aiC = aiCdsPack.value;
     const hyPathTxt = `${hy != null ? Math.round(hy) : '—'}bp${hyWiden2m != null ? ` (2M ${hyWiden2m >= 0 ? '+' : ''}${Math.round(hyWiden2m)}bp${hyPeak2m && hyPeak2m > (hy || 0) ? `, 曾触${hyPeak2m}bp` : ''})` : ''}`;
     const aiTxt = aiC != null ? ` · AI 7巨头CDS均值 ${Math.round(aiC)}bp(中位${coreMedian != null ? Math.round(coreMedian) : '—'}bp)` : '';
+    const plumbTxt = siVal != null ? ` · SOFR−IORB ${siVal >= 0 ? '+' : ''}${Math.round(siVal)}bp${srfPeak5 != null && srfPeak5 >= 20 ? ` / SRF 5日峰 $${srfPeak5.toFixed(1)}B` : ''}` : '';
     let stressVerdict = {
       level: 'calm',
       badge: '🟢 信用与债市平稳 · 无系统性危机信号',
-      detail: `MOVE ${mv != null ? mv.toFixed(1) : '—'} · VIX ${vx != null ? vx.toFixed(1) : '—'} · US HY ${hyPathTxt} · EM OAS ${em != null ? Math.round(em) : '—'}bp — 债市流动性与企业信用均处常态区间。`,
+      detail: `MOVE ${mv != null ? mv.toFixed(1) : '—'} · VIX ${vx != null ? vx.toFixed(1) : '—'} (${vrVal != null ? vrVal.toFixed(2) + 'x' : '—'}) · US HY ${hyPathTxt}${plumbTxt} — 债市流动性与企业信用均处常态区间。`,
     };
-    if ((mv != null && mv >= 120 && vx != null && vx >= 25) || (hy != null && hy >= 500) || (em != null && em >= 350)) {
+    if ((mv != null && mv >= 120 && vx != null && vx >= 25) || (hy != null && hy >= 500) || (em != null && em >= 350) || (plumbingLevel === 'danger' && vrVal != null && vrVal >= 1.0)) {
       stressVerdict = {
         level: 'crisis',
         badge: '🔴 系统性流动性 / 信用危机警报',
-        detail: `MOVE(${mv?.toFixed(1) ?? '—'}) 与信用利差(US HY ${hyPathTxt} / EM ${em != null ? Math.round(em) : '—'}bp)同步飙升，超出普通股市回调范畴，警惕流动性踩踏！`,
+        detail: `MOVE(${mv?.toFixed(1) ?? '—'}) 与信用/流动性利差(US HY ${hyPathTxt} / EM ${em != null ? Math.round(em) : '—'}bp${plumbTxt})同步飙升，超出普通股市回调范畴，警惕流动性踩踏！`,
       };
-    } else if ((mv != null && mv >= 100) || (hy != null && hy >= 350) || (hyWiden2m != null && hyWiden2m >= 50) || (em != null && em >= 260) || (vx != null && vx >= 25 && mv != null && mv >= 90)) {
+    } else if ((mv != null && mv >= 100) || (hy != null && hy >= 350) || (hyWiden2m != null && hyWiden2m >= 50) || (em != null && em >= 260) || plumbingLevel !== 'calm' || (vrVal != null && vrVal >= 1.0) || (vx != null && vx >= 25 && mv != null && mv >= 90)) {
       stressVerdict = {
         level: 'warn',
-        badge: '🟡 信用利差边际转黄 · 局部信用承压警戒',
-        detail: `US HY OAS 达 ${hyPathTxt}，MOVE ${mv?.toFixed(1) ?? '—'} · VIX ${vx?.toFixed(1) ?? '—'}${aiTxt} — 尚未演变为系统性流动性危机，但广义信用已由绿转黄，需盯紧非科技企业发债与利差是否继续走阔。`,
+        badge: plumbingLevel !== 'calm' ? '🟡 信用或美元水管边际转黄 · 紧盯流动性' : '🟡 信用利差边际转黄 · 局部承压警戒',
+        detail: `US HY OAS 达 ${hyPathTxt}，MOVE ${mv?.toFixed(1) ?? '—'} · VIX/VIX3M ${vrVal != null ? vrVal.toFixed(2) : '—'}${plumbTxt}${aiTxt} — 尚未演变为系统性流动性危机，但局部压力已由绿转黄。`,
       };
     } else if (vx != null && vx >= 22 && (mv == null || mv < 100) && (hy == null || hy < 350) && (hyWiden2m == null || hyWiden2m < 50)) {
       stressVerdict = {
         level: 'equity_only',
         badge: '🔵 仅股市去杠杆 / 估值回调 · 债市信用尚稳',
-        detail: `VIX(${vx.toFixed(1)})偏高，但 MOVE(${mv?.toFixed(1) ?? '—'})、US HY(${hyPathTxt})与 EM OAS(${em != null ? Math.round(em) : '—'}bp)仍平稳，属于股市内部波动而非广义信用危机。`,
+        detail: `VIX(${vx.toFixed(1)})偏高，但 MOVE(${mv?.toFixed(1) ?? '—'})、US HY(${hyPathTxt})与美元水管仍平稳，属于股市内部波动而非广义信用危机。`,
       };
     }
     const creditStress = {
       verdict: stressVerdict,
-      items: [movePack, vixPack, usHyPack, emOasPack, emHyPack, cdxIgPack, cdxHyPack, aiCdsPack],
+      items: [sofrIorbPack, srfPack, fedTermPack, vixRatioPack, movePack, vixPack, usHyPack, emOasPack, emHyPack, cdxIgPack, cdxHyPack, aiCdsPack],
       aiCdsBreakdown: {
         method: '等权均值 (Equal-Weight Mean · 7 家核心投资级 AI 巨头，DTCC 日频 5Y CDS)',
         coreMean,
@@ -4790,6 +5054,9 @@ const server = http.createServer(async (req, res) => {
       us2y: us2yCur,
       stages,
       creditStress,
+      plumbing,
+      fedPricing,
+      volStructure,
       carryAndCurves,
       realEconomy,
       pulse,

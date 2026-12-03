@@ -324,12 +324,15 @@
     </div>
     
     <div id="fedPathContainer" style="display:none; padding:16px 20px; border-bottom:1px solid var(--border); overflow-x:auto;">
-      <div style="font-size:0.9em; font-weight:600; color:var(--text); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+      <div style="font-size:0.9em; font-weight:600; color:var(--text); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
           <span>📉 Fed Funds Futures Implied Rate Path</span>
           <span style="font-size:0.85em; font-weight:400; color:var(--text2); margin-left:10px;" id="fedPathDateLabel"></span>
         </div>
-        <span style="font-size:0.85em; font-weight:400; color:var(--text2);">Source: CME Fed Funds Futures</span>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="fedPricingBadge" onclick="openChart('fed_terminal','市场隐含美联储终端利率 (CME ZQ)','%')" style="display:none; cursor:pointer; font-size:0.82em; font-weight:700; font-family:var(--mono); padding:3px 9px; border-radius:999px; border:1px solid var(--border); background:#f8fafc; color:var(--text);" title="基于 CME 联邦基金期货 (ZQ) 推算下次 FOMC 概率与市场隐含终端利率（点击看终端利率历史走势）"></span>
+          <span style="font-size:0.85em; font-weight:400; color:var(--text2);">Source: CME Fed Funds Futures</span>
+        </div>
       </div>
       <div style="height:160px; position:relative; min-width:600px;">
         <canvas id="fedPathCanvas" height="160"></canvas>
@@ -462,7 +465,8 @@
   <section class="card">
     <div class="card-head">
       <h2>📈 股票板块 Stock Sectors</h2>
-      <span style="display:flex;align-items:center;gap:8px">
+      <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span id="vixRatioBadge" onclick="openChart('vix_ratio','VIX / VIX3M 期权恐慌期限结构','x')" style="display:none;cursor:pointer;font-size:11.5px;font-weight:700;font-family:var(--mono);padding:2px 9px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;" title="1个月 VIX ÷ 3个月 VIX3M：>1.00 为期限倒挂（机构抢买短期保护），点击查看历史图"></span>
         <span id="preStatus" style="font-size:11px;color:#64748b"></span>
         <span class="badge badge-yahoo">Yahoo Finance</span>
       </span>
@@ -973,6 +977,27 @@ function render(data) {
   if (data.fedPathHistory && data.fedPathHistory.length > 0) {
     document.getElementById('fedPathContainer').style.display = 'block';
     setupFedPathSlider(data.fedPathHistory);
+  }
+  const fpEl = document.getElementById('fedPricingBadge');
+  if (fpEl && data.fedPricing) {
+    const fp = data.fedPricing;
+    const dot = fp.level === 'danger' ? '🔴' : (fp.level === 'warn' ? '🟡' : '🟢');
+    fpEl.style.display = 'inline-block';
+    fpEl.textContent = `${dot} ${fp.summaryLine}`;
+    if (fp.level === 'danger') { fpEl.style.background = '#fef2f2'; fpEl.style.borderColor = '#fca5a5'; fpEl.style.color = '#991b1b'; }
+    else if (fp.level === 'warn') { fpEl.style.background = '#fffbeb'; fpEl.style.borderColor = '#fcd34d'; fpEl.style.color = '#92400e'; }
+    else { fpEl.style.background = '#f0fdf4'; fpEl.style.borderColor = '#bbf7d0'; fpEl.style.color = '#166534'; }
+  }
+  const vrEl = document.getElementById('vixRatioBadge');
+  if (vrEl && data.vixRatio && data.vixRatio.value != null) {
+    const vr = data.vixRatio;
+    const dot = vr.value >= 1.0 ? '🔴' : (vr.value >= 0.95 ? '🟡' : '🟢');
+    const tag = vr.value >= 1.0 ? ' 倒挂!' : '';
+    vrEl.style.display = 'inline-block';
+    vrEl.textContent = `${dot} VIX/VIX3M ${vr.value.toFixed(2)}x${tag} (5D峰 ${vr.peak5d.toFixed(2)})`;
+    if (vr.value >= 1.0) { vrEl.style.background = '#fef2f2'; vrEl.style.borderColor = '#fca5a5'; vrEl.style.color = '#991b1b'; }
+    else if (vr.value >= 0.95) { vrEl.style.background = '#fffbeb'; vrEl.style.borderColor = '#fcd34d'; vrEl.style.color = '#92400e'; }
+    else { vrEl.style.background = '#f0fdf4'; vrEl.style.borderColor = '#bbf7d0'; vrEl.style.color = '#166534'; }
   }
   
   if (data.sepHistory && data.sepHistory.length > 0) {

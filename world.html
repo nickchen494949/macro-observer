@@ -75,6 +75,24 @@
     .st-sub { font-family:var(--mono); font-size:10.5px; color:#6b7f86; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; justify-content:space-between; gap:4px; }
     .st-caret { font-family:var(--font); font-size:10px; font-weight:800; color:var(--slate); opacity:.72; }
 
+    /* ROW 1B: COMPACT 3-PILL PLUMBING · FED PRICING · VOL STRUCTURE STRIP */
+    .risk-pulse-bar { display:grid; grid-template-columns:1.18fr 1.48fr 0.96fr; gap:8px; }
+    .rp-chip { background:#fafaf8; border:1px solid #e6e7e1; border-radius:9px; padding:5.5px 11px; cursor:pointer; transition:.14s; display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+    .rp-chip:hover { border-color:var(--accent); background:#f5faf9; transform:translateY(-1px); }
+    .rp-chip.lv-warn { background:#fffbeb; border-color:#f3d284; }
+    .rp-chip.lv-warn:hover { border-color:#d97706; background:#fef6d8; }
+    .rp-chip.lv-danger { background:#fff5f5; border-color:#fca5a5; }
+    .rp-chip.lv-danger:hover { border-color:#dc2626; background:#feecec; }
+    .rp-lbl { font-size:11px; font-weight:800; color:#334850; white-space:nowrap; flex-shrink:0; }
+    .rp-body { font-family:var(--mono); font-size:11px; font-weight:600; color:var(--slate); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; gap:6px; min-width:0; }
+    .rp-strong { font-weight:800; color:var(--slate); }
+    .rp-muted { color:#6b7f86; font-weight:500; }
+    .rp-tail { background:#fef3c7; color:#92400e; padding:1px 5px; border-radius:4px; font-weight:800; font-size:10.5px; }
+    .rp-tail.crit { background:#fee2e2; color:#b91c1c; }
+    .rp-subbtn { border:1px solid #d7dfdc; background:#fff; color:#334850; border-radius:5px; padding:1px 6px; font-family:var(--mono); font-size:10.5px; font-weight:700; cursor:pointer; transition:.12s; flex-shrink:0; }
+    .rp-subbtn:hover { border-color:var(--accent); color:var(--accent-dark); background:#f0fdfa; }
+    .rp-subbtn.warn { border-color:#f3d284; background:#fffbeb; color:#92400e; }
+
     /* EXPANDABLE DRAWERS (CREDIT 8-GRID & RATES 2Y/CURVES) */
     .drawer-body { display:none; border:1px solid var(--border); border-radius:11px; background:#fafaf8; overflow:hidden; }
     .drawer-body.open { display:block; }
@@ -344,6 +362,7 @@
 
     @media (max-width: 1220px) {
       .status-strip { grid-template-columns:repeat(3, 1fr); }
+      .risk-pulse-bar { grid-template-columns:1fr; }
       .stress-grid, .detail-grid, .real-grid, .macro-strip { grid-template-columns:repeat(2, 1fr); }
       .carry-split, .geo-grid { grid-template-columns:1fr; }
       .carry-col:first-child, .geo-col:first-child { border-right:none; border-bottom:1px solid var(--border); }
@@ -391,10 +410,13 @@
       <div class="st-chip"><div class="st-top"><span class="st-lbl">加载全球总锚...</span></div></div>
     </div>
 
-    <!-- EXPANDABLE DRAWER A: 8 CREDIT & VOLATILITY STRESS INDICATORS -->
+    <!-- 3-PILL RISK PULSE: DOLLAR PLUMBING (SOFR-IORB / SRF) · FED PRICING · VIX/VIX3M -->
+    <div class="risk-pulse-bar" id="riskPulseBar"></div>
+
+    <!-- EXPANDABLE DRAWER A: 12 CREDIT, PLUMBING, FED PRICING & VOL STRESS INDICATORS -->
     <div class="drawer-body" id="creditDrawerBody">
       <div class="drawer-hd">
-        <span id="creditDrawerTitle">🛡️ 近期信用与波动率压力监控（8 项核心指标 · 点击弹历史图）</span>
+        <span id="creditDrawerTitle">🛡️ 信用、美元水管、美联储定价与波动率监控（12 项核心指标 · 点击弹历史图）</span>
         <button class="drawer-close" onclick="toggleDrawer('credit')">收起 ▴</button>
       </div>
       <div class="stress-grid" id="stressGrid"></div>
@@ -894,13 +916,13 @@ function renderStatusStrip() {
     `);
   }
 
-  // 4. US HY OAS -> toggles 8 Credit Stress Indicators Drawer
+  // 4. US HY OAS -> toggles 12 Credit, Plumbing, Fed Pricing & Vol Stress Indicators Drawer
   if (hy) {
     const c1m = hy.changes?.['1m'], c2m = hy.widen2m;
     chips.push(`
-      <div class="st-chip ${hyCls} ${drawerOpen.credit ? 'open' : ''}" id="creditChip" onclick="toggleDrawer('credit')" title="点击展开 8 项近期信用与波动率风险指标">
+      <div class="st-chip ${hyCls} ${drawerOpen.credit ? 'open' : ''}" id="creditChip" onclick="toggleDrawer('credit')" title="点击展开 12 项信用、美元水管、Fed定价与波动率风险指标">
         <div class="st-top"><span class="st-lbl">${hyDot} HY 利差</span><span class="st-val">${hy.value != null ? Math.round(hy.value) + ' bp' : '—'}</span></div>
-        <div class="st-sub"><span>1M ${fmtPlainBp(c1m)}${c2m != null ? ' · 2M ' + fmtPlainBp(c2m) : ''}</span><span class="st-caret">${drawerOpen.credit ? '8项▴' : '8项▾'}</span></div>
+        <div class="st-sub"><span>1M ${fmtPlainBp(c1m)}${c2m != null ? ' · 2M ' + fmtPlainBp(c2m) : ''}</span><span class="st-caret">${drawerOpen.credit ? '12项▴' : '12项▾'}</span></div>
       </div>
     `);
   }
@@ -925,6 +947,91 @@ function renderStatusStrip() {
   `);
 
   el.innerHTML = chips.join('');
+  renderRiskPulseBar();
+}
+
+function renderRiskPulseBar() {
+  const bar = document.getElementById('riskPulseBar');
+  if (!bar || !worldData) return;
+  const pl = worldData.plumbing || {};
+  const fp = worldData.fedPricing || null;
+  const vs = worldData.volStructure || {};
+  const dotOf = lv => ({ calm:'🟢', warn:'🟡', danger:'🔴' }[lv] || '🟢');
+  const clsOf = lv => lv === 'danger' ? 'lv-danger' : (lv === 'warn' ? 'lv-warn' : '');
+
+  // 1. Dollar Money-Market Plumbing: SOFR - IORB & Fed SRF Daily Usage
+  const si = pl.sofrIorb;
+  const srf = pl.srf;
+  const siVal = si?.value;
+  const siTxt = siVal != null ? `${siVal > 0 ? '+' : (siVal < 0 ? '−' : '')}${Math.abs(siVal).toFixed(siVal % 1 === 0 ? 0 : 1)}bp` : '—';
+  const srfVal = srf?.value;
+  const srfPeak = pl.srfPeak5d;
+  const srfWarn = (srfVal != null && srfVal >= 20) || (srfPeak != null && srfPeak >= 20);
+  const srfLabel = srfVal != null
+    ? `SRF $${srfVal.toFixed(1)}B${srfPeak != null && srfPeak >= 10 && srfPeak > srfVal + 2 ? ` (5日峰 $${srfPeak.toFixed(1)}B)` : ''}`
+    : 'SRF —';
+  const chipPlumb = `
+    <div class="rp-chip ${clsOf(pl.level)}" onclick="openChart('sofr_iorb','SOFR − IORB 美元货币市场利差','bp','bp')" title="美元底层水管流动性：SOFR − IORB 平时≤0，>+5bp 或 SRF≥$20B 亮黄灯（点击看 SOFR−IORB 历史图）">
+      <span class="rp-lbl">${dotOf(pl.level)} 美元水管</span>
+      <span class="rp-body">
+        <span>SOFR−IORB <b class="${siVal != null && siVal > 5 ? 'warn-txt' : 'rp-strong'}">${siTxt}</b></span>
+        <button class="rp-subbtn ${srfWarn ? 'warn' : ''}" onclick="event.stopPropagation();openChart('RPONTTLD','美联储 SRF 每日用量（Standing Repo）','$B','abs')" title="点击查看美联储常备回购工具 SRF 日频历史用量（≥$20B 黄灯）">${srfLabel} ↗</button>
+      </span>
+    </div>
+  `;
+
+  // 2. Fed Policy Pricing: Next FOMC Probabilities + Implied Terminal Rate (1-line minimalist)
+  let chipFed = '';
+  if (fp) {
+    const outHtml = (fp.outcomes || []).map(o => {
+      const isTail = Math.abs(o.moveBp) >= 50 && o.prob >= 5;
+      if (isTail) {
+        return `<span class="rp-tail ${o.prob >= 25 ? 'crit' : ''}">${o.label} ${o.prob}%</span>`;
+      }
+      return `<b class="rp-strong">${o.label} ${o.prob}%</b>`;
+    }).join('<span class="rp-muted">·</span>');
+    const termDelta = fp.terminalDeltaBp != null ? `${fp.terminalDeltaBp >= 0 ? '+' : '−'}${Math.abs(fp.terminalDeltaBp)}bp` : '';
+    const termMo = fp.terminalMonth ? fp.terminalMonth.slice(2) : '';
+    chipFed = `
+      <div class="rp-chip ${clsOf(fp.level)}" onclick="openChart('fed_terminal','市场隐含美联储终端利率（CME ZQ 期货）','%','bond')" title="基于 CME 联邦基金期货 (ZQ) 推算下次 FOMC 概率与隐含终端利率（当前区间 ${fp.currentRange} · 点击看终端利率走势）">
+        <span class="rp-lbl">${dotOf(fp.level)} Fed定价 ${fp.nextMeetingLabel}</span>
+        <span class="rp-body">
+          ${outHtml}
+          <span class="rp-muted">|</span>
+          <span>终端 <b class="rp-strong">${fp.terminalRate != null ? fp.terminalRate.toFixed(2) + '%' : '—'}</b> <span class="rp-muted">(${termMo}${termDelta ? ' ' + termDelta : ''})</span></span>
+        </span>
+      </div>
+    `;
+  } else {
+    chipFed = `
+      <div class="rp-chip">
+        <span class="rp-lbl">⚪ Fed定价</span>
+        <span class="rp-body"><span class="rp-muted">暂无联邦基金期货数据</span></span>
+      </div>
+    `;
+  }
+
+  // 3. Equity Options Vol Term Structure: VIX / VIX3M
+  const vr = vs.ratio;
+  const vrVal = vr?.value;
+  const vrTxt = vrVal != null ? vrVal.toFixed(2) : '—';
+  const vrSub = (vs.vixLatest != null && vs.vix3mLatest != null) ? `${vs.vixLatest.toFixed(1)}/${vs.vix3mLatest.toFixed(1)}` : '';
+  const vrPeakTxt = vs.peak5d != null ? ` · 5日峰 ${vs.peak5d.toFixed(2)}` : '';
+  const vrStateTag = vs.inverted
+    ? `<span class="rp-tail crit">倒挂 &gt;1.0</span>`
+    : (vs.level === 'warn' ? `<span class="rp-tail">近倒挂</span>` : '');
+  const chipVol = `
+    <div class="rp-chip ${clsOf(vs.level)}" onclick="openChart('vix_ratio','VIX / VIX3M 美股期权恐慌期限结构','x','abs')" title="1个月 VIX ÷ 3个月 VIX3M：>1.00 为期限结构倒挂，代表机构不计成本抢买短期保护（点击看历史图）">
+      <span class="rp-lbl">${dotOf(vs.level)} VIX/VIX3M</span>
+      <span class="rp-body">
+        <b class="rp-strong">${vrTxt}</b>
+        ${vrStateTag}
+        <span class="rp-muted">(${vrSub}${vrPeakTxt})</span>
+      </span>
+    </div>
+  `;
+
+  bar.innerHTML = chipPlumb + chipFed + chipVol;
 }
 
 // ── DRAWERS (MUTUALLY EXCLUSIVE) ──
@@ -946,7 +1053,7 @@ function renderCreditDrawer(cs) {
   const items = cs.items || [];
   const hy = items.find(i => (i.chartKey || '').includes('BAMLH0A0HYM2'));
   if (titleEl && hy && hy.value != null) {
-    titleEl.textContent = `🛡️ 近期信用与波动率监控｜美高收益债利差近 1 月 ${fmtPlainBp(hy.changes?.['1m'])} 至 ${Math.round(hy.value)} bp（近 2 月 ${fmtPlainBp(hy.widen2m)}）· 点击弹图`;
+    titleEl.textContent = `🛡️ 12 项信用、美元水管、Fed定价与波动率监控｜${cs.verdict?.badge || ''} · 点击任意卡片弹历史图`;
   }
   grid.innerHTML = items.map(it => {
     const val = it.value;
@@ -963,17 +1070,45 @@ function renderCreditDrawer(cs) {
       } else {
         cardSub = `7 家核心均值 ${avgStr} bp，中位数 ${medStr} bp（点看 12 家成分明细）`;
       }
+    } else if (it.isFedPricing) {
+      const fp = it.fedPricing;
+      if (fp && fp.level === 'danger') {
+        lvCls = 'lv-danger'; dotCls = 'dot-danger'; dotTxt = `尾部 ${fp.tailProb}%`;
+      } else if (fp && fp.level === 'warn') {
+        lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = `尾部 ${fp.tailProb}%`;
+      } else {
+        dotTxt = '预期受控';
+      }
+    } else if (it.chartKey === 'vix_ratio') {
+      if (val != null && val >= 1.00) {
+        lvCls = 'lv-danger'; dotCls = 'dot-danger'; dotTxt = '期限倒挂';
+      } else if (val != null && val >= 0.95) {
+        lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '贴近倒挂';
+      } else {
+        dotTxt = '升水正常';
+      }
     } else {
       if (val != null && it.danger != null && val >= it.danger) {
         lvCls = 'lv-danger'; dotCls = 'dot-danger'; dotTxt = '高压区';
       } else if ((val != null && it.warn != null && val >= it.warn) || it.trendWarn) {
-        lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = '警戒区';
+        lvCls = 'lv-warn'; dotCls = 'dot-warn'; dotTxt = it.chartKey === 'RPONTTLD' && (val == null || val < 20) ? '5日曾飙升' : '警戒区';
       }
     }
-    const valStr = val == null ? '—' : (it.unit === 'bp' ? `${Math.round(val)} bp` : `${val.toFixed(1)} pt`);
+    let valStr = '—';
+    if (val != null) {
+      if (it.unit === 'bp') valStr = `${it.chartKey === 'sofr_iorb' && val > 0 ? '+' : ''}${Math.round(val)} bp`;
+      else if (it.unit === '$B') valStr = `$${val.toFixed(1)}B`;
+      else if (it.unit === 'x') valStr = `${val.toFixed(2)}x`;
+      else if (it.unit === '%') valStr = `${val.toFixed(2)}%`;
+      else valStr = `${val.toFixed(1)} pt`;
+    }
     const chgVal = it.changes?.['1m'];
-    const chgHtml = it.mode === 'bp' ? fmtBp(chgVal, true) : fmtAbs(chgVal, 'pt', true);
-    const chartKind = it.mode === 'bp' ? 'bp' : 'abs';
+    let chgHtml;
+    if (it.mode === 'bp' || it.mode === 'bond') chgHtml = fmtBp(chgVal, true);
+    else if (it.unit === 'x') chgHtml = fmtDelta(chgVal, 'x', true);
+    else if (it.unit === '$B') chgHtml = fmtAbs(chgVal, 'B', true);
+    else chgHtml = fmtAbs(chgVal, 'pt', true);
+    const chartKind = it.mode === 'bp' ? 'bp' : (it.mode === 'bond' ? 'bond' : 'abs');
     return `
       <div class="stress-box ${lvCls}" onclick="openChart('${safeAttr(it.chartKey)}','${safeAttr(cardTitle)}','${safeAttr(it.unit)}','${chartKind}')">
         <div class="sb-top"><span class="sb-lbl">${cardTitle}</span><span class="sb-dot ${dotCls}">${dotTxt}</span></div>
@@ -1628,19 +1763,25 @@ function drawModalChart() {
   }
   const vals = sliced.map(p => p[1]);
   const hi = Math.max(...vals), lo = Math.min(...vals), cur = vals[vals.length - 1], first = vals[0];
-  const u = modalMeta.unit === '%' ? '%' : (modalMeta.unit === 'bp' ? ' bp' : (modalMeta.unit === '$/FEU' ? ' $/FEU' : ''));
-  const pre = modalMeta.unit === '$' ? '$' : '';
+  const u = modalMeta.unit === '%' ? '%'
+    : (modalMeta.unit === 'bp' ? ' bp'
+    : (modalMeta.unit === '$/FEU' ? ' $/FEU'
+    : (modalMeta.unit === '$B' ? 'B'
+    : (modalMeta.unit === 'x' ? 'x' : ''))));
+  const pre = (modalMeta.unit === '$' || modalMeta.unit === '$B') ? '$' : '';
+  const fmtValM = v => modalMeta.unit === 'x' ? v.toFixed(2) : (modalMeta.unit === '$B' ? v.toFixed(1) : fmtNum(v));
   let diffTxt = '—';
   if (modalMeta.kind === 'bond') diffTxt = `${cur - first >= 0 ? '+' : '−'}${Math.round(Math.abs(cur - first) * 100)} bp`;
   else if (modalMeta.kind === 'bp') diffTxt = `${cur - first >= 0 ? '+' : '−'}${Math.round(Math.abs(cur - first))} bp`;
-  else if (modalMeta.kind === 'abs' || modalMeta.kind === 'pmi') diffTxt = `${cur - first >= 0 ? '+' : '−'}${Math.abs(cur - first).toFixed(1)}${modalMeta.unit === '%' ? 'pp' : ''}`;
+  else if (modalMeta.unit === 'x') diffTxt = `${cur - first >= 0 ? '+' : '−'}${Math.abs(cur - first).toFixed(2)}x`;
+  else if (modalMeta.kind === 'abs' || modalMeta.kind === 'pmi') diffTxt = `${cur - first >= 0 ? '+' : '−'}${Math.abs(cur - first).toFixed(1)}${modalMeta.unit === '%' ? 'pp' : (modalMeta.unit === '$B' ? 'B' : '')}`;
   else if (first > 0) diffTxt = `${cur >= first ? '+' : '−'}${Math.abs((cur / first - 1) * 100).toFixed(1)}%`;
 
   document.getElementById('modalStats').innerHTML = `
-    <span>最新 <b>${pre}${fmtNum(cur)}${u}</b></span>
+    <span>最新 <b>${pre}${fmtValM(cur)}${u}</b></span>
     <span>区间变动 <b>${diffTxt}</b></span>
-    <span>高 <b>${pre}${fmtNum(hi)}${u}</b></span>
-    <span>低 <b>${pre}${fmtNum(lo)}${u}</b></span>
+    <span>高 <b>${pre}${fmtValM(hi)}${u}</b></span>
+    <span>低 <b>${pre}${fmtValM(lo)}${u}</b></span>
   `;
 
   const step = Math.max(1, Math.floor(sliced.length / 550));
@@ -1651,28 +1792,51 @@ function drawModalChart() {
     : (modalMeta.kind === 'bp' ? '#c2410c'
     : (modalMeta.kind === 'pmi' ? '#0f766e'
     : (modalMeta.kind === 'fx' ? '#5b21b6' : '#152a32')));
+
+  const datasets = [{
+    label: modalMeta.title,
+    data: pts.map(p => p[1]),
+    borderColor: lineCol,
+    backgroundColor: lineCol + '18',
+    borderWidth: 2,
+    pointRadius: pts.length <= 80 ? 2 : 0,
+    pointHoverRadius: 4,
+    fill: true,
+    tension: 0.12,
+  }];
+  // Optional alert threshold dashed line for key risk signals
+  const THRESHOLD_MAP = {
+    vix_ratio: { val: 1.00, color: '#dc2626', label: '倒挂警戒 1.00x' },
+    sofr_iorb: { val: 5,    color: '#d97706', label: '警戒线 +5 bp' },
+    RPONTTLD:  { val: 20,   color: '#d97706', label: '警戒线 $20B' },
+  };
+  const thr = THRESHOLD_MAP[modalMeta.key];
+  if (thr) {
+    datasets.push({
+      label: thr.label,
+      data: pts.map(() => thr.val),
+      borderColor: thr.color,
+      borderWidth: 1.5,
+      borderDash: [5, 4],
+      pointRadius: 0,
+      pointHoverRadius: 0,
+      fill: false,
+    });
+  }
+
   modalChart = new Chart(ctx, {
     type: 'line',
     data: {
       labels: pts.map(p => p[0]),
-      datasets: [{
-        data: pts.map(p => p[1]),
-        borderColor: lineCol,
-        backgroundColor: lineCol + '18',
-        borderWidth: 2,
-        pointRadius: pts.length <= 80 ? 2 : 0,
-        pointHoverRadius: 4,
-        fill: true,
-        tension: 0.12,
-      }]
+      datasets,
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
-      plugins: { legend: { display: false } },
+      plugins: { legend: { display: !!thr, position: 'top', align: 'end', labels: { boxWidth: 14, font: { family: 'JetBrains Mono', size: 11 } } } },
       scales: {
         x: { grid: { display: false }, ticks: { maxTicksLimit: 8, font: { family: 'JetBrains Mono', size: 11 }, color: '#647880' } },
-        y: { grid: { color: '#f0f0ea' }, ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#647880', callback: v => pre + fmtNum(v) + u } }
+        y: { grid: { color: '#f0f0ea' }, ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#647880', callback: v => pre + fmtValM(v) + u } }
       }
     }
   });
