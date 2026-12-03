@@ -2724,14 +2724,46 @@ function buildLeverageTrafficLight(capeDailyVals, peDailyVals) {
       sepRevs = (revRaw && Array.isArray(revRaw.values)) ? revRaw.values : [];
     } catch (e) {}
 
-    const lastRev = sepRevs.length > 0 ? sepRevs[sepRevs.length - 1] : { date: '2026-06-17', target_year: 2026, rate_rev: 0.4, pce_rev: 0.6, pce_next_rev: 0.3 };
-    const sepOff = (lastRev.date >= '2015-12-01') && (lastRev.rate_rev > 0) && (lastRev.pce_rev >= 0.2 || lastRev.pce_next_rev > 0);
-    const sepOn = !sepOff;
-
     const sepHist = store.valuation['SEP_HISTORY'] || [];
     const sepPceHist = store.valuation['SEP_CORE_PCE_HISTORY'] || [];
     const lastSepRate = sepHist.length > 0 ? sepHist[sepHist.length - 1] : null;
     const lastSepPce = sepPceHist.length > 0 ? sepPceHist[sepPceHist.length - 1] : null;
+
+    // Exact frozen stateful FOMC SEP regime machine (matches frozen_v1_tqqq_strategy.py & audit_v41_threetier_plateau.py):
+    //   Mar/Jun (mo < 9): compare current-year target; Sep/Dec (mo >= 9): compare next-year target
+    //   EXIT (ON->OFF): c_rate > p_rate && c_pce > p_pce && c_pce > 2.0
+    //   ENTER (OFF->ON): c_rate <= p_rate
+    const rateByDt = Object.fromEntries(sepHist.map(([d, c]) => [d, c]));
+    const pceByDt  = Object.fromEntries(sepPceHist.map(([d, c]) => [d, c]));
+    const getYrVal = (curve, yrStr) => {
+      if (!Array.isArray(curve)) return null;
+      const hit = curve.find(x => String(x.year) === String(yrStr));
+      return hit && hit.rate != null ? Number(hit.rate) : null;
+    };
+    const commonSepDts = Object.keys(rateByDt).filter(d => pceByDt[d] && d >= '2015-12-01').sort();
+    let sepOn = true;
+    let prevSepDt = null;
+    for (const dt of commonSepDts) {
+      if (prevSepDt) {
+        const mo = Number(dt.slice(5, 7));
+        const yr = Number(dt.slice(0, 4));
+        const tgt = String(mo < 9 ? yr : yr + 1);
+        const cRate = getYrVal(rateByDt[dt], tgt);
+        const pRate = getYrVal(rateByDt[prevSepDt], tgt);
+        const cPce  = getYrVal(pceByDt[dt], tgt);
+        const pPce  = getYrVal(pceByDt[prevSepDt], tgt);
+        if (cRate != null && pRate != null) {
+          if (sepOn) {
+            if (cPce != null && pPce != null && cRate > pRate && cPce > pPce && cPce > 2.0) sepOn = false;
+          } else {
+            if (cRate <= pRate) sepOn = true;
+          }
+        }
+      }
+      prevSepDt = dt;
+    }
+    const lastRev = sepRevs.length > 0 ? sepRevs[sepRevs.length - 1] : { date: '2026-09-16', target_year: 2026, rate_rev: 0.3, pce_rev: 0.1, pce_next_rev: 0.0 };
+    const sepOff = !sepOn;
 
     // 2Y Treasury + Core PCE Real-Time Market Proxy (88% agreement with SEP since 2015, 30Y validated)
     const dgs2Series = store.fred['DGS2'] || [];
