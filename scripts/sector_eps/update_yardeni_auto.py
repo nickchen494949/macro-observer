@@ -313,8 +313,11 @@ def main():
         fwd_meta = sync_fig19_forward_latest()
     except Exception:
         fwd_meta = None
+    prev_fwd_meta = prev_meta.get("forward_1995") if isinstance(prev_meta, dict) else None
+    if fwd_meta is not None and prev_fwd_meta and prev_fwd_meta.get("yoy_12m_exact") and fwd_meta.get("as_of_date") == prev_fwd_meta.get("as_of_date"):
+        fwd_meta["yoy_12m_exact"] = prev_fwd_meta["yoy_12m_exact"]
     if fwd_meta is None:
-        fwd_meta = prev_meta.get("forward_1995")
+        fwd_meta = prev_fwd_meta
 
     meta = {
         "source": "Yardeni Research / LSEG I/B/E/S — S&P 500 sectors quarterly operating EPS (Figure 11)",

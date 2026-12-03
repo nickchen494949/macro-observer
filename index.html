@@ -3498,8 +3498,13 @@ function renderSectorEps() {
     if (isFwd) {
       const iLast = a.length - 1;
       mainVal = iLast >= 0 ? a[iLast][1] : null;
-      const prev1y = iLast >= 4 ? a[iLast - 4][1] : null;
-      if (mainVal != null && prev1y != null && prev1y > 0) yoy = (mainVal / prev1y - 1) * 100;
+      const exactYoy = fwdM.yoy_12m_exact && fwdM.yoy_12m_exact[s.sector];
+      if (exactYoy != null) {
+        yoy = exactYoy;
+      } else {
+        const prev1y = iLast >= 4 ? a[iLast - 4][1] : null;
+        if (mainVal != null && prev1y != null && prev1y > 0) yoy = (mainVal / prev1y - 1) * 100;
+      }
     } else {
       const ttm = i => (i >= 3 ? a.slice(i - 3, i + 1).reduce((x, y) => x + y[1], 0) : null);
       const iLast = a.length - 1, t = ttm(iLast), t0 = ttm(iLast - 4);

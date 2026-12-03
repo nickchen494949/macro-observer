@@ -200,11 +200,9 @@ def extract_fig19_forward_1995():
 
     # Parse exact printed values from legend boxes inside each panel: e.g. "(Nov 26 = 419.39)"
     val_re = re.compile(r"\(([A-Z][a-z]{2}\s+\d{1,2})\s*=\s*([-+]?\d+(?:\.\d+)?)\)")
-    # Detect X-axis scale from bottom ticks under row 0 left panel (1995, 2010, 2025 -> 15yr = 372px = 24.800 px/yr)
-    dark = (arr[:, :, 0] < 40) & (arr[:, :, 1] < 40) & (arr[:, :, 2] < 40)
+    # Compute exact X-axis scale from OCR year labels (1995..2025 -> ~24.727 px/yr, exact 33.0yr span 1995..2028)
     lx0, lx1 = col_boxes[0]
     ly0, ly1 = row_boxes[0]
-    # Find OCR year labels right below row 0 left panel (1995, 2000, 2005, 2010, 2015, 2020, 2025)
     yr_pts = []
     for it in ocr_items:
         if lx0 - 25 <= it["px_x"] <= lx1 + 25 and ly1 + 2 <= it["px_y"] <= ly1 + 35:
@@ -213,19 +211,10 @@ def extract_fig19_forward_1995():
                 yr_pts.append((float(t), it["px_x"]))
     assert len(yr_pts) >= 4, f"Could not read Fig 19 X-axis years: {yr_pts}"
     yr_a, yr_b = np.polyfit([p[0] for p in yr_pts], [p[1] for p in yr_pts], 1)
-    px_per_yr = float(yr_a)
-    # Anchor 1995.0 exactly at left border lx0 (verified: 1995->72.0, 2010->444.0, 2025->816.0 => 24.800 px/yr)
-    x_ticks_raw = np.where(dark[ly1 + 2:ly1 + 6, lx0 - 2:lx1 + 3].mean(axis=0) > 0.5)[0] + (lx0 - 2)
-    xtc = []
-    for x in x_ticks_raw:
-        if not xtc or x > xtc[-1][-1] + 3:
-            xtc.append([int(x)])
-        else:
-            xtc[-1].append(int(x))
-    if len(xtc) >= 2:
-        t_xs = [float(np.mean(c)) for c in xtc]
-        px_per_yr = float(np.median(np.diff(t_xs))) / 15.0 if np.median(np.diff(t_xs)) > 200 else float(np.median(np.diff(t_xs))) / 5.0
-    print(f"Fig 19 X-axis: px_per_yr={px_per_yr:.4f} (OCR slope={yr_a:.4f})")
+    # Full panel width (lx1 - lx0 = 816px) spans an integer number of years starting at 1995.0 (currently 33 yrs: 1995..2028)
+    n_span_yrs = round((lx1 - lx0) / float(yr_a))
+    px_per_yr = (lx1 - lx0) / float(n_span_yrs)
+    print(f"Fig 19 X-axis: span={n_span_yrs}yr (1995..{1995+n_span_yrs}), px_per_yr={px_per_yr:.4f} (OCR slope={yr_a:.4f})")
 
     # Map panel grid index -> sector name (6 rows left col, then 6 rows right col)
     panel_specs = []
@@ -260,15 +249,18 @@ def extract_fig19_forward_1995():
     latest_period = f"{dt_latest.year}Q{latest_q_num}"
     print(f"Fig 19 latest printed date: {dt_latest.isoformat()} ({latest_period}), sha={sha}")
 
-    # Generate quarter list 1995Q1 .. latest_period
+    # Generate quarter list 1995Q1 .. latest_period using exact calendar quarter-end fractional year
     all_quarters = []
     for yr in range(1995, dt_latest.year + 1):
         for q in (1, 2, 3, 4):
             per = f"{yr}Q{q}"
             if per <= latest_period:
-                all_quarters.append((per, yr + (q * 3 - 0.5) / 12.0))  # quarter-end fractional year
+                qe = date.fromisoformat(quarter_end(per))
+                yr_f = yr + (qe.timetuple().tm_yday - 1) / 365.25
+                all_quarters.append((per, yr_f))
 
     rows = []
+    yoy_12m_exact = {}
     print("\n=== Fig 19 Calibration Audit (1995Q1 .. " + latest_period + ") ===")
     for sec, label_match, x0, x1, y0, y1, side in panel_specs:
         # 1) Robust OCR Y-tick calibration
@@ -310,6 +302,14 @@ def extract_fig19_forward_1995():
             ys = np.where(sub_b[:, cx])[0] + (y0 + 2)
             x_to_y[int(cx) + x0 + 2] = float(np.median(ys))
 
+        # Exact 12.0-month YoY at (dt_latest - 1 year), matching Yardeni Fig 7 apples-to-apples!
+        x_1y = int(round(x0 + (latest_yr_frac - 1.0 - 1995.0) * px_per_yr))
+        c1y = [x_to_y[k] for k in range(x_1y - 1, x_1y + 2) if k in x_to_y]
+        if c1y:
+            v_1y = a * float(np.median(c1y)) + b
+            if v_1y > 0:
+                yoy_12m_exact[sec] = round((prt / v_1y - 1.0) * 100.0, 1)
+
         # Sample each quarter from 1995Q1 .. latest_period
         for per, yr_frac in all_quarters:
             if per == latest_period:
@@ -343,7 +343,7 @@ def extract_fig19_forward_1995():
         w.writeheader()
         w.writerows(rows)
     print(f"\nSaved {FWD_CSV.name}: {len(rows)} rows across {len({r['sector'] for r in rows})} sectors ({min(r['period'] for r in rows)}..{max(r['period'] for r in rows)})")
-    return dt_latest.isoformat(), latest_period, sha, len(rows), printed_map
+    return dt_latest.isoformat(), latest_period, sha, len(rows), printed_map, yoy_12m_exact
 
 
 def add_sp500_to_fig11_quarterly():
@@ -445,7 +445,7 @@ def add_sp500_to_fig11_quarterly():
 
 
 def main():
-    fwd_date, fwd_period, fwd_sha, fwd_rows, fwd_printed = extract_fig19_forward_1995()
+    fwd_date, fwd_period, fwd_sha, fwd_rows, fwd_printed, yoy_12m_exact = extract_fig19_forward_1995()
     qtr_rows, qtr_printed, qtr_period = add_sp500_to_fig11_quarterly()
 
     meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
@@ -463,6 +463,7 @@ def main():
         "n_values": fwd_rows,
         "n_printed": 12,
         "real_estate_start": "2016Q3",
+        "yoy_12m_exact": yoy_12m_exact,
         "note": "12-month forward consensus operating EPS (time-weighted average of current & next year estimates), digitized from Fig 19 (1995-2026, R^2 > 0.999) with exact printed latest values.",
     }
     META_PATH.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")

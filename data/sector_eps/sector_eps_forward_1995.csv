@@ -2,34 +2,34 @@ index,sector,basis,period,period_end,eps,status,method,sens_2px
 S&P 500,ALL (index),forward,1995Q1,1995-03-31,37.621,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1995Q2,1995-06-30,39.527,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1995Q3,1995-09-30,39.527,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,1995Q4,1995-12-31,40.48,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,1995Q4,1995-12-31,41.434,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1996Q1,1996-03-31,41.434,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1996Q2,1996-06-30,41.434,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,1996Q3,1996-09-30,41.434,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,1996Q3,1996-09-30,42.387,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1996Q4,1996-12-31,45.246,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1997Q1,1997-03-31,45.246,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1997Q2,1997-06-30,47.152,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,1997Q3,1997-09-30,48.105,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,1997Q3,1997-09-30,49.059,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1997Q4,1997-12-31,49.059,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1998Q1,1998-03-31,49.059,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1998Q2,1998-06-30,49.059,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1998Q3,1998-09-30,50.965,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1998Q4,1998-12-31,50.012,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,1999Q1,1999-03-31,50.965,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,1999Q1,1999-03-31,51.918,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1999Q2,1999-06-30,53.824,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1999Q3,1999-09-30,56.684,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,1999Q4,1999-12-31,56.684,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2000Q1,2000-03-31,58.59,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2000Q2,2000-06-30,61.449,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2000Q2,2000-06-30,62.403,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2000Q3,2000-09-30,62.403,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2000Q4,2000-12-31,59.543,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2001Q1,2001-03-31,57.637,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2001Q2,2001-06-30,56.684,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2001Q3,2001-09-30,54.777,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2001Q3,2001-09-30,53.824,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2001Q4,2001-12-31,50.965,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2002Q1,2002-03-31,53.824,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2002Q2,2002-06-30,54.777,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2002Q3,2002-09-30,54.777,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2002Q3,2002-09-30,53.824,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2002Q4,2002-12-31,50.965,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2003Q1,2003-03-31,53.824,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2003Q2,2003-06-30,54.777,actual,curve_approx,3.8126
@@ -56,7 +56,7 @@ S&P 500,ALL (index),forward,2008Q2,2008-06-30,97.669,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2008Q3,2008-09-30,94.809,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2008Q4,2008-12-31,78.606,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2009Q1,2009-03-31,63.356,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2009Q2,2009-06-30,63.356,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2009Q2,2009-06-30,61.449,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2009Q3,2009-09-30,69.075,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2009Q4,2009-12-31,73.84,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2010Q1,2010-03-31,80.512,actual,curve_approx,3.8126
@@ -67,7 +67,7 @@ S&P 500,ALL (index),forward,2011Q1,2011-03-31,97.669,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2011Q2,2011-06-30,104.341,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2011Q3,2011-09-30,105.294,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2011Q4,2011-12-31,104.341,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2012Q1,2012-03-31,107.2,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2012Q1,2012-03-31,106.247,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2012Q2,2012-06-30,108.153,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2012Q3,2012-09-30,109.106,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2012Q4,2012-12-31,109.106,actual,curve_approx,3.8126
@@ -78,7 +78,7 @@ S&P 500,ALL (index),forward,2013Q4,2013-12-31,118.638,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2014Q1,2014-03-31,119.591,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2014Q2,2014-06-30,122.45,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2014Q3,2014-09-30,125.31,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2014Q4,2014-12-31,124.357,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2014Q4,2014-12-31,125.31,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2015Q1,2015-03-31,120.544,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2015Q2,2015-06-30,122.45,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2015Q3,2015-09-30,123.403,actual,curve_approx,3.8126
@@ -86,79 +86,79 @@ S&P 500,ALL (index),forward,2015Q4,2015-12-31,123.403,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2016Q1,2016-03-31,121.497,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2016Q2,2016-06-30,123.403,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2016Q3,2016-09-30,125.31,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2016Q4,2016-12-31,129.122,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2016Q4,2016-12-31,128.169,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2017Q1,2017-03-31,131.029,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2017Q2,2017-06-30,136.747,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2017Q3,2017-09-30,138.654,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2017Q2,2017-06-30,135.794,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2017Q3,2017-09-30,137.7,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2017Q4,2017-12-31,142.466,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2018Q1,2018-03-31,158.67,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2018Q2,2018-06-30,164.388,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2018Q3,2018-09-30,170.107,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2018Q4,2018-12-31,171.06,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2018Q1,2018-03-31,155.81,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2018Q2,2018-06-30,163.435,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2018Q3,2018-09-30,169.154,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2018Q4,2018-12-31,172.013,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2019Q1,2019-03-31,169.154,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2019Q2,2019-06-30,171.06,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2019Q3,2019-09-30,172.967,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2019Q4,2019-12-31,172.967,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2020Q1,2020-03-31,163.435,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2020Q1,2020-03-31,168.201,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2020Q2,2020-06-30,142.466,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2020Q3,2020-09-30,153.904,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2020Q4,2020-12-31,164.388,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2021Q1,2021-03-31,180.592,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2021Q2,2021-06-30,197.748,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2021Q3,2021-09-30,210.139,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2021Q4,2021-12-31,219.67,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2022Q1,2022-03-31,228.249,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2020Q3,2020-09-30,151.044,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2020Q4,2020-12-31,161.529,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2021Q1,2021-03-31,175.826,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2021Q2,2021-06-30,194.889,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2021Q3,2021-09-30,209.186,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2021Q4,2021-12-31,218.717,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2022Q1,2022-03-31,227.295,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2022Q2,2022-06-30,234.921,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2022Q3,2022-09-30,233.014,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2022Q4,2022-12-31,227.295,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2023Q1,2023-03-31,223.483,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2023Q2,2023-06-30,229.202,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2023Q3,2023-09-30,234.921,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2023Q4,2023-12-31,239.686,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2024Q1,2024-03-31,246.358,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2024Q2,2024-06-30,258.749,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2023Q4,2023-12-31,238.733,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2024Q1,2024-03-31,245.405,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2024Q2,2024-06-30,253.983,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2024Q3,2024-09-30,262.562,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2024Q4,2024-12-31,269.234,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2024Q4,2024-12-31,267.327,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2025Q1,2025-03-31,273.046,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2025Q2,2025-06-30,277.812,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2025Q3,2025-09-30,289.249,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2025Q4,2025-12-31,306.406,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2026Q1,2026-03-31,327.375,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2026Q2,2026-06-30,358.829,actual,curve_approx,3.8126
-S&P 500,ALL (index),forward,2026Q3,2026-09-30,396.001,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2025Q2,2025-06-30,274.952,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2025Q3,2025-09-30,285.437,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2025Q4,2025-12-31,302.593,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2026Q1,2026-03-31,322.609,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2026Q2,2026-06-30,353.11,actual,curve_approx,3.8126
+S&P 500,ALL (index),forward,2026Q3,2026-09-30,389.329,actual,curve_approx,3.8126
 S&P 500,ALL (index),forward,2026Q4,2026-11-26,419.39,actual,printed,3.8126
 S&P 500,Communication Services,forward,1995Q1,1995-03-31,8.309,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1995Q2,1995-06-30,8.361,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1995Q3,1995-09-30,8.519,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,1995Q4,1995-12-31,9.043,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,1995Q4,1995-12-31,9.148,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1996Q1,1996-03-31,9.306,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1996Q2,1996-06-30,9.306,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,1996Q3,1996-09-30,9.358,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,1996Q3,1996-09-30,9.411,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1996Q4,1996-12-31,9.253,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1997Q1,1997-03-31,8.938,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1997Q2,1997-06-30,8.781,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,1997Q3,1997-09-30,8.781,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,1997Q4,1997-12-31,9.148,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,1997Q3,1997-09-30,8.834,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,1997Q4,1997-12-31,9.201,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1998Q1,1998-03-31,9.463,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1998Q2,1998-06-30,9.568,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,1998Q3,1998-09-30,10.145,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,1998Q3,1998-09-30,10.25,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1998Q4,1998-12-31,10.46,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,1999Q1,1999-03-31,10.46,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,1999Q1,1999-03-31,10.565,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1999Q2,1999-06-30,11.352,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,1999Q3,1999-09-30,11.72,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,1999Q4,1999-12-31,11.667,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,1999Q4,1999-12-31,11.72,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2000Q1,2000-03-31,11.93,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2000Q2,2000-06-30,11.562,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2000Q2,2000-06-30,11.3,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2000Q3,2000-09-30,10.618,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2000Q4,2000-12-31,9.201,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2001Q1,2001-03-31,8.309,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2001Q2,2001-06-30,7.417,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2001Q3,2001-09-30,7.522,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2001Q3,2001-09-30,7.574,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2001Q4,2001-12-31,7.889,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2002Q1,2002-03-31,7.469,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2002Q2,2002-06-30,6.734,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2002Q3,2002-09-30,6.472,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2002Q4,2002-12-31,6.577,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2002Q3,2002-09-30,6.42,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2002Q4,2002-12-31,6.944,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2003Q1,2003-03-31,6.525,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2003Q2,2003-06-30,6.63,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2003Q3,2003-09-30,6.63,actual,curve_approx,0.2099
@@ -184,12 +184,12 @@ S&P 500,Communication Services,forward,2008Q2,2008-06-30,10.985,actual,curve_app
 S&P 500,Communication Services,forward,2008Q3,2008-09-30,10.775,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2008Q4,2008-12-31,8.886,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2009Q1,2009-03-31,7.889,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2009Q2,2009-06-30,7.994,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2009Q2,2009-06-30,7.941,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2009Q3,2009-09-30,7.784,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2009Q4,2009-12-31,7.627,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2010Q1,2010-03-31,7.522,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2010Q2,2010-06-30,7.679,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2010Q3,2010-09-30,7.889,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2010Q3,2010-09-30,7.836,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2010Q4,2010-12-31,7.941,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2011Q1,2011-03-31,7.889,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2011Q2,2011-06-30,8.099,actual,curve_approx,0.2099
@@ -199,74 +199,74 @@ S&P 500,Communication Services,forward,2012Q1,2012-03-31,7.469,actual,curve_appr
 S&P 500,Communication Services,forward,2012Q2,2012-06-30,7.679,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2012Q3,2012-09-30,8.151,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2012Q4,2012-12-31,8.519,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2013Q1,2013-03-31,8.676,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2013Q2,2013-06-30,9.621,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2013Q1,2013-03-31,8.624,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2013Q2,2013-06-30,9.516,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2013Q3,2013-09-30,10.513,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2013Q4,2013-12-31,10.723,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2014Q1,2014-03-31,11.352,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2014Q2,2014-06-30,11.72,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2014Q3,2014-09-30,11.772,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2014Q4,2014-12-31,11.352,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2014Q3,2014-09-30,11.825,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2014Q4,2014-12-31,11.405,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2015Q1,2015-03-31,11.3,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2015Q2,2015-06-30,11.72,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2015Q3,2015-09-30,12.087,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2015Q3,2015-09-30,12.035,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2015Q4,2015-12-31,12.14,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2016Q1,2016-03-31,12.402,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2016Q1,2016-03-31,12.35,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2016Q2,2016-06-30,12.402,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2016Q3,2016-09-30,12.454,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2016Q4,2016-12-31,12.297,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2016Q4,2016-12-31,12.402,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2017Q1,2017-03-31,12.087,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2017Q2,2017-06-30,12.14,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2017Q3,2017-09-30,12.35,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2017Q3,2017-09-30,12.297,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2017Q4,2017-12-31,12.822,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2018Q1,2018-03-31,14.396,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2018Q2,2018-06-30,14.554,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2018Q3,2018-09-30,11.877,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2018Q3,2018-09-30,11.982,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2018Q4,2018-12-31,8.781,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2019Q1,2019-03-31,8.991,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2019Q2,2019-06-30,9.358,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2019Q2,2019-06-30,9.306,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2019Q3,2019-09-30,9.568,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2019Q4,2019-12-31,9.621,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2020Q1,2020-03-31,9.096,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2020Q2,2020-06-30,8.466,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2020Q3,2020-09-30,9.148,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2020Q4,2020-12-31,9.778,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2021Q1,2021-03-31,10.985,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2021Q2,2021-06-30,12.245,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2019Q4,2019-12-31,9.568,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2020Q1,2020-03-31,9.201,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2020Q2,2020-06-30,8.361,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2020Q3,2020-09-30,9.043,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2020Q4,2020-12-31,9.726,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2021Q1,2021-03-31,10.933,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2021Q2,2021-06-30,12.192,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2021Q3,2021-09-30,12.822,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2021Q4,2021-12-31,12.979,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2021Q4,2021-12-31,12.927,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2022Q1,2022-03-31,12.927,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2022Q2,2022-06-30,12.559,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2022Q3,2022-09-30,11.667,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2022Q2,2022-06-30,12.664,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2022Q3,2022-09-30,11.72,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2022Q4,2022-12-31,11.247,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2023Q1,2023-03-31,11.982,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2023Q1,2023-03-31,11.667,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2023Q2,2023-06-30,12.979,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2023Q3,2023-09-30,13.871,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2023Q4,2023-12-31,14.449,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2024Q1,2024-03-31,15.393,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2024Q2,2024-06-30,16.39,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2024Q3,2024-09-30,17.072,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2024Q4,2024-12-31,17.755,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2025Q1,2025-03-31,18.437,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2023Q3,2023-09-30,13.819,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2023Q4,2023-12-31,14.239,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2024Q1,2024-03-31,15.078,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2024Q2,2024-06-30,16.128,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2024Q3,2024-09-30,16.915,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2024Q4,2024-12-31,17.702,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2025Q1,2025-03-31,18.384,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2025Q2,2025-06-30,19.119,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2025Q3,2025-09-30,19.959,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2025Q4,2025-12-31,20.798,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2026Q1,2026-03-31,22.478,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2026Q2,2026-06-30,24.734,actual,curve_approx,0.2099
-S&P 500,Communication Services,forward,2026Q3,2026-09-30,25.259,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2025Q3,2025-09-30,19.854,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2025Q4,2025-12-31,20.483,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2026Q1,2026-03-31,21.9,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2026Q2,2026-06-30,24.577,actual,curve_approx,0.2099
+S&P 500,Communication Services,forward,2026Q3,2026-09-30,25.364,actual,curve_approx,0.2099
 S&P 500,Communication Services,forward,2026Q4,2026-11-26,24.87,actual,printed,0.2099
 S&P 500,Consumer Discretionary,forward,1995Q1,1995-03-31,9.204,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,1995Q2,1995-06-30,9.204,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,1995Q2,1995-06-30,9.006,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1995Q3,1995-09-30,8.808,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,1995Q4,1995-12-31,8.61,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,1995Q4,1995-12-31,8.412,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1996Q1,1996-03-31,8.016,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,1996Q2,1996-06-30,8.016,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,1996Q2,1996-06-30,8.214,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1996Q3,1996-09-30,8.808,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1996Q4,1996-12-31,8.808,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1997Q1,1997-03-31,9.006,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1997Q2,1997-06-30,9.204,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1997Q3,1997-09-30,9.402,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,1997Q4,1997-12-31,8.61,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,1997Q4,1997-12-31,8.412,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1998Q1,1998-03-31,8.808,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1998Q2,1998-06-30,10.392,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1998Q3,1998-09-30,10.392,actual,curve_approx,0.7922
@@ -274,14 +274,14 @@ S&P 500,Consumer Discretionary,forward,1998Q4,1998-12-31,10.392,actual,curve_app
 S&P 500,Consumer Discretionary,forward,1999Q1,1999-03-31,10.392,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1999Q2,1999-06-30,10.986,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,1999Q3,1999-09-30,11.184,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,1999Q4,1999-12-31,11.382,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,1999Q4,1999-12-31,11.581,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2000Q1,2000-03-31,12.175,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2000Q2,2000-06-30,12.175,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2000Q2,2000-06-30,12.373,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2000Q3,2000-09-30,12.571,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2000Q4,2000-12-31,11.184,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2001Q1,2001-03-31,10.392,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2001Q2,2001-06-30,9.798,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2001Q3,2001-09-30,9.798,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2001Q3,2001-09-30,9.6,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2001Q4,2001-12-31,8.412,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2002Q1,2002-03-31,9.6,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2002Q2,2002-06-30,10.788,actual,curve_approx,0.7922
@@ -291,7 +291,7 @@ S&P 500,Consumer Discretionary,forward,2003Q1,2003-03-31,10.392,actual,curve_app
 S&P 500,Consumer Discretionary,forward,2003Q2,2003-06-30,11.184,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2003Q3,2003-09-30,11.581,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2003Q4,2003-12-31,12.373,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2004Q1,2004-03-31,12.769,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2004Q1,2004-03-31,12.967,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2004Q2,2004-06-30,14.155,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2004Q3,2004-09-30,14.749,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2004Q4,2004-12-31,14.749,actual,curve_approx,0.7922
@@ -312,82 +312,82 @@ S&P 500,Consumer Discretionary,forward,2008Q2,2008-06-30,15.343,actual,curve_app
 S&P 500,Consumer Discretionary,forward,2008Q3,2008-09-30,13.165,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2008Q4,2008-12-31,9.402,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2009Q1,2009-03-31,6.629,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2009Q2,2009-06-30,9.6,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2009Q2,2009-06-30,9.402,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2009Q3,2009-09-30,12.967,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2009Q4,2009-12-31,14.749,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2010Q1,2010-03-31,16.532,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2010Q2,2010-06-30,17.918,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2010Q3,2010-09-30,19.304,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2010Q3,2010-09-30,18.908,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2010Q4,2010-12-31,20.294,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2011Q1,2011-03-31,21.087,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2011Q2,2011-06-30,21.879,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2011Q3,2011-09-30,22.473,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2011Q4,2011-12-31,22.671,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2012Q1,2012-03-31,23.463,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2012Q1,2012-03-31,23.067,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2012Q2,2012-06-30,24.255,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2012Q3,2012-09-30,24.453,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2012Q4,2012-12-31,25.246,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2013Q1,2013-03-31,26.038,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2013Q2,2013-06-30,27.226,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2013Q2,2013-06-30,26.83,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2013Q3,2013-09-30,28.018,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2013Q4,2013-12-31,29.008,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2014Q1,2014-03-31,29.206,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2014Q2,2014-06-30,29.999,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2014Q3,2014-09-30,30.791,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2014Q4,2014-12-31,31.583,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2014Q3,2014-09-30,30.593,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2014Q4,2014-12-31,31.187,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2015Q1,2015-03-31,31.979,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2015Q2,2015-06-30,32.573,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2015Q3,2015-09-30,33.761,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2015Q4,2015-12-31,34.554,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2016Q1,2016-03-31,35.346,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2015Q3,2015-09-30,33.563,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2015Q4,2015-12-31,34.356,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2016Q1,2016-03-31,34.95,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2016Q2,2016-06-30,36.534,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2016Q3,2016-09-30,36.138,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2016Q4,2016-12-31,36.336,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2017Q1,2017-03-31,36.534,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2016Q4,2016-12-31,35.94,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2017Q1,2017-03-31,36.336,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2017Q2,2017-06-30,36.93,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2017Q3,2017-09-30,37.128,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2017Q3,2017-09-30,36.93,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2017Q4,2017-12-31,38.515,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2018Q1,2018-03-31,42.277,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2018Q1,2018-03-31,41.485,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2018Q2,2018-06-30,42.673,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2018Q3,2018-09-30,42.871,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2018Q4,2018-12-31,43.268,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2019Q1,2019-03-31,43.862,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2019Q2,2019-06-30,45.05,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2019Q3,2019-09-30,44.456,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2019Q4,2019-12-31,44.654,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2020Q1,2020-03-31,35.742,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2020Q2,2020-06-30,29.603,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2020Q3,2020-09-30,36.732,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2018Q4,2018-12-31,43.07,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2019Q1,2019-03-31,43.664,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2019Q2,2019-06-30,44.852,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2019Q3,2019-09-30,44.654,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2019Q4,2019-12-31,44.456,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2020Q1,2020-03-31,38.316,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2020Q2,2020-06-30,28.81,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2020Q3,2020-09-30,35.544,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2020Q4,2020-12-31,38.316,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2021Q1,2021-03-31,40.693,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2021Q2,2021-06-30,46.634,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2021Q3,2021-09-30,50.199,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2021Q4,2021-12-31,52.774,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2022Q1,2022-03-31,52.774,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2022Q2,2022-06-30,50.991,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2022Q3,2022-09-30,49.605,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2022Q4,2022-12-31,48.021,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2023Q1,2023-03-31,48.219,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2023Q2,2023-06-30,52.18,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2021Q1,2021-03-31,40.495,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2021Q2,2021-06-30,45.842,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2021Q3,2021-09-30,50.001,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2021Q4,2021-12-31,51.982,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2022Q1,2022-03-31,53.17,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2022Q2,2022-06-30,51.189,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2022Q3,2022-09-30,50.001,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2022Q4,2022-12-31,48.219,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2023Q1,2023-03-31,47.625,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2023Q2,2023-06-30,51.189,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2023Q3,2023-09-30,54.556,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2023Q4,2023-12-31,57.131,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2024Q1,2024-03-31,59.309,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2024Q2,2024-06-30,62.082,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2024Q3,2024-09-30,63.072,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2024Q4,2024-12-31,64.458,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2025Q1,2025-03-31,63.666,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2023Q4,2023-12-31,55.942,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2024Q1,2024-03-31,58.715,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2024Q2,2024-06-30,61.29,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2024Q3,2024-09-30,62.874,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2024Q4,2024-12-31,64.26,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2025Q1,2025-03-31,64.062,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2025Q2,2025-06-30,63.27,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2025Q3,2025-09-30,66.637,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2025Q4,2025-12-31,67.627,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2026Q1,2026-03-31,71.588,actual,curve_approx,0.7922
-S&P 500,Consumer Discretionary,forward,2026Q2,2026-06-30,77.331,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2025Q3,2025-09-30,65.647,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2025Q4,2025-12-31,67.033,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2026Q1,2026-03-31,69.805,actual,curve_approx,0.7922
+S&P 500,Consumer Discretionary,forward,2026Q2,2026-06-30,74.361,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2026Q3,2026-09-30,79.906,actual,curve_approx,0.7922
 S&P 500,Consumer Discretionary,forward,2026Q4,2026-11-26,79.04,actual,printed,0.7922
 S&P 500,Consumer Staples,forward,1995Q1,1995-03-31,6.911,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,1995Q2,1995-06-30,6.99,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,1995Q2,1995-06-30,7.149,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1995Q3,1995-09-30,7.388,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1995Q4,1995-12-31,7.547,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,1996Q1,1996-03-31,7.786,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,1996Q1,1996-03-31,7.866,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1996Q2,1996-06-30,8.025,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1996Q3,1996-09-30,8.184,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1996Q4,1996-12-31,8.422,actual,curve_approx,0.3183
@@ -398,7 +398,7 @@ S&P 500,Consumer Staples,forward,1997Q4,1997-12-31,9.298,actual,curve_approx,0.3
 S&P 500,Consumer Staples,forward,1998Q1,1998-03-31,9.377,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1998Q2,1998-06-30,9.457,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1998Q3,1998-09-30,9.696,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,1998Q4,1998-12-31,9.536,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,1998Q4,1998-12-31,9.457,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1999Q1,1999-03-31,9.536,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1999Q2,1999-06-30,9.696,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,1999Q3,1999-09-30,10.014,actual,curve_approx,0.3183
@@ -419,7 +419,7 @@ S&P 500,Consumer Staples,forward,2003Q1,2003-03-31,12.48,actual,curve_approx,0.3
 S&P 500,Consumer Staples,forward,2003Q2,2003-06-30,11.366,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2003Q3,2003-09-30,11.605,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2003Q4,2003-12-31,11.764,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2004Q1,2004-03-31,12.003,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2004Q1,2004-03-31,12.083,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2004Q2,2004-06-30,12.401,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2004Q3,2004-09-30,12.799,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2004Q4,2004-12-31,13.037,actual,curve_approx,0.3183
@@ -445,109 +445,109 @@ S&P 500,Consumer Staples,forward,2009Q3,2009-09-30,19.005,actual,curve_approx,0.
 S&P 500,Consumer Staples,forward,2009Q4,2009-12-31,19.641,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2010Q1,2010-03-31,20.039,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2010Q2,2010-06-30,20.358,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2010Q3,2010-09-30,20.755,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2010Q3,2010-09-30,20.676,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2010Q4,2010-12-31,21.392,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2011Q1,2011-03-31,21.79,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2011Q2,2011-06-30,22.347,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2011Q3,2011-09-30,22.745,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2011Q4,2011-12-31,22.904,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2012Q1,2012-03-31,22.983,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2012Q1,2012-03-31,22.904,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2012Q2,2012-06-30,22.983,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2012Q3,2012-09-30,23.302,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2012Q4,2012-12-31,24.097,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2013Q1,2013-03-31,24.654,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2013Q2,2013-06-30,25.211,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2013Q2,2013-06-30,25.132,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2013Q3,2013-09-30,25.37,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2013Q4,2013-12-31,25.529,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2014Q1,2014-03-31,25.529,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2014Q2,2014-06-30,26.007,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2014Q2,2014-06-30,25.848,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2014Q3,2014-09-30,26.086,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2014Q4,2014-12-31,25.927,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2014Q4,2014-12-31,26.007,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2015Q1,2015-03-31,25.609,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2015Q2,2015-06-30,25.927,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2015Q3,2015-09-30,26.007,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2015Q4,2015-12-31,25.927,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2016Q1,2016-03-31,26.007,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2015Q3,2015-09-30,26.086,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2015Q4,2015-12-31,26.007,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2016Q1,2016-03-31,25.927,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2016Q2,2016-06-30,26.802,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2016Q3,2016-09-30,27.359,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2016Q4,2016-12-31,27.519,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2017Q1,2017-03-31,27.837,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2017Q2,2017-06-30,28.394,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2017Q3,2017-09-30,28.951,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2017Q1,2017-03-31,27.678,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2017Q2,2017-06-30,28.314,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2017Q3,2017-09-30,28.871,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2017Q4,2017-12-31,29.746,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2018Q1,2018-03-31,31.179,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2018Q2,2018-06-30,30.94,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2018Q3,2018-09-30,31.02,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2018Q4,2018-12-31,30.94,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2019Q1,2019-03-31,30.701,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2019Q2,2019-06-30,31.179,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2019Q3,2019-09-30,31.656,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2019Q4,2019-12-31,32.054,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2020Q1,2020-03-31,31.338,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2020Q2,2020-06-30,31.02,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2020Q3,2020-09-30,32.133,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2020Q4,2020-12-31,33.407,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2021Q1,2021-03-31,34.282,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2021Q2,2021-06-30,35.396,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2021Q3,2021-09-30,36.191,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2021Q4,2021-12-31,36.987,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2018Q4,2018-12-31,31.02,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2019Q1,2019-03-31,30.94,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2019Q2,2019-06-30,31.02,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2019Q3,2019-09-30,31.577,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2019Q4,2019-12-31,31.974,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2020Q1,2020-03-31,31.656,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2020Q2,2020-06-30,30.701,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2020Q3,2020-09-30,32.054,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2020Q4,2020-12-31,33.247,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2021Q1,2021-03-31,34.123,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2021Q2,2021-06-30,35.157,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2021Q3,2021-09-30,36.112,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2021Q4,2021-12-31,36.828,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2022Q1,2022-03-31,37.226,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2022Q2,2022-06-30,37.385,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2022Q3,2022-09-30,37.146,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2022Q4,2022-12-31,37.624,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2023Q1,2023-03-31,38.897,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2023Q2,2023-06-30,39.374,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2022Q4,2022-12-31,37.544,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2023Q1,2023-03-31,38.578,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2023Q2,2023-06-30,39.295,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2023Q3,2023-09-30,39.533,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2023Q4,2023-12-31,39.852,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2024Q1,2024-03-31,40.488,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2024Q2,2024-06-30,41.204,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2023Q4,2023-12-31,39.772,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2024Q1,2024-03-31,40.329,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2024Q2,2024-06-30,41.045,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2024Q3,2024-09-30,41.204,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2024Q4,2024-12-31,41.045,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2025Q1,2025-03-31,40.727,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2025Q2,2025-06-30,40.806,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2025Q3,2025-09-30,41.125,actual,curve_approx,0.3183
-S&P 500,Consumer Staples,forward,2025Q4,2025-12-31,41.841,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2024Q4,2024-12-31,41.204,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2025Q1,2025-03-31,40.806,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2025Q2,2025-06-30,40.727,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2025Q3,2025-09-30,41.045,actual,curve_approx,0.3183
+S&P 500,Consumer Staples,forward,2025Q4,2025-12-31,41.602,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2026Q1,2026-03-31,42.318,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2026Q2,2026-06-30,42.875,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2026Q3,2026-09-30,43.432,actual,curve_approx,0.3183
 S&P 500,Consumer Staples,forward,2026Q4,2026-11-26,43.67,actual,printed,0.3183
 S&P 500,Energy,forward,1995Q1,1995-03-31,5.955,actual,curve_approx,0.7895
-S&P 500,Energy,forward,1995Q2,1995-06-30,6.547,actual,curve_approx,0.7895
+S&P 500,Energy,forward,1995Q2,1995-06-30,6.744,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1995Q3,1995-09-30,7.139,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1995Q4,1995-12-31,7.139,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1996Q1,1996-03-31,7.336,actual,curve_approx,0.7895
-S&P 500,Energy,forward,1996Q2,1996-06-30,7.534,actual,curve_approx,0.7895
+S&P 500,Energy,forward,1996Q2,1996-06-30,7.731,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1996Q3,1996-09-30,8.323,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1996Q4,1996-12-31,8.323,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1997Q1,1997-03-31,8.718,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1997Q2,1997-06-30,8.915,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1997Q3,1997-09-30,9.113,actual,curve_approx,0.7895
-S&P 500,Energy,forward,1997Q4,1997-12-31,9.31,actual,curve_approx,0.7895
+S&P 500,Energy,forward,1997Q4,1997-12-31,9.507,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1998Q1,1998-03-31,9.113,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1998Q2,1998-06-30,8.718,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1998Q3,1998-09-30,8.521,actual,curve_approx,0.7895
-S&P 500,Energy,forward,1998Q4,1998-12-31,7.534,actual,curve_approx,0.7895
+S&P 500,Energy,forward,1998Q4,1998-12-31,7.336,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1999Q1,1999-03-31,6.744,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1999Q2,1999-06-30,6.941,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1999Q3,1999-09-30,7.928,actual,curve_approx,0.7895
 S&P 500,Energy,forward,1999Q4,1999-12-31,8.915,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2000Q1,2000-03-31,9.902,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2000Q2,2000-06-30,10.692,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2000Q2,2000-06-30,11.086,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2000Q3,2000-09-30,12.271,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2000Q4,2000-12-31,13.258,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2001Q1,2001-03-31,13.85,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2001Q2,2001-06-30,13.455,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2001Q3,2001-09-30,13.455,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2001Q3,2001-09-30,13.258,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2001Q4,2001-12-31,11.086,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2002Q1,2002-03-31,9.705,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2002Q2,2002-06-30,10.889,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2002Q3,2002-09-30,10.889,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2002Q3,2002-09-30,10.692,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2002Q4,2002-12-31,10.692,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2003Q1,2003-03-31,11.876,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2003Q2,2003-06-30,12.271,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2003Q3,2003-09-30,12.271,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2003Q4,2003-12-31,12.468,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2004Q1,2004-03-31,13.85,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2004Q1,2004-03-31,14.047,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2004Q2,2004-06-30,16.218,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2004Q3,2004-09-30,19.179,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2004Q4,2004-12-31,21.35,actual,curve_approx,0.7895
@@ -568,12 +568,12 @@ S&P 500,Energy,forward,2008Q2,2008-06-30,61.419,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2008Q3,2008-09-30,57.077,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2008Q4,2008-12-31,38.128,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2009Q1,2009-03-31,26.877,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2009Q2,2009-06-30,27.075,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2009Q2,2009-06-30,26.877,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2009Q3,2009-09-30,29.64,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2009Q4,2009-12-31,33.193,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2010Q1,2010-03-31,35.365,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2010Q2,2010-06-30,37.733,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2010Q3,2010-09-30,38.128,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2010Q3,2010-09-30,38.325,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2010Q4,2010-12-31,40.497,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2011Q1,2011-03-31,46.615,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2011Q2,2011-06-30,51.747,actual,curve_approx,0.7895
@@ -588,94 +588,94 @@ S&P 500,Energy,forward,2013Q2,2013-06-30,48.984,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2013Q3,2013-09-30,48.984,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2013Q4,2013-12-31,49.181,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2014Q1,2014-03-31,48.194,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2014Q2,2014-06-30,49.576,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2014Q3,2014-09-30,47.208,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2014Q4,2014-12-31,31.22,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2014Q2,2014-06-30,49.379,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2014Q3,2014-09-30,47.602,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2014Q4,2014-12-31,33.588,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2015Q1,2015-03-31,20.956,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2015Q2,2015-06-30,21.943,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2015Q3,2015-09-30,17.995,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2015Q4,2015-12-31,12.863,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2015Q3,2015-09-30,18.982,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2015Q4,2015-12-31,13.652,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2016Q1,2016-03-31,8.915,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2016Q2,2016-06-30,10.889,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2016Q3,2016-09-30,14.047,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2016Q4,2016-12-31,17.205,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2016Q4,2016-12-31,16.811,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2017Q1,2017-03-31,18.192,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2017Q2,2017-06-30,17.798,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2017Q3,2017-09-30,17.403,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2017Q2,2017-06-30,17.995,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2017Q3,2017-09-30,17.205,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2017Q4,2017-12-31,21.745,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2018Q1,2018-03-31,27.075,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2018Q2,2018-06-30,31.614,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2018Q3,2018-09-30,34.18,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2018Q4,2018-12-31,31.22,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2019Q1,2019-03-31,28.259,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2019Q2,2019-06-30,29.246,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2019Q3,2019-09-30,27.272,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2019Q4,2019-12-31,25.298,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2020Q1,2020-03-31,10.494,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2020Q2,2020-06-30,3.191,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2018Q1,2018-03-31,26.482,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2018Q2,2018-06-30,30.43,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2018Q3,2018-09-30,33.786,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2018Q4,2018-12-31,32.009,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2019Q1,2019-03-31,27.272,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2019Q2,2019-06-30,29.443,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2019Q3,2019-09-30,27.667,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2019Q4,2019-12-31,25.89,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2020Q1,2020-03-31,12.666,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2020Q2,2020-06-30,2.599,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2020Q3,2020-09-30,6.547,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2020Q4,2020-12-31,10.1,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2021Q1,2021-03-31,17.798,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2021Q2,2021-06-30,24.706,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2021Q3,2021-09-30,31.614,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2021Q4,2021-12-31,39.904,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2022Q1,2022-03-31,53.919,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2022Q2,2022-06-30,67.143,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2020Q4,2020-12-31,9.705,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2021Q1,2021-03-31,16.811,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2021Q2,2021-06-30,24.311,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2021Q3,2021-09-30,30.825,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2021Q4,2021-12-31,38.72,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2022Q1,2022-03-31,49.379,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2022Q2,2022-06-30,64.972,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2022Q3,2022-09-30,71.091,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2022Q4,2022-12-31,68.328,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2023Q1,2023-03-31,61.419,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2023Q2,2023-06-30,57.077,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2023Q3,2023-09-30,59.248,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2023Q4,2023-12-31,57.077,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2024Q1,2024-03-31,56.09,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2024Q2,2024-06-30,57.077,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2024Q3,2024-09-30,51.945,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2022Q4,2022-12-31,69.314,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2023Q1,2023-03-31,63.196,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2023Q2,2023-06-30,57.471,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2023Q3,2023-09-30,59.051,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2023Q4,2023-12-31,57.669,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2024Q1,2024-03-31,55.695,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2024Q2,2024-06-30,57.274,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2024Q3,2024-09-30,52.142,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2024Q4,2024-12-31,47.997,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2025Q1,2025-03-31,45.431,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2025Q1,2025-03-31,45.629,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2025Q2,2025-06-30,43.063,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2025Q3,2025-09-30,44.049,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2025Q4,2025-12-31,42.47,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2026Q1,2026-03-31,53.129,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2026Q2,2026-06-30,66.156,actual,curve_approx,0.7895
-S&P 500,Energy,forward,2026Q3,2026-09-30,76.025,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2025Q4,2025-12-31,42.865,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2026Q1,2026-03-31,50.168,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2026Q2,2026-06-30,64.182,actual,curve_approx,0.7895
+S&P 500,Energy,forward,2026Q3,2026-09-30,73.657,actual,curve_approx,0.7895
 S&P 500,Energy,forward,2026Q4,2026-11-26,82.33,actual,printed,0.7895
 S&P 500,Financials,forward,1995Q1,1995-03-31,12.14,actual,curve_approx,0.4995
-S&P 500,Financials,forward,1995Q2,1995-06-30,12.39,actual,curve_approx,0.4995
+S&P 500,Financials,forward,1995Q2,1995-06-30,12.515,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1995Q3,1995-09-30,12.89,actual,curve_approx,0.4995
-S&P 500,Financials,forward,1995Q4,1995-12-31,13.639,actual,curve_approx,0.4995
+S&P 500,Financials,forward,1995Q4,1995-12-31,13.764,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1996Q1,1996-03-31,14.263,actual,curve_approx,0.4995
-S&P 500,Financials,forward,1996Q2,1996-06-30,14.513,actual,curve_approx,0.4995
-S&P 500,Financials,forward,1996Q3,1996-09-30,15.138,actual,curve_approx,0.4995
+S&P 500,Financials,forward,1996Q2,1996-06-30,14.763,actual,curve_approx,0.4995
+S&P 500,Financials,forward,1996Q3,1996-09-30,15.262,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1996Q4,1996-12-31,15.762,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1997Q1,1997-03-31,16.137,actual,curve_approx,0.4995
-S&P 500,Financials,forward,1997Q2,1997-06-30,16.636,actual,curve_approx,0.4995
+S&P 500,Financials,forward,1997Q2,1997-06-30,16.761,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1997Q3,1997-09-30,17.136,actual,curve_approx,0.4995
-S&P 500,Financials,forward,1997Q4,1997-12-31,17.51,actual,curve_approx,0.4995
+S&P 500,Financials,forward,1997Q4,1997-12-31,17.635,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1998Q1,1998-03-31,18.135,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1998Q2,1998-06-30,18.759,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1998Q3,1998-09-30,19.134,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1998Q4,1998-12-31,19.384,actual,curve_approx,0.4995
-S&P 500,Financials,forward,1999Q1,1999-03-31,19.883,actual,curve_approx,0.4995
+S&P 500,Financials,forward,1999Q1,1999-03-31,20.133,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1999Q2,1999-06-30,21.007,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1999Q3,1999-09-30,21.881,actual,curve_approx,0.4995
 S&P 500,Financials,forward,1999Q4,1999-12-31,22.006,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2000Q1,2000-03-31,22.381,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2000Q2,2000-06-30,23.255,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2000Q1,2000-03-31,22.631,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2000Q2,2000-06-30,23.38,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2000Q3,2000-09-30,24.004,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2000Q4,2000-12-31,24.129,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2001Q1,2001-03-31,24.254,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2001Q2,2001-06-30,24.379,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2001Q2,2001-06-30,24.254,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2001Q3,2001-09-30,24.129,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2001Q4,2001-12-31,24.254,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2002Q1,2002-03-31,24.754,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2002Q2,2002-06-30,25.378,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2002Q3,2002-09-30,25.128,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2002Q4,2002-12-31,25.003,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2002Q3,2002-09-30,25.003,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2002Q4,2002-12-31,25.253,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2003Q1,2003-03-31,25.378,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2003Q2,2003-06-30,26.252,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2003Q3,2003-09-30,27.626,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2003Q4,2003-12-31,28.75,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2004Q1,2004-03-31,29.999,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2004Q1,2004-03-31,30.124,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2004Q2,2004-06-30,31.747,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2004Q3,2004-09-30,32.497,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2004Q4,2004-12-31,32.746,actual,curve_approx,0.4995
@@ -696,23 +696,23 @@ S&P 500,Financials,forward,2008Q2,2008-06-30,23.879,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2008Q3,2008-09-30,20.258,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2008Q4,2008-12-31,14.513,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2009Q1,2009-03-31,10.267,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2009Q2,2009-06-30,9.892,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2009Q2,2009-06-30,9.643,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2009Q3,2009-09-30,11.391,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2009Q4,2009-12-31,13.015,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2010Q1,2010-03-31,14.139,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2010Q2,2010-06-30,16.137,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2010Q3,2010-09-30,17.136,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2010Q3,2010-09-30,17.011,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2010Q4,2010-12-31,17.76,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2011Q1,2011-03-31,18.135,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2011Q2,2011-06-30,18.26,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2011Q3,2011-09-30,17.885,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2011Q4,2011-12-31,17.261,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2012Q1,2012-03-31,17.76,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2011Q4,2011-12-31,17.51,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2012Q1,2012-03-31,17.635,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2012Q2,2012-06-30,18.01,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2012Q3,2012-09-30,18.385,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2012Q4,2012-12-31,19.134,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2013Q1,2013-03-31,19.883,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2013Q2,2013-06-30,20.757,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2013Q1,2013-03-31,19.758,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2013Q2,2013-06-30,20.508,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2013Q3,2013-09-30,21.257,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2013Q4,2013-12-31,21.632,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2014Q1,2014-03-31,21.632,actual,curve_approx,0.4995
@@ -721,53 +721,53 @@ S&P 500,Financials,forward,2014Q3,2014-09-30,22.506,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2014Q4,2014-12-31,23.005,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2015Q1,2015-03-31,23.255,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2015Q2,2015-06-30,23.63,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2015Q3,2015-09-30,23.63,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2015Q3,2015-09-30,23.755,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2015Q4,2015-12-31,23.63,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2016Q1,2016-03-31,22.756,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2016Q2,2016-06-30,22.631,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2016Q3,2016-09-30,24.629,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2016Q4,2016-12-31,27.501,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2017Q1,2017-03-31,28.375,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2017Q2,2017-06-30,29.25,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2017Q3,2017-09-30,29.874,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2017Q1,2017-03-31,28.25,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2017Q2,2017-06-30,29.125,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2017Q3,2017-09-30,29.749,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2017Q4,2017-12-31,32.247,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2018Q1,2018-03-31,35.369,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2018Q2,2018-06-30,36.493,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2018Q3,2018-09-30,37.367,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2018Q1,2018-03-31,35.244,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2018Q2,2018-06-30,36.118,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2018Q3,2018-09-30,37.242,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2018Q4,2018-12-31,37.742,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2019Q1,2019-03-31,37.742,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2019Q2,2019-06-30,38.241,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2019Q3,2019-09-30,37.867,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2019Q4,2019-12-31,38.241,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2020Q1,2020-03-31,32.122,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2020Q2,2020-06-30,27.501,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2020Q3,2020-09-30,30.498,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2020Q4,2020-12-31,34.37,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2021Q1,2021-03-31,39.99,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2021Q2,2021-06-30,43.486,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2019Q3,2019-09-30,37.991,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2019Q4,2019-12-31,38.116,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2020Q1,2020-03-31,32.871,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2020Q2,2020-06-30,27.002,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2020Q3,2020-09-30,30.249,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2020Q4,2020-12-31,34.12,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2021Q1,2021-03-31,39.615,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2021Q2,2021-06-30,43.361,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2021Q3,2021-09-30,43.861,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2021Q4,2021-12-31,43.986,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2022Q1,2022-03-31,45.11,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2022Q1,2022-03-31,44.86,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2022Q2,2022-06-30,45.984,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2022Q3,2022-09-30,46.109,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2022Q4,2022-12-31,46.109,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2023Q1,2023-03-31,41.488,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2023Q1,2023-03-31,43.611,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2023Q2,2023-06-30,41.613,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2023Q3,2023-09-30,42.113,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2023Q4,2023-12-31,42.862,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2024Q1,2024-03-31,44.236,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2024Q2,2024-06-30,46.234,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2024Q3,2024-09-30,47.358,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2024Q4,2024-12-31,48.981,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2025Q1,2025-03-31,50.355,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2025Q2,2025-06-30,51.729,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2025Q3,2025-09-30,53.977,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2025Q4,2025-12-31,56.1,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2026Q1,2026-03-31,57.973,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2026Q2,2026-06-30,60.845,actual,curve_approx,0.4995
-S&P 500,Financials,forward,2026Q3,2026-09-30,63.218,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2023Q4,2023-12-31,42.612,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2024Q1,2024-03-31,44.111,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2024Q2,2024-06-30,45.734,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2024Q3,2024-09-30,47.233,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2024Q4,2024-12-31,48.856,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2025Q1,2025-03-31,50.23,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2025Q2,2025-06-30,51.604,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2025Q3,2025-09-30,53.727,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2025Q4,2025-12-31,55.6,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2026Q1,2026-03-31,57.598,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2026Q2,2026-06-30,60.471,actual,curve_approx,0.4995
+S&P 500,Financials,forward,2026Q3,2026-09-30,62.843,actual,curve_approx,0.4995
 S&P 500,Financials,forward,2026Q4,2026-11-26,63.98,actual,printed,0.4995
-S&P 500,Health Care,forward,1995Q1,1995-03-31,6.726,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,1995Q1,1995-03-31,6.966,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1995Q2,1995-06-30,6.966,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1995Q3,1995-09-30,7.447,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1995Q4,1995-12-31,7.927,actual,curve_approx,0.9609
@@ -777,11 +777,11 @@ S&P 500,Health Care,forward,1996Q3,1996-09-30,8.648,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1996Q4,1996-12-31,8.888,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1997Q1,1997-03-31,9.609,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1997Q2,1997-06-30,9.849,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,1997Q3,1997-09-30,9.849,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,1997Q3,1997-09-30,10.089,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1997Q4,1997-12-31,10.329,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1998Q1,1998-03-31,10.569,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1998Q2,1998-06-30,10.81,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,1998Q3,1998-09-30,11.29,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,1998Q3,1998-09-30,11.53,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1998Q4,1998-12-31,11.771,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1999Q1,1999-03-31,12.011,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,1999Q2,1999-06-30,12.251,actual,curve_approx,0.9609
@@ -793,7 +793,7 @@ S&P 500,Health Care,forward,2000Q3,2000-09-30,14.173,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2000Q4,2000-12-31,14.173,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2001Q1,2001-03-31,14.653,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2001Q2,2001-06-30,14.894,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2001Q3,2001-09-30,15.134,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2001Q3,2001-09-30,15.374,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2001Q4,2001-12-31,15.614,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2002Q1,2002-03-31,16.095,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2002Q2,2002-06-30,16.335,actual,curve_approx,0.9609
@@ -844,62 +844,62 @@ S&P 500,Health Care,forward,2013Q2,2013-06-30,37.475,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2013Q3,2013-09-30,37.955,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2013Q4,2013-12-31,38.676,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2014Q1,2014-03-31,40.357,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2014Q2,2014-06-30,43.48,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2014Q3,2014-09-30,45.162,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2014Q2,2014-06-30,43.0,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2014Q3,2014-09-30,44.922,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2014Q4,2014-12-31,46.123,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2015Q1,2015-03-31,47.804,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2015Q2,2015-06-30,49.726,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2015Q3,2015-09-30,51.408,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2015Q4,2015-12-31,52.369,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2016Q1,2016-03-31,53.089,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2015Q3,2015-09-30,51.168,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2015Q4,2015-12-31,52.128,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2016Q1,2016-03-31,52.849,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2016Q2,2016-06-30,54.771,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2016Q3,2016-09-30,55.492,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2016Q4,2016-12-31,55.732,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2017Q1,2017-03-31,54.771,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2017Q2,2017-06-30,56.212,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2017Q3,2017-09-30,56.933,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2017Q2,2017-06-30,55.972,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2017Q3,2017-09-30,56.693,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2017Q4,2017-12-31,58.615,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2018Q1,2018-03-31,62.939,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2018Q2,2018-06-30,64.86,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2018Q3,2018-09-30,66.542,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2018Q4,2018-12-31,67.983,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2019Q1,2019-03-31,68.704,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2019Q2,2019-06-30,70.386,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2019Q3,2019-09-30,73.028,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2019Q4,2019-12-31,74.229,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2020Q1,2020-03-31,73.268,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2020Q2,2020-06-30,73.508,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2020Q3,2020-09-30,78.793,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2020Q4,2020-12-31,82.397,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2018Q1,2018-03-31,62.218,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2018Q2,2018-06-30,64.38,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2018Q3,2018-09-30,66.302,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2018Q4,2018-12-31,67.743,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2019Q1,2019-03-31,68.224,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2019Q2,2019-06-30,70.145,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2019Q3,2019-09-30,72.548,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2019Q4,2019-12-31,73.508,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2020Q1,2020-03-31,73.989,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2020Q2,2020-06-30,72.307,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2020Q3,2020-09-30,78.313,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2020Q4,2020-12-31,82.157,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2021Q1,2021-03-31,85.039,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2021Q2,2021-06-30,87.442,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2021Q3,2021-09-30,90.084,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2021Q4,2021-12-31,96.33,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2022Q1,2022-03-31,96.81,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2022Q2,2022-06-30,95.369,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2022Q3,2022-09-30,92.967,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2022Q4,2022-12-31,91.045,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2023Q1,2023-03-31,89.123,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2021Q4,2021-12-31,94.889,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2022Q1,2022-03-31,97.051,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2022Q2,2022-06-30,95.609,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2022Q3,2022-09-30,93.447,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2022Q4,2022-12-31,91.285,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2023Q1,2023-03-31,88.883,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2023Q2,2023-06-30,89.844,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2023Q3,2023-09-30,90.084,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2023Q4,2023-12-31,89.844,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2024Q1,2024-03-31,89.604,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2024Q2,2024-06-30,91.766,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2024Q1,2024-03-31,89.844,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2024Q2,2024-06-30,90.324,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2024Q3,2024-09-30,94.648,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2024Q4,2024-12-31,97.051,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2024Q4,2024-12-31,96.81,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2025Q1,2025-03-31,97.531,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2025Q2,2025-06-30,96.33,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2025Q3,2025-09-30,97.531,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2025Q3,2025-09-30,97.051,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2025Q4,2025-12-31,98.492,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2026Q1,2026-03-31,101.615,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2026Q2,2026-06-30,104.257,actual,curve_approx,0.9609
-S&P 500,Health Care,forward,2026Q3,2026-09-30,109.782,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2026Q1,2026-03-31,100.654,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2026Q2,2026-06-30,102.576,actual,curve_approx,0.9609
+S&P 500,Health Care,forward,2026Q3,2026-09-30,108.341,actual,curve_approx,0.9609
 S&P 500,Health Care,forward,2026Q4,2026-11-26,111.75,actual,printed,0.9609
-S&P 500,Industrials,forward,1995Q1,1995-03-31,7.788,actual,curve_approx,0.557
-S&P 500,Industrials,forward,1995Q2,1995-06-30,8.345,actual,curve_approx,0.557
+S&P 500,Industrials,forward,1995Q1,1995-03-31,7.927,actual,curve_approx,0.557
+S&P 500,Industrials,forward,1995Q2,1995-06-30,8.484,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1995Q3,1995-09-30,8.763,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1995Q4,1995-12-31,8.902,actual,curve_approx,0.557
-S&P 500,Industrials,forward,1996Q1,1996-03-31,9.041,actual,curve_approx,0.557
+S&P 500,Industrials,forward,1996Q1,1996-03-31,9.18,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1996Q2,1996-06-30,9.598,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1996Q3,1996-09-30,9.598,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1996Q4,1996-12-31,9.877,actual,curve_approx,0.557
@@ -911,12 +911,12 @@ S&P 500,Industrials,forward,1998Q1,1998-03-31,11.409,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1998Q2,1998-06-30,11.409,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1998Q3,1998-09-30,11.409,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1998Q4,1998-12-31,11.13,actual,curve_approx,0.557
-S&P 500,Industrials,forward,1999Q1,1999-03-31,11.13,actual,curve_approx,0.557
+S&P 500,Industrials,forward,1999Q1,1999-03-31,11.409,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1999Q2,1999-06-30,11.687,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1999Q3,1999-09-30,11.966,actual,curve_approx,0.557
 S&P 500,Industrials,forward,1999Q4,1999-12-31,11.687,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2000Q1,2000-03-31,12.105,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2000Q2,2000-06-30,12.662,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2000Q1,2000-03-31,12.244,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2000Q2,2000-06-30,12.801,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2000Q3,2000-09-30,13.219,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2000Q4,2000-12-31,13.08,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2001Q1,2001-03-31,13.08,actual,curve_approx,0.557
@@ -925,13 +925,13 @@ S&P 500,Industrials,forward,2001Q3,2001-09-30,12.383,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2001Q4,2001-12-31,11.966,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2002Q1,2002-03-31,12.662,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2002Q2,2002-06-30,12.94,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2002Q3,2002-09-30,11.966,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2002Q3,2002-09-30,11.687,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2002Q4,2002-12-31,11.269,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2003Q1,2003-03-31,11.269,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2003Q2,2003-06-30,11.548,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2003Q3,2003-09-30,11.826,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2003Q4,2003-12-31,12.244,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2004Q1,2004-03-31,12.523,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2004Q1,2004-03-31,12.662,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2004Q2,2004-06-30,13.637,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2004Q3,2004-09-30,14.472,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2004Q4,2004-12-31,15.168,actual,curve_approx,0.557
@@ -962,17 +962,17 @@ S&P 500,Industrials,forward,2010Q4,2010-12-31,20.182,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2011Q1,2011-03-31,21.574,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2011Q2,2011-06-30,22.967,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2011Q3,2011-09-30,23.384,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2011Q4,2011-12-31,23.524,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2012Q1,2012-03-31,24.359,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2011Q4,2011-12-31,23.384,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2012Q1,2012-03-31,24.22,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2012Q2,2012-06-30,25.055,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2012Q3,2012-09-30,25.334,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2012Q4,2012-12-31,25.055,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2013Q1,2013-03-31,25.752,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2013Q2,2013-06-30,26.03,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2013Q2,2013-06-30,25.891,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2013Q3,2013-09-30,26.587,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2013Q4,2013-12-31,26.866,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2014Q1,2014-03-31,27.562,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2014Q2,2014-06-30,28.815,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2014Q2,2014-06-30,28.537,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2014Q3,2014-09-30,29.372,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2014Q4,2014-12-31,29.651,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2015Q1,2015-03-31,30.069,actual,curve_approx,0.557
@@ -982,49 +982,49 @@ S&P 500,Industrials,forward,2015Q4,2015-12-31,29.651,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2016Q1,2016-03-31,30.069,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2016Q2,2016-06-30,30.208,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2016Q3,2016-09-30,30.069,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2016Q4,2016-12-31,30.208,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2017Q1,2017-03-31,31.461,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2017Q2,2017-06-30,32.854,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2016Q4,2016-12-31,30.069,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2017Q1,2017-03-31,31.322,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2017Q2,2017-06-30,32.575,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2017Q3,2017-09-30,32.993,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2017Q4,2017-12-31,33.411,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2018Q1,2018-03-31,37.449,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2018Q2,2018-06-30,38.842,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2018Q1,2018-03-31,37.171,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2018Q2,2018-06-30,38.424,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2018Q3,2018-09-30,39.816,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2018Q4,2018-12-31,40.234,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2018Q4,2018-12-31,40.095,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2019Q1,2019-03-31,40.652,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2019Q2,2019-06-30,40.791,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2019Q3,2019-09-30,40.93,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2019Q4,2019-12-31,39.956,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2020Q1,2020-03-31,31.461,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2020Q2,2020-06-30,25.334,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2020Q3,2020-09-30,28.676,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2019Q4,2019-12-31,40.373,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2020Q1,2020-03-31,32.714,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2020Q2,2020-06-30,25.195,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2020Q3,2020-09-30,27.98,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2020Q4,2020-12-31,30.904,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2021Q1,2021-03-31,33.968,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2021Q2,2021-06-30,38.006,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2021Q3,2021-09-30,41.209,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2021Q4,2021-12-31,43.158,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2022Q1,2022-03-31,44.69,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2022Q2,2022-06-30,46.779,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2022Q3,2022-09-30,46.361,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2021Q1,2021-03-31,33.55,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2021Q2,2021-06-30,37.728,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2021Q3,2021-09-30,40.93,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2021Q4,2021-12-31,43.019,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2022Q1,2022-03-31,44.133,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2022Q2,2022-06-30,46.64,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2022Q3,2022-09-30,46.501,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2022Q4,2022-12-31,45.804,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2023Q1,2023-03-31,46.918,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2023Q2,2023-06-30,49.007,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2023Q1,2023-03-31,46.361,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2023Q2,2023-06-30,48.729,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2023Q3,2023-09-30,49.703,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2023Q4,2023-12-31,49.146,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2024Q1,2024-03-31,49.843,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2024Q2,2024-06-30,50.817,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2024Q1,2024-03-31,49.425,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2024Q2,2024-06-30,50.678,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2024Q3,2024-09-30,51.235,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2024Q4,2024-12-31,51.653,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2025Q1,2025-03-31,51.374,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2025Q2,2025-06-30,52.21,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2025Q3,2025-09-30,54.159,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2025Q4,2025-12-31,55.831,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2026Q1,2026-03-31,57.641,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2026Q2,2026-06-30,60.983,actual,curve_approx,0.557
-S&P 500,Industrials,forward,2026Q3,2026-09-30,63.629,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2025Q2,2025-06-30,52.071,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2025Q3,2025-09-30,53.742,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2025Q4,2025-12-31,55.274,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2026Q1,2026-03-31,57.362,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2026Q2,2026-06-30,60.147,actual,curve_approx,0.557
+S&P 500,Industrials,forward,2026Q3,2026-09-30,63.49,actual,curve_approx,0.557
 S&P 500,Industrials,forward,2026Q4,2026-11-26,64.11,actual,printed,0.557
 S&P 500,Information Technology,forward,1995Q1,1995-03-31,6.001,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,1995Q2,1995-06-30,6.001,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,1995Q2,1995-06-30,6.792,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,1995Q3,1995-09-30,7.583,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,1995Q4,1995-12-31,7.583,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,1996Q1,1996-03-31,7.583,actual,curve_approx,3.1628
@@ -1038,17 +1038,17 @@ S&P 500,Information Technology,forward,1997Q4,1997-12-31,9.164,actual,curve_appr
 S&P 500,Information Technology,forward,1998Q1,1998-03-31,9.164,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,1998Q2,1998-06-30,9.164,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,1998Q3,1998-09-30,9.164,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,1998Q4,1998-12-31,11.536,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,1998Q4,1998-12-31,12.327,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,1999Q1,1999-03-31,12.327,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,1999Q2,1999-06-30,13.118,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,1999Q3,1999-09-30,13.908,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,1999Q4,1999-12-31,13.908,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2000Q1,2000-03-31,14.699,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2000Q1,2000-03-31,15.49,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2000Q2,2000-06-30,15.49,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2000Q3,2000-09-30,17.071,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2000Q4,2000-12-31,15.49,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2001Q1,2001-03-31,12.327,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2001Q2,2001-06-30,9.164,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2001Q2,2001-06-30,8.373,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2001Q3,2001-09-30,6.792,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2001Q4,2001-12-31,6.001,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2002Q1,2002-03-31,6.001,actual,curve_approx,3.1628
@@ -1085,7 +1085,7 @@ S&P 500,Information Technology,forward,2009Q3,2009-09-30,17.862,actual,curve_app
 S&P 500,Information Technology,forward,2009Q4,2009-12-31,20.234,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2010Q1,2010-03-31,23.397,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2010Q2,2010-06-30,25.769,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2010Q3,2010-09-30,27.35,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2010Q3,2010-09-30,26.559,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2010Q4,2010-12-31,28.932,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2011Q1,2011-03-31,29.722,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2011Q2,2011-06-30,31.304,actual,curve_approx,3.1628
@@ -1112,82 +1112,82 @@ S&P 500,Information Technology,forward,2016Q2,2016-06-30,43.164,actual,curve_app
 S&P 500,Information Technology,forward,2016Q3,2016-09-30,45.536,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2016Q4,2016-12-31,47.118,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2017Q1,2017-03-31,47.908,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2017Q2,2017-06-30,51.071,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2017Q3,2017-09-30,54.234,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2017Q2,2017-06-30,50.28,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2017Q3,2017-09-30,53.443,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2017Q4,2017-12-31,57.397,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2018Q1,2018-03-31,62.141,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2018Q2,2018-06-30,66.094,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2018Q2,2018-06-30,65.304,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2018Q3,2018-09-30,69.257,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2018Q4,2018-12-31,69.257,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2018Q4,2018-12-31,70.048,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2019Q1,2019-03-31,68.466,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2019Q2,2019-06-30,69.257,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2019Q3,2019-09-30,70.048,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2019Q4,2019-12-31,73.211,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2020Q1,2020-03-31,73.211,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2020Q2,2020-06-30,73.211,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2020Q3,2020-09-30,77.955,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2019Q4,2019-12-31,71.629,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2020Q1,2020-03-31,74.001,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2020Q2,2020-06-30,72.42,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2020Q3,2020-09-30,77.164,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2020Q4,2020-12-31,82.699,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2021Q1,2021-03-31,91.397,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2021Q2,2021-06-30,99.304,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2021Q3,2021-09-30,103.257,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2021Q4,2021-12-31,108.792,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2022Q1,2022-03-31,114.327,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2022Q2,2022-06-30,114.327,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2022Q3,2022-09-30,108.792,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2021Q1,2021-03-31,90.606,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2021Q2,2021-06-30,98.513,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2021Q3,2021-09-30,102.466,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2021Q4,2021-12-31,108.001,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2022Q1,2022-03-31,113.536,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2022Q2,2022-06-30,115.118,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2022Q3,2022-09-30,109.583,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2022Q4,2022-12-31,106.42,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2023Q1,2023-03-31,107.211,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2023Q2,2023-06-30,112.745,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2023Q3,2023-09-30,119.862,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2023Q4,2023-12-31,126.978,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2023Q1,2023-03-31,105.629,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2023Q2,2023-06-30,111.164,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2023Q3,2023-09-30,118.28,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2023Q4,2023-12-31,125.397,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2024Q1,2024-03-31,134.094,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2024Q2,2024-06-30,146.745,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2024Q3,2024-09-30,153.862,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2024Q2,2024-06-30,142.792,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2024Q3,2024-09-30,152.28,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2024Q4,2024-12-31,159.397,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2025Q1,2025-03-31,164.932,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2025Q2,2025-06-30,172.048,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2025Q3,2025-09-30,191.025,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2025Q4,2025-12-31,219.49,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2026Q1,2026-03-31,260.606,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2026Q2,2026-06-30,307.257,actual,curve_approx,3.1628
-S&P 500,Information Technology,forward,2026Q3,2026-09-30,358.652,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2025Q2,2025-06-30,171.257,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2025Q3,2025-09-30,183.118,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2025Q4,2025-12-31,207.629,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2026Q1,2026-03-31,244.792,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2026Q2,2026-06-30,293.815,actual,curve_approx,3.1628
+S&P 500,Information Technology,forward,2026Q3,2026-09-30,343.629,actual,curve_approx,3.1628
 S&P 500,Information Technology,forward,2026Q4,2026-11-26,380.63,actual,printed,3.1628
-S&P 500,Materials,forward,1995Q1,1995-03-31,8.933,actual,curve_approx,0.2761
-S&P 500,Materials,forward,1995Q2,1995-06-30,10.451,actual,curve_approx,0.2761
+S&P 500,Materials,forward,1995Q1,1995-03-31,9.416,actual,curve_approx,0.2761
+S&P 500,Materials,forward,1995Q2,1995-06-30,10.797,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1995Q3,1995-09-30,11.349,actual,curve_approx,0.2761
-S&P 500,Materials,forward,1995Q4,1995-12-31,11.004,actual,curve_approx,0.2761
-S&P 500,Materials,forward,1996Q1,1996-03-31,9.623,actual,curve_approx,0.2761
-S&P 500,Materials,forward,1996Q2,1996-06-30,8.726,actual,curve_approx,0.2761
+S&P 500,Materials,forward,1995Q4,1995-12-31,10.935,actual,curve_approx,0.2761
+S&P 500,Materials,forward,1996Q1,1996-03-31,9.347,actual,curve_approx,0.2761
+S&P 500,Materials,forward,1996Q2,1996-06-30,8.657,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1996Q3,1996-09-30,8.449,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1996Q4,1996-12-31,8.519,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1997Q1,1997-03-31,8.311,actual,curve_approx,0.2761
-S&P 500,Materials,forward,1997Q2,1997-06-30,8.311,actual,curve_approx,0.2761
+S&P 500,Materials,forward,1997Q2,1997-06-30,8.38,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1997Q3,1997-09-30,8.726,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1997Q4,1997-12-31,8.864,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1998Q1,1998-03-31,8.519,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1998Q2,1998-06-30,8.104,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1998Q3,1998-09-30,7.483,actual,curve_approx,0.2761
-S&P 500,Materials,forward,1998Q4,1998-12-31,6.931,actual,curve_approx,0.2761
+S&P 500,Materials,forward,1998Q4,1998-12-31,6.862,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1999Q1,1999-03-31,6.447,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1999Q2,1999-06-30,7.138,actual,curve_approx,0.2761
 S&P 500,Materials,forward,1999Q3,1999-09-30,7.897,actual,curve_approx,0.2761
-S&P 500,Materials,forward,1999Q4,1999-12-31,8.726,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2000Q1,2000-03-31,9.761,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2000Q2,2000-06-30,10.797,actual,curve_approx,0.2761
+S&P 500,Materials,forward,1999Q4,1999-12-31,8.864,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2000Q1,2000-03-31,9.968,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2000Q2,2000-06-30,10.866,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2000Q3,2000-09-30,10.521,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2000Q4,2000-12-31,9.209,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2001Q1,2001-03-31,7.552,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2001Q2,2001-06-30,7.138,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2001Q3,2001-09-30,6.586,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2001Q3,2001-09-30,6.517,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2001Q4,2001-12-31,5.619,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2002Q1,2002-03-31,6.102,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2002Q2,2002-06-30,6.931,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2002Q3,2002-09-30,7.483,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2002Q4,2002-12-31,6.931,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2002Q4,2002-12-31,6.862,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2003Q1,2003-03-31,6.309,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2003Q2,2003-06-30,6.586,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2003Q3,2003-09-30,6.862,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2003Q4,2003-12-31,7.552,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2004Q1,2004-03-31,8.588,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2004Q1,2004-03-31,8.657,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2004Q2,2004-06-30,9.83,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2004Q3,2004-09-30,10.935,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2004Q4,2004-12-31,11.694,actual,curve_approx,0.2761
@@ -1208,151 +1208,151 @@ S&P 500,Materials,forward,2008Q2,2008-06-30,18.667,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2008Q3,2008-09-30,16.596,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2008Q4,2008-12-31,10.935,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2009Q1,2009-03-31,7.621,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2009Q2,2009-06-30,7.414,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2009Q2,2009-06-30,7.345,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2009Q3,2009-09-30,9.347,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2009Q4,2009-12-31,11.349,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2010Q1,2010-03-31,12.73,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2010Q2,2010-06-30,14.179,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2010Q3,2010-09-30,14.939,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2010Q3,2010-09-30,14.801,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2010Q4,2010-12-31,16.872,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2011Q1,2011-03-31,18.39,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2011Q2,2011-06-30,19.426,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2011Q3,2011-09-30,19.702,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2011Q4,2011-12-31,18.529,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2011Q4,2011-12-31,18.598,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2012Q1,2012-03-31,18.183,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2012Q2,2012-06-30,18.39,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2012Q3,2012-09-30,18.183,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2012Q4,2012-12-31,18.114,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2013Q1,2013-03-31,18.252,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2013Q2,2013-06-30,17.217,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2013Q2,2013-06-30,17.7,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2013Q3,2013-09-30,17.286,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2013Q4,2013-12-31,17.769,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2014Q1,2014-03-31,17.838,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2014Q2,2014-06-30,18.598,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2014Q2,2014-06-30,18.39,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2014Q3,2014-09-30,19.081,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2014Q4,2014-12-31,18.736,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2014Q4,2014-12-31,18.874,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2015Q1,2015-03-31,18.183,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2015Q2,2015-06-30,18.805,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2015Q3,2015-09-30,18.252,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2015Q4,2015-12-31,17.286,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2016Q1,2016-03-31,16.803,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2015Q3,2015-09-30,18.39,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2015Q4,2015-12-31,17.493,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2016Q1,2016-03-31,16.527,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2016Q2,2016-06-30,17.7,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2016Q3,2016-09-30,17.976,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2016Q4,2016-12-31,18.183,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2017Q1,2017-03-31,18.459,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2017Q1,2017-03-31,18.39,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2017Q2,2017-06-30,18.943,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2017Q3,2017-09-30,19.081,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2017Q3,2017-09-30,18.943,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2017Q4,2017-12-31,20.047,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2018Q1,2018-03-31,22.671,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2018Q2,2018-06-30,23.637,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2018Q3,2018-09-30,23.706,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2018Q4,2018-12-31,22.947,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2018Q1,2018-03-31,22.325,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2018Q2,2018-06-30,23.499,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2018Q3,2018-09-30,23.844,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2018Q4,2018-12-31,23.085,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2019Q1,2019-03-31,21.842,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2019Q2,2019-06-30,21.359,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2019Q2,2019-06-30,21.428,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2019Q3,2019-09-30,21.014,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2019Q4,2019-12-31,20.6,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2020Q1,2020-03-31,18.183,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2020Q2,2020-06-30,17.286,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2020Q3,2020-09-30,19.771,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2020Q4,2020-12-31,22.187,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2021Q1,2021-03-31,25.639,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2021Q2,2021-06-30,29.712,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2021Q3,2021-09-30,31.99,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2021Q4,2021-12-31,33.371,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2022Q1,2022-03-31,35.925,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2019Q4,2019-12-31,20.876,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2020Q1,2020-03-31,18.667,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2020Q2,2020-06-30,16.803,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2020Q3,2020-09-30,19.564,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2020Q4,2020-12-31,21.98,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2021Q1,2021-03-31,25.501,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2021Q2,2021-06-30,29.367,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2021Q3,2021-09-30,31.783,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2021Q4,2021-12-31,33.233,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2022Q1,2022-03-31,34.89,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2022Q2,2022-06-30,36.132,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2022Q3,2022-09-30,33.026,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2022Q4,2022-12-31,30.541,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2023Q1,2023-03-31,29.229,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2023Q2,2023-06-30,29.505,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2023Q3,2023-09-30,28.4,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2023Q4,2023-12-31,27.779,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2024Q1,2024-03-31,27.71,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2024Q2,2024-06-30,29.16,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2022Q3,2022-09-30,33.233,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2022Q4,2022-12-31,30.679,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2023Q1,2023-03-31,29.091,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2023Q2,2023-06-30,29.643,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2023Q3,2023-09-30,28.884,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2023Q4,2023-12-31,27.848,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2024Q1,2024-03-31,27.641,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2024Q2,2024-06-30,28.953,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2024Q3,2024-09-30,29.298,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2024Q4,2024-12-31,28.4,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2024Q4,2024-12-31,28.608,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2025Q1,2025-03-31,27.158,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2025Q2,2025-06-30,27.848,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2025Q3,2025-09-30,29.091,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2025Q4,2025-12-31,30.679,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2026Q1,2026-03-31,34.545,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2026Q2,2026-06-30,36.892,actual,curve_approx,0.2761
-S&P 500,Materials,forward,2026Q3,2026-09-30,37.513,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2025Q2,2025-06-30,27.779,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2025Q3,2025-09-30,29.022,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2025Q4,2025-12-31,30.057,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2026Q1,2026-03-31,33.509,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2026Q2,2026-06-30,36.754,actual,curve_approx,0.2761
+S&P 500,Materials,forward,2026Q3,2026-09-30,37.444,actual,curve_approx,0.2761
 S&P 500,Materials,forward,2026Q4,2026-11-26,38.16,actual,printed,0.2761
 S&P 500,Real Estate,forward,2016Q3,2016-09-30,5.358,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2016Q4,2016-12-31,5.01,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2016Q4,2016-12-31,5.018,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2017Q1,2017-03-31,4.939,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2017Q2,2017-06-30,5.127,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2017Q3,2017-09-30,5.206,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2017Q2,2017-06-30,5.057,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2017Q3,2017-09-30,5.221,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2017Q4,2017-12-31,5.112,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2018Q1,2018-03-31,5.049,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2018Q2,2018-06-30,5.198,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2018Q2,2018-06-30,5.135,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2018Q3,2018-09-30,5.276,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2018Q4,2018-12-31,5.159,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2019Q1,2019-03-31,5.143,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2019Q2,2019-06-30,5.323,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2019Q3,2019-09-30,5.511,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2018Q4,2018-12-31,5.198,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2019Q1,2019-03-31,5.135,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2019Q2,2019-06-30,5.3,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2019Q3,2019-09-30,5.503,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2019Q4,2019-12-31,5.542,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2020Q1,2020-03-31,5.213,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2020Q2,2020-06-30,4.618,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2020Q3,2020-09-30,4.36,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2020Q1,2020-03-31,5.315,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2020Q2,2020-06-30,4.752,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2020Q3,2020-09-30,4.399,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2020Q4,2020-12-31,4.196,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2021Q1,2021-03-31,4.587,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2021Q2,2021-06-30,5.206,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2021Q3,2021-09-30,5.793,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2021Q4,2021-12-31,6.145,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2022Q1,2022-03-31,6.443,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2022Q2,2022-06-30,6.92,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2022Q3,2022-09-30,7.1,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2022Q4,2022-12-31,6.693,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2023Q1,2023-03-31,6.615,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2023Q2,2023-06-30,6.732,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2023Q3,2023-09-30,6.725,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2023Q4,2023-12-31,6.545,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2024Q1,2024-03-31,6.584,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2024Q2,2024-06-30,6.936,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2024Q3,2024-09-30,7.116,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2021Q1,2021-03-31,4.47,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2021Q2,2021-06-30,5.041,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2021Q3,2021-09-30,5.644,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2021Q4,2021-12-31,5.965,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2022Q1,2022-03-31,6.364,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2022Q2,2022-06-30,6.811,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2022Q3,2022-09-30,7.116,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2022Q4,2022-12-31,6.779,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2023Q1,2023-03-31,6.631,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2023Q2,2023-06-30,6.725,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2023Q3,2023-09-30,6.748,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2023Q4,2023-12-31,6.568,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2024Q1,2024-03-31,6.568,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2024Q2,2024-06-30,6.811,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2024Q3,2024-09-30,7.085,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2024Q4,2024-12-31,7.14,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2025Q1,2025-03-31,6.959,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2025Q2,2025-06-30,6.975,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2025Q3,2025-09-30,7.194,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2025Q4,2025-12-31,7.28,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2025Q1,2025-03-31,6.975,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2025Q2,2025-06-30,6.952,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2025Q3,2025-09-30,7.116,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2025Q4,2025-12-31,7.249,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2026Q1,2026-03-31,7.445,actual,curve_approx,0.0313
-S&P 500,Real Estate,forward,2026Q2,2026-06-30,7.672,actual,curve_approx,0.0313
+S&P 500,Real Estate,forward,2026Q2,2026-06-30,7.562,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2026Q3,2026-09-30,7.789,actual,curve_approx,0.0313
 S&P 500,Real Estate,forward,2026Q4,2026-11-26,7.86,actual,printed,0.0313
-S&P 500,Utilities,forward,1995Q1,1995-03-31,9.34,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,1995Q1,1995-03-31,9.392,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1995Q2,1995-06-30,9.444,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1995Q3,1995-09-30,9.548,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,1995Q4,1995-12-31,9.652,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,1995Q4,1995-12-31,9.704,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1996Q1,1996-03-31,9.808,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,1996Q2,1996-06-30,9.911,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,1996Q3,1996-09-30,10.015,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,1996Q2,1996-06-30,9.963,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,1996Q3,1996-09-30,10.067,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1996Q4,1996-12-31,10.327,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1997Q1,1997-03-31,10.171,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1997Q2,1997-06-30,10.171,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,1997Q3,1997-09-30,10.223,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,1997Q3,1997-09-30,10.275,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1997Q4,1997-12-31,10.275,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1998Q1,1998-03-31,10.067,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1998Q2,1998-06-30,10.015,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1998Q3,1998-09-30,10.067,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,1998Q4,1998-12-31,10.223,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,1999Q1,1999-03-31,10.327,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,1998Q4,1998-12-31,10.275,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,1999Q1,1999-03-31,10.379,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1999Q2,1999-06-30,10.535,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1999Q3,1999-09-30,10.638,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,1999Q4,1999-12-31,10.898,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2000Q1,2000-03-31,11.262,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2000Q1,2000-03-31,11.314,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2000Q2,2000-06-30,11.573,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2000Q3,2000-09-30,12.04,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2000Q4,2000-12-31,12.248,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2001Q1,2001-03-31,12.767,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2001Q2,2001-06-30,13.494,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2001Q2,2001-06-30,13.65,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2001Q3,2001-09-30,13.962,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2001Q4,2001-12-31,13.443,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2002Q1,2002-03-31,12.767,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2002Q2,2002-06-30,12.456,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2002Q3,2002-09-30,11.262,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2002Q4,2002-12-31,9.808,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2002Q3,2002-09-30,10.69,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2002Q4,2002-12-31,9.6,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2003Q1,2003-03-31,8.925,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2003Q2,2003-06-30,8.821,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2003Q3,2003-09-30,8.613,actual,curve_approx,0.2077
@@ -1388,7 +1388,7 @@ S&P 500,Utilities,forward,2010Q4,2010-12-31,12.716,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2011Q1,2011-03-31,12.612,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2011Q2,2011-06-30,12.56,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2011Q3,2011-09-30,12.664,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2011Q4,2011-12-31,12.508,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2011Q4,2011-12-31,12.56,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2012Q1,2012-03-31,12.352,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2012Q2,2012-06-30,12.404,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2012Q3,2012-09-30,12.352,actual,curve_approx,0.2077
@@ -1400,52 +1400,52 @@ S&P 500,Utilities,forward,2013Q4,2013-12-31,12.819,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2014Q1,2014-03-31,13.183,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2014Q2,2014-06-30,13.546,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2014Q3,2014-09-30,13.65,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2014Q4,2014-12-31,13.806,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2014Q4,2014-12-31,13.754,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2015Q1,2015-03-31,13.65,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2015Q2,2015-06-30,13.858,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2015Q3,2015-09-30,14.118,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2015Q3,2015-09-30,14.066,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2015Q4,2015-12-31,14.221,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2016Q1,2016-03-31,14.169,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2016Q2,2016-06-30,14.325,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2016Q3,2016-09-30,14.429,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2016Q4,2016-12-31,14.481,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2016Q4,2016-12-31,14.429,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2017Q1,2017-03-31,14.637,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2017Q2,2017-06-30,14.948,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2017Q3,2017-09-30,15.156,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2017Q2,2017-06-30,14.896,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2017Q3,2017-09-30,15.104,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2017Q4,2017-12-31,15.312,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2018Q1,2018-03-31,15.883,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2018Q1,2018-03-31,15.779,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2018Q2,2018-06-30,16.039,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2018Q3,2018-09-30,16.35,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2018Q4,2018-12-31,16.35,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2018Q3,2018-09-30,16.298,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2018Q4,2018-12-31,16.402,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2019Q1,2019-03-31,15.935,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2019Q2,2019-06-30,16.143,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2019Q3,2019-09-30,16.298,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2019Q2,2019-06-30,16.091,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2019Q3,2019-09-30,16.247,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2019Q4,2019-12-31,16.454,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2020Q1,2020-03-31,16.61,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2020Q2,2020-06-30,16.558,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2020Q3,2020-09-30,16.714,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2020Q4,2020-12-31,17.025,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2020Q2,2020-06-30,16.61,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2020Q3,2020-09-30,16.662,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2020Q4,2020-12-31,16.974,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2021Q1,2021-03-31,17.181,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2021Q2,2021-06-30,17.129,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2021Q3,2021-09-30,17.441,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2021Q3,2021-09-30,17.389,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2021Q4,2021-12-31,17.545,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2022Q1,2022-03-31,17.804,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2022Q2,2022-06-30,18.22,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2022Q3,2022-09-30,18.739,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2022Q1,2022-03-31,17.752,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2022Q2,2022-06-30,18.168,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2022Q3,2022-09-30,18.687,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2022Q4,2022-12-31,19.051,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2023Q1,2023-03-31,19.258,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2023Q1,2023-03-31,19.206,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2023Q2,2023-06-30,19.622,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2023Q3,2023-09-30,19.985,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2023Q4,2023-12-31,20.349,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2024Q1,2024-03-31,20.816,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2024Q2,2024-06-30,21.439,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2024Q3,2024-09-30,21.959,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2023Q3,2023-09-30,19.933,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2023Q4,2023-12-31,20.297,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2024Q1,2024-03-31,20.712,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2024Q2,2024-06-30,21.18,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2024Q3,2024-09-30,21.855,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2024Q4,2024-12-31,22.374,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2025Q1,2025-03-31,22.737,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2025Q2,2025-06-30,23.153,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2025Q3,2025-09-30,23.724,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2025Q4,2025-12-31,24.451,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2026Q1,2026-03-31,25.022,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2026Q2,2026-06-30,25.645,actual,curve_approx,0.2077
-S&P 500,Utilities,forward,2026Q3,2026-09-30,26.113,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2025Q2,2025-06-30,23.101,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2025Q3,2025-09-30,23.568,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2025Q4,2025-12-31,24.191,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2026Q1,2026-03-31,24.97,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2026Q2,2026-06-30,25.49,actual,curve_approx,0.2077
+S&P 500,Utilities,forward,2026Q3,2026-09-30,26.009,actual,curve_approx,0.2077
 S&P 500,Utilities,forward,2026Q4,2026-11-26,26.25,actual,printed,0.2077

@@ -31,7 +31,21 @@
     "n_values": 1450,
     "n_printed": 12,
     "real_estate_start": "2016Q3",
-    "note": "12-month forward consensus operating EPS (time-weighted average of current & next year estimates), digitized from Fig 19 (1995-present, R^2 > 0.999) with auto-synced printed latest values."
+    "yoy_12m_exact": {
+      "ALL (index)": 42.2,
+      "Communication Services": 23.6,
+      "Consumer Discretionary": 18.3,
+      "Consumer Staples": 5.2,
+      "Energy": 89.5,
+      "Financials": 16.9,
+      "Health Care": 13.7,
+      "Industrials": 17.8,
+      "Information Technology": 90.6,
+      "Materials": 29.0,
+      "Real Estate": 8.8,
+      "Utilities": 9.2
+    },
+    "note": "12-month forward consensus operating EPS (time-weighted average of current & next year estimates), digitized from Fig 19 (1995-2026, R^2 > 0.999) with exact printed latest values."
   },
   "note": "Operating EPS (2010Q1..2026Q3) & 12M Forward EPS (1995Q1..2026Q4). Sector EPS is per sector-index unit; levels are NOT additive across sectors. Real Estate starts 2016Q3."
 }
