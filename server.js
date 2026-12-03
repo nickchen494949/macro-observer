@@ -71,6 +71,7 @@ const FRED_SERIES_IDS = [
   'MARTSMPCSM44X72USS', // Retail Sales Control Group
   'INDPRO',       // Industrial Production Index
   'NEWORDER',     // Core Capital Goods Orders (nondefense, ex-aircraft)
+  'PERMIT',       // US Building Permits (SAAR, thousands — leading housing cycle indicator)
   'GDPNOW',       // Atlanta Fed GDPNow
   // Economy / Macro — labour
   'PAYEMS',       // Nonfarm Payrolls (level, compute MoM Δ)
@@ -170,6 +171,7 @@ const ECONOMY_ROWS = [
   { id:'retail_sales_control_mom', label:'Retail Sales Control (MoM)', series:'MARTSMPCSM44X72USS', unit:'%', absoluteChanges:true },
   { id:'industrial_production_yoy', label:'Industrial Production (YoY)', series:'INDPRO',          unit:'%',   transform:'yoy',     absoluteChanges:true },
   { id:'core_capex_orders_yoy_nsa', label:'Core Capex Orders (YoY, NSA)', series:'NEWORDER',          unit:'%',   transform:'yoy',     absoluteChanges:true },
+  { id:'building_permits', label:'Building Permits 营建许可 (SAAR)', series:'PERMIT',            unit:'k',   absoluteChanges:true },
   { id:'atlanta_fed_gdpnow', label:'Atlanta Fed GDPNow 亚特兰大联储',                  series:'GDPNOW',              unit:'%',   absoluteChanges:true },
   // ── Labour ────────────────────────────────────────────
   { id:'nfp_mom', label:'Nonfarm Payrolls (MoM Δ)', series:'PAYEMS',             unit:'k',   transform:'mom_abs', absoluteChanges:true },
@@ -3403,6 +3405,11 @@ function generateCycleAnalysis(macroState, macroTransmission, rates) {
   const mgtDeliq     = gV(macroTransmission, 'Mortgage Delinquency Rate');
 
   const gdpnow       = gV(macroState, 'Atlanta Fed GDPNow \u4e9a\u7279\u5170\u5927\u8054\u50a8');
+  const permits      = gV(macroState, 'Building Permits 营建许可 (SAAR)');
+  const permitsChg1Y = gC(macroState, 'Building Permits 营建许可 (SAAR)', '1y');
+  const permitYoY    = (permits != null && permitsChg1Y != null && (permits - permitsChg1Y) > 0)
+    ? +((permitsChg1Y / (permits - permitsChg1Y)) * 100).toFixed(1)
+    : null;
   const ip           = gV(macroState, 'Industrial Production (YoY)');
   const ipChg3M      = gC(macroState, 'Industrial Production (YoY)', '3m');
   const rPce         = gV(macroState, 'Real PCE (MoM)');
@@ -3518,6 +3525,7 @@ function generateCycleAnalysis(macroState, macroTransmission, rates) {
   const econEv = [];
   let econWeak=0, econStrong=0;
   if (gdpnow!=null) { if(gdpnow>2.5)econStrong++;else if(gdpnow<0.5)econWeak++; econEv.push(`GDPNow ${fmt1(gdpnow)}%`); }
+  if (permits!=null){ if(permitYoY!=null&&permitYoY>=5)econStrong++;else if(permitYoY!=null&&permitYoY<=-5)econWeak++; econEv.push(`营建许可 ${Math.round(permits).toLocaleString()}k${permitYoY!=null?` (YoY ${permitYoY>=0?'+':''}${fmt1(permitYoY)}%)`:''}`); }
   if (nfp!=null)    { if(nfp>150)econStrong++;else if(nfp<75)econWeak++; econEv.push(`NFP ${fmtK(nfp)} MoM`); }
   if (ip!=null)     { if(ip>2)econStrong++;else if(ip<-0.5)econWeak++; econEv.push(`IP ${fmt1(ip)}% YoY`); }
   if (rPce!=null)   { if(rPce>0.3)econStrong++;else if(rPce<0)econWeak++; econEv.push(`Real PCE ${fmt2(rPce)}% MoM`); }
