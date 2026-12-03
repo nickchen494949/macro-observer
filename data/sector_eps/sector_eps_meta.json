@@ -1,11 +1,16 @@
 {
   "source": "Yardeni Research / LSEG I/B/E/S — S&P 500 sectors quarterly operating EPS (Figure 11)",
   "source_url": "https://yardeni.com/charts/us-stock-market/stock-market-fundamentals/sp-500-quarterly-metrics",
+  "chart_url": "https://product.datastream.com/dscharting/gateway.aspx?guid=a5e52a8a-c58e-4673-accd-3c2b41bcb43c&action=REFRESH",
   "provider": "yardeni",
-  "file_as_of": "2026-11-30",
+  "auto_synced": true,
+  "synced_at": "2026-12-03T03:59:48Z",
+  "chart_sha256": "5572ee1c493a",
+  "file_as_of": "2026-12-03",
   "header_actuals_through": "2026-09-30",
   "last_actual_quarter": {
     "operating": "2026Q3",
+    "forward": "2026Q4",
     "as_reported": null
   },
   "first_estimate_quarter": {
@@ -13,8 +18,20 @@
     "as_reported": null
   },
   "first_quarter": "2010Q1",
-  "n_values": 711,
-  "n_printed": 22,
-  "n_curve_approx": 689,
-  "note": "Operating EPS only. 689 of 711 values are read off a chart curve (approximate); 22 recent values are printed directly on the chart. Sector EPS is per sector-index unit; levels are NOT additive across sectors. Real Estate starts 2016Q3."
+  "n_values": 778,
+  "n_printed": 23,
+  "n_curve_approx": 755,
+  "forward_1995": {
+    "source": "Yardeni Research / LSEG Datastream — S&P 500 Sectors Forward Earnings* (Figure 19)",
+    "chart_url": "https://product.datastream.com/dscharting/gateway.aspx?guid=4dbaf076-264a-42b6-939a-b314f09985e5&action=REFRESH",
+    "first_quarter": "1995Q1",
+    "last_quarter": "2026Q4",
+    "as_of_date": "2026-11-26",
+    "chart_sha256": "845b4d77a075",
+    "n_values": 1450,
+    "n_printed": 12,
+    "real_estate_start": "2016Q3",
+    "note": "12-month forward consensus operating EPS (time-weighted average of current & next year estimates), digitized from Fig 19 (1995-present, R^2 > 0.999) with auto-synced printed latest values."
+  },
+  "note": "Operating EPS (2010Q1..2026Q3) & 12M Forward EPS (1995Q1..2026Q4). Sector EPS is per sector-index unit; levels are NOT additive across sectors. Real Estate starts 2016Q3."
 }

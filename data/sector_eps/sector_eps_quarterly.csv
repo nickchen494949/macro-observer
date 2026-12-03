@@ -1,4 +1,71 @@
 index,sector,basis,period,period_end,eps,status,method,sens_2px
+S&P 500,ALL (index),operating,2010Q1,2010-03-31,19.784,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2010Q2,2010-06-30,21.437,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2010Q3,2010-09-30,21.437,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2010Q4,2010-12-31,22.678,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2011Q1,2011-03-31,23.091,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2011Q2,2011-06-30,24.332,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2011Q3,2011-09-30,25.159,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2011Q4,2011-12-31,24.332,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2012Q1,2012-03-31,25.159,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2012Q2,2012-06-30,25.572,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2012Q3,2012-09-30,25.986,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2012Q4,2012-12-31,26.192,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2013Q1,2013-03-31,26.399,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2013Q2,2013-06-30,27.226,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2013Q3,2013-09-30,27.639,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2013Q4,2013-12-31,28.466,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2014Q1,2014-03-31,28.260,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2014Q2,2014-06-30,30.120,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2014Q3,2014-09-30,30.120,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2014Q4,2014-12-31,29.707,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2015Q1,2015-03-31,28.673,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2015Q2,2015-06-30,29.707,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2015Q3,2015-09-30,29.293,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2015Q4,2015-12-31,29.087,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2016Q1,2016-03-31,27.019,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2016Q2,2016-06-30,29.500,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2016Q3,2016-09-30,30.947,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2016Q4,2016-12-31,30.947,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2017Q1,2017-03-31,30.947,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2017Q2,2017-06-30,32.187,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2017Q3,2017-09-30,33.635,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2017Q4,2017-12-31,36.322,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2018Q1,2018-03-31,38.183,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2018Q2,2018-06-30,40.870,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2018Q3,2018-09-30,42.111,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2018Q4,2018-12-31,40.457,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2019Q1,2019-03-31,38.803,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2019Q2,2019-06-30,40.870,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2019Q3,2019-09-30,41.697,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2019Q4,2019-12-31,40.663,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2020Q1,2020-03-31,32.187,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2020Q2,2020-06-30,29.293,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2020Q3,2020-09-30,38.803,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2020Q4,2020-12-31,42.731,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2021Q1,2021-03-31,48.726,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2021Q2,2021-06-30,52.034,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2021Q3,2021-09-30,53.274,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2021Q4,2021-12-31,53.687,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2022Q1,2022-03-31,54.721,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2022Q2,2022-06-30,56.995,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2022Q3,2022-09-30,55.135,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2022Q4,2022-12-31,52.447,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2023Q1,2023-03-31,52.654,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2023Q2,2023-06-30,54.101,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2023Q3,2023-09-30,57.822,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2023Q4,2023-12-31,56.995,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2024Q1,2024-03-31,56.788,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2024Q2,2024-06-30,60.096,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2024Q3,2024-09-30,62.784,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2024Q4,2024-12-31,64.231,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2025Q1,2025-03-31,62.990,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2025Q2,2025-06-30,66.712,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2025Q3,2025-09-30,72.293,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2025Q4,2025-12-31,72.707,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2026Q1,2026-03-31,76.841,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2026Q2,2026-06-30,97.721,actual,curve_approx,0.8269
+S&P 500,ALL (index),operating,2026Q3,2026-09-30,92.93,actual,printed,0.8269
 S&P 500,Communication Services,operating,2010Q1,2010-03-31,1.792,actual,curve_approx,0.0862
 S&P 500,Communication Services,operating,2010Q2,2010-06-30,1.96,actual,curve_approx,0.0862
 S&P 500,Communication Services,operating,2010Q3,2010-09-30,1.679,actual,curve_approx,0.0862
@@ -199,7 +266,7 @@ S&P 500,Consumer Staples,operating,2025Q3,2025-09-30,10.313,actual,curve_approx,
 S&P 500,Consumer Staples,operating,2025Q4,2025-12-31,9.91,actual,curve_approx,0.0504
 S&P 500,Consumer Staples,operating,2026Q1,2026-03-31,9.507,actual,curve_approx,0.0504
 S&P 500,Consumer Staples,operating,2026Q2,2026-06-30,10.99,actual,printed,0.0504
-S&P 500,Consumer Staples,operating,2026Q3,2026-09-30,11.0,actual,printed,0.0504
+S&P 500,Consumer Staples,operating,2026Q3,2026-09-30,11.00,actual,printed,0.0504
 S&P 500,Energy,operating,2010Q1,2010-03-31,8.194,actual,curve_approx,0.2158
 S&P 500,Energy,operating,2010Q2,2010-06-30,9.555,actual,curve_approx,0.2158
 S&P 500,Energy,operating,2010Q3,2010-09-30,8.324,actual,curve_approx,0.2158
@@ -642,7 +709,7 @@ S&P 500,Real Estate,operating,2025Q3,2025-09-30,3.19,actual,curve_approx,0.0115
 S&P 500,Real Estate,operating,2025Q4,2025-12-31,3.419,actual,curve_approx,0.0115
 S&P 500,Real Estate,operating,2026Q1,2026-03-31,3.368,actual,curve_approx,0.0115
 S&P 500,Real Estate,operating,2026Q2,2026-06-30,3.52,actual,printed,0.0115
-S&P 500,Real Estate,operating,2026Q3,2026-09-30,3.5,actual,printed,0.0115
+S&P 500,Real Estate,operating,2026Q3,2026-09-30,3.50,actual,printed,0.0115
 S&P 500,Utilities,operating,2010Q1,2010-03-31,3.301,actual,curve_approx,0.036
 S&P 500,Utilities,operating,2010Q2,2010-06-30,2.843,actual,curve_approx,0.036
 S&P 500,Utilities,operating,2010Q3,2010-09-30,4.261,actual,curve_approx,0.036

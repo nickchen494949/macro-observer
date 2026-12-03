@@ -34,10 +34,16 @@ FIG11_URL = (
     "https://product.datastream.com/dscharting/gateway.aspx"
     "?guid=a5e52a8a-c58e-4673-accd-3c2b41bcb43c&action=REFRESH"
 )
+FIG19_URL = (
+    "https://product.datastream.com/dscharting/gateway.aspx"
+    "?guid=4dbaf076-264a-42b6-939a-b314f09985e5&action=REFRESH"
+)
+FWD_CSV_PATH = OUT_DIR / "sector_eps_forward_1995.csv"
 YARDENI_PAGE_URL = "https://yardeni.com/charts/us-stock-market/stock-market-fundamentals/sp-500-quarterly-metrics"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 TARGET_SECTORS = [
+    "ALL (index)",
     "Communication Services",
     "Consumer Discretionary",
     "Consumer Staples",
@@ -110,10 +116,82 @@ def run_vision_ocr(png_path: Path):
 def match_sector_label(raw_text: str):
     cleaned = re.sub(r"^[\s•\-–—·*]+", "", raw_text or "").strip()
     low = cleaned.lower()
+    if low in ("s&p 500", "s&p 500 index") or low.startswith("s&p 500 forward"):
+        return "ALL (index)"
     for sec in TARGET_SECTORS:
-        if low == sec.lower() or low.endswith(sec.lower()):
+        if sec == "ALL (index)":
+            continue
+        if low == sec.lower() or low.endswith(sec.lower()) or low.startswith(sec.lower() + " forward"):
             return sec
     return None
+
+
+def sync_fig19_forward_latest():
+    """Incrementally upsert the latest 12 printed Forward Operating EPS values from Yardeni Fig 19."""
+    if not FWD_CSV_PATH.exists():
+        return None
+    req = urllib.request.Request(FIG19_URL, headers={"User-Agent": UA, "Referer": "https://yardeni.com/"})
+    raw = urllib.request.urlopen(req, timeout=30).read()
+    if not raw.startswith(b"\x89PNG") or len(raw) < 80000:
+        return None
+    sha = hashlib.sha256(raw).hexdigest()[:12]
+    png_path = SRC_DIR / "yardeni_fig19_latest.png"
+    png_path.write_bytes(raw)
+    items = run_vision_ocr(png_path)
+
+    val_re = re.compile(r"\(([A-Z][a-z]{2}\s+\d{1,2})\s*=\s*([-+]?\d+(?:\.\d+)?)\)")
+    parsed = {}
+    latest_md = None
+    for it in items:
+        t = (it.get("text") or "").strip()
+        m = val_re.search(t)
+        if not m:
+            continue
+        sec = match_sector_label(t.split("(")[0].strip())
+        if sec:
+            latest_md = m.group(1)
+            parsed[sec] = round(float(m.group(2)), 4)
+    if len(parsed) < 12 or not latest_md:
+        return None
+
+    today = date.today()
+    dt_latest = datetime.strptime(f"{latest_md} {today.year}", "%b %d %Y").date()
+    if dt_latest > today:
+        dt_latest = dt_latest.replace(year=today.year - 1)
+    q_num = (dt_latest.month - 1) // 3 + 1
+    new_period = f"{dt_latest.year}Q{q_num}"
+
+    cols = ["index", "sector", "basis", "period", "period_end", "eps", "status", "method", "sens_2px"]
+    rows_by_key = {}
+    sens_by_sec = {}
+    with open(FWD_CSV_PATH, "r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            rows_by_key[(r["sector"], r["period"])] = r
+            if r.get("sens_2px"):
+                sens_by_sec[r["sector"]] = r["sens_2px"]
+    for sec in TARGET_SECTORS:
+        rows_by_key[(sec, new_period)] = {
+            "index": "S&P 500", "sector": sec, "basis": "forward", "period": new_period,
+            "period_end": dt_latest.isoformat(), "eps": f"{parsed[sec]:.2f}", "status": "actual",
+            "method": "printed", "sens_2px": sens_by_sec.get(sec, ""),
+        }
+    all_rows = sorted(rows_by_key.values(), key=lambda x: (x["sector"], x["period"]))
+    with open(FWD_CSV_PATH, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        w.writerows(all_rows)
+    return {
+        "source": "Yardeni Research / LSEG Datastream — S&P 500 Sectors Forward Earnings* (Figure 19)",
+        "chart_url": FIG19_URL,
+        "first_quarter": min(r["period"] for r in all_rows),
+        "last_quarter": max(r["period"] for r in all_rows),
+        "as_of_date": dt_latest.isoformat(),
+        "chart_sha256": sha,
+        "n_values": len(all_rows),
+        "n_printed": sum(1 for r in all_rows if r.get("method") == "printed"),
+        "real_estate_start": "2016Q3",
+        "note": "12-month forward consensus operating EPS (time-weighted average of current & next year estimates), digitized from Fig 19 (1995-present, R^2 > 0.999) with auto-synced printed latest values.",
+    }
 
 
 def parse_fig11_ocr(items):
@@ -168,7 +246,7 @@ def main():
 
     missing = [s for s in TARGET_SECTORS if s not in parsed]
     if missing:
-        raise RuntimeError(f"Incomplete OCR ({len(parsed)}/11); missing: {missing}")
+        raise RuntimeError(f"Incomplete OCR ({len(parsed)}/12); missing: {missing}")
 
     low_conf = [s for s, v in parsed.items() if v["conf"] < 0.85]
     if low_conf:
@@ -229,6 +307,15 @@ def main():
     n_printed = sum(1 for r in all_rows if r.get("method") == "printed")
     today_str = date.today().isoformat()
 
+    prev_meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
+    fwd_meta = None
+    try:
+        fwd_meta = sync_fig19_forward_latest()
+    except Exception:
+        fwd_meta = None
+    if fwd_meta is None:
+        fwd_meta = prev_meta.get("forward_1995")
+
     meta = {
         "source": "Yardeni Research / LSEG I/B/E/S — S&P 500 sectors quarterly operating EPS (Figure 11)",
         "source_url": YARDENI_PAGE_URL,
@@ -239,15 +326,19 @@ def main():
         "chart_sha256": img_sha,
         "file_as_of": today_str,
         "header_actuals_through": quarter_end(last_q),
-        "last_actual_quarter": {"operating": last_q, "as_reported": None},
+        "last_actual_quarter": {
+            "operating": last_q,
+            "forward": fwd_meta["last_quarter"] if fwd_meta else None,
+            "as_reported": None,
+        },
         "first_estimate_quarter": {"operating": None, "as_reported": None},
         "first_quarter": first_q,
         "n_values": len(all_rows),
         "n_printed": n_printed,
         "n_curve_approx": len(all_rows) - n_printed,
+        "forward_1995": fwd_meta,
         "note": (
-            f"Operating EPS only. {len(all_rows) - n_printed} of {len(all_rows)} values are read off a chart curve "
-            f"(approximate); {n_printed} recent values are printed directly on the chart (auto-synced via LSEG Datastream Fig 11). "
+            f"Operating EPS (2010Q1..{last_q}) & 12M Forward EPS (1995Q1..{fwd_meta['last_quarter'] if fwd_meta else 'present'}). "
             f"Sector EPS is per sector-index unit; levels are NOT additive across sectors. Real Estate starts 2016Q3."
         ),
     }

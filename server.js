@@ -75,7 +75,8 @@ const FRED_SERIES_IDS = [
   'GDPNOW',       // Atlanta Fed GDPNow
   // Economy / Macro — labour
   'PAYEMS',       // Nonfarm Payrolls (level, compute MoM Δ)
-  'UNRATE',       // Unemployment Rate
+  'UNRATE',       // Unemployment Rate (U-3)
+  'U6RATE',       // Broad Unemployment Rate (U-6: incl. part-time for economic reasons & marginally attached)
   'ICSA',         // Initial Jobless Claims (weekly)
   'CCSA',         // Continuing Claims (weekly)
   'AWHMAN',       // Average Weekly Hours (manufacturing)
@@ -179,6 +180,8 @@ const ECONOMY_ROWS = [
   { id:'real_income_yoy', label:'Agg Weekly Payrolls 实际总周薪 (YoY)', computed:'real_yoy', a:'CES0500000017', b:'PCEPI', unit:'%', absoluteChanges:true },
   { id:'agg_weekly_hours_yoy', label:'Agg Weekly Hours 总工时 (YoY)', series:'AWHAE',            unit:'%',  transform:'yoy',     absoluteChanges:true },
   { id:'unemployment', label:'Unemployment 失业率',     series:'UNRATE',              unit:'%',   absoluteChanges:true },
+  { id:'u6_unemployment', label:'U-6 广义失业率 (含被迫兼职)', series:'U6RATE',       unit:'%',   absoluteChanges:true },
+  { id:'u6_u3_spread', label:'(U6−U3) 隐性降级利差',      computed:'spread_pp', a:'U6RATE', b:'UNRATE', unit:'pp', absoluteChanges:true },
   { id:'initial_claims', label:'Initial Claims',          series:'ICSA',                unit:'k',   transform:'÷1000',   absoluteChanges:true },
   { id:'continuing_claims', label:'Continuing Claims',       series:'CCSA',                unit:'k',   transform:'÷1000',   absoluteChanges:true },
   { id:'mfg_pns_avg_weekly_hrs', label:'Mfg P&NS Avg Weekly Hrs', series:'AWHMAN',              unit:'hrs', absoluteChanges:true },
@@ -2147,23 +2150,25 @@ function buildDashboard() {
     let vals = [];
     if (r.valuation) {
       vals = store.valuation[r.valuation];
-    } else if (r.computed === 'real_yoy' || r.computed === 'ratio') {
+    } else if (r.computed === 'real_yoy' || r.computed === 'ratio' || r.computed === 'spread_pp') {
       const dataA = store.fred[r.a];
       const dataB = store.fred[r.b];
       if (dataA && dataB) {
         const mapB = new Map(dataB.map(([d, v]) => [d, v]));
         for (const [date, valA] of dataA) {
-          const valB = mapB.get(date) || getClosestPrior(dataB, date);
+          const valB = mapB.get(date) ?? getClosestPrior(dataB, date);
           if (valB != null) {
             if (r.computed === 'ratio') vals.push([date, (valA / valB) * 100]);
             else if (r.computed === 'real_yoy') vals.push([date, valA / valB]);
+            else if (r.computed === 'spread_pp') vals.push([date, +(valA - valB).toFixed(2)]);
           }
         }
       }
     } else {
       vals = store.fred[r.series];
     }
-    const econChartKey = r.valuation ? ('val:' + r.valuation) : r.series;
+    const econChartKey = r.valuation ? ('val:' + r.valuation)
+      : (r.computed === 'spread_pp' ? `spread:${r.a}:${r.b}` : r.series);
     if (!vals || vals.length === 0) return { id: r.id, label: r.label, unit: r.unit, chartKey: econChartKey, current:null, zscore:null, zscoreAll:null, changes:{} };
 
     if (r.transform === 'yoy' || r.computed === 'real_yoy') {
@@ -3875,6 +3880,24 @@ const server = http.createServer(async (req, res) => {
       data = computeVixRatioSeries();
     } else if (key === 'fed_terminal') {
       data = computeFedTerminalSeries();
+    } else if (key.startsWith('seceps:')) {
+      const parts = key.split(':');
+      const basis = parts[1];
+      const sector = parts.slice(2).join(':');
+      const fn = basis === 'forward' ? 'sector_eps_forward_1995.csv' : 'sector_eps_quarterly.csv';
+      const fp = path.join(DATA_DIR, 'sector_eps', fn);
+      if (fs.existsSync(fp)) {
+        const lines = fs.readFileSync(fp, 'utf8').trim().split(/\r?\n/);
+        const head = lines.shift().split(',');
+        const ix = Object.fromEntries(head.map((h, i) => [h, i]));
+        data = [];
+        for (const ln of lines) {
+          const c = ln.split(',');
+          if (c[ix.index] === 'S&P 500' && c[ix.sector] === sector && c[ix.basis] === basis) {
+            data.push([c[ix.period_end], Number(c[ix.eps])]);
+          }
+        }
+      }
     } else if (key.startsWith('spread:')) {
       const [, a, b] = key.split(':');
       data = computeSpread(a, b, key.includes('_pct') ? 100 : 1);
@@ -5071,19 +5094,32 @@ const server = http.createServer(async (req, res) => {
       hotspots,
     }));
   } else if (p === '/api/sector-eps') {
-    // S&P 500 sector EPS (quarterly), parsed from S&P DJI's official workbook by scripts/sector_eps/build_sector_eps.py
+    // S&P 500 sector EPS: Yardeni / LSEG I/B/E/S quarterly operating EPS (2010Q1+) & 12M forward EPS (1995Q1+)
     try {
       const dir = path.join(DATA_DIR, 'sector_eps');
-      const lines = fs.readFileSync(path.join(dir, 'sector_eps_quarterly.csv'), 'utf8').trim().split(/\r?\n/);
-      const head = lines.shift().split(',');
-      const ix = Object.fromEntries(head.map((h, i) => [h, i]));
       const bySector = {};
-      for (const ln of lines) {
-        const c = ln.split(',');
-        if (c[ix.index] !== 'S&P 500') continue;
-        const s = (bySector[c[ix.sector]] ||= { sector: c[ix.sector], operating: { actual: [], estimate: [] }, as_reported: { actual: [], estimate: [] } });
-        s[c[ix.basis]][c[ix.status]].push([c[ix.period], Number(c[ix.eps])]);
-      }
+      const loadCsv = (filename) => {
+        const fp = path.join(dir, filename);
+        if (!fs.existsSync(fp)) return;
+        const lines = fs.readFileSync(fp, 'utf8').trim().split(/\r?\n/);
+        const head = lines.shift().split(',');
+        const ix = Object.fromEntries(head.map((h, i) => [h, i]));
+        for (const ln of lines) {
+          const c = ln.split(',');
+          if (c[ix.index] !== 'S&P 500') continue;
+          const s = (bySector[c[ix.sector]] ||= {
+            sector: c[ix.sector],
+            operating: { actual: [], estimate: [] },
+            forward: { actual: [], estimate: [] },
+            as_reported: { actual: [], estimate: [] },
+          });
+          if (s[c[ix.basis]] && s[c[ix.basis]][c[ix.status]]) {
+            s[c[ix.basis]][c[ix.status]].push([c[ix.period], Number(c[ix.eps])]);
+          }
+        }
+      };
+      loadCsv('sector_eps_quarterly.csv');
+      loadCsv('sector_eps_forward_1995.csv');
       const meta = JSON.parse(fs.readFileSync(path.join(dir, 'sector_eps_meta.json'), 'utf8'));
       const order = ['ALL (index)', 'Information Technology', 'Communication Services', 'Consumer Discretionary', 'Consumer Staples',
         'Health Care', 'Financials', 'Industrials', 'Energy', 'Materials', 'Utilities', 'Real Estate'];
