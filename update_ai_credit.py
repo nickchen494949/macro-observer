@@ -74,6 +74,7 @@ AI_BONDS = [
     {
         "key": "BROADCOM", "name": "Broadcom 5.00% 2030",
         "isin": "US11135FBD24", "tk": "1,56073569,1330,333",
+        "hist_tk": "1,56073569,13,333",
         "slug": "broadcom_incdl-notes_202020-30-Bond-2030-us11135fbd24",
         "coupon": 5.000, "maturity": "2030-04-15", "tier": "ig_core",
     },
@@ -144,6 +145,25 @@ CDS_ENTITIES = {
 }
 
 AI_CORE_IG_KEYS = ["ORACLE", "BROADCOM", "NVIDIA", "META", "AMAZON", "ALPHABET", "MICROSOFT"]
+
+# Verified Investing.com (LSEG/Refinitiv *5YUSAX) historical 5Y USD CDS backfill (pre-DTCC 2015..2024+)
+# Overlap-validated against official DTCC SEC SBSDR tape (never overwrites DTCC executed trade prints):
+#   MICROSOFT (1253308): 109d overlap, med(DTCC-Inv)=-0.15bp, P50|diff|=1.28bp (also heals 2024-12..2025-10 AAA sparse DTCC gap)
+#   AMD       (1253243): 176d overlap, med(DTCC-Inv)=-1.45bp, P50|diff|=4.54bp
+#   INTEL     (1253316): 135d 2025-26 overlap, med(DTCC-Inv)=-0.01..-0.34bp, P50|diff|=1.84bp
+INVESTING_CDS_BACKFILL = {
+    "MICROSOFT": {"pairId": 1253308, "ticker": "MSFT5YUSAX", "fill_until": "2025-10-05"},
+    "AMD":       {"pairId": 1253243, "ticker": "AMD5YUSAX",  "fill_until": "2024-09-12"},
+    "INTEL":     {"pairId": 1253316, "ticker": "INTC5YUSAX", "fill_until": "2024-09-17"},
+}
+
+# Confirmed late-2024/Jan-2025 unsigned UFRO sign-flip glitches on INTEL (Spread-Leg 1 == "" trades
+# whose sign mirrored ~61..88bp -> ~131..154bp before 2015-2024 CDS history existed as anchor)
+INTEL_UFRO_MIRROR_DATES = {
+    "2024-09-18", "2024-09-25", "2024-11-05",
+    "2024-12-20", "2024-12-24", "2024-12-26",
+    "2025-01-03", "2025-01-17",
+}
 
 
 def load_doc(file_id):
@@ -336,44 +356,76 @@ def update_ai_bonds(curves):
                 arr = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
 
             added = 0
-            for item in arr:
-                dt_raw = item.get("Date")
-                cl = item.get("Close")
-                if not dt_raw or cl is None:
-                    continue
-                dt_s = str(dt_raw)[:10]
-                try:
-                    settle = datetime.strptime(dt_s, "%Y-%m-%d").date()
-                    px = float(cl)
-                except Exception:
-                    continue
-                if settle > today:
-                    continue
-                ytm = bond_ytm_semiannual(px, cfg["coupon"], settle, mat_dt)
-                if ytm is None or ytm < 0.0 or ytm > 80.0:
-                    continue
-                if dt_s not in ytm_map:
-                    added += 1
-                ytm_map[dt_s] = ytm
+            def _ingest_bond_rows(rows, only_before=None):
+                nonlocal added
+                for item in rows:
+                    dt_raw = item.get("Date")
+                    cl = item.get("Close")
+                    if not dt_raw or cl is None:
+                        continue
+                    dt_s = str(dt_raw)[:10]
+                    if only_before is not None and (dt_s >= only_before or dt_s in ytm_map):
+                        continue
+                    try:
+                        settle = datetime.strptime(dt_s, "%Y-%m-%d").date()
+                        px = float(cl)
+                    except Exception:
+                        continue
+                    if settle > today:
+                        continue
+                    ytm = bond_ytm_semiannual(px, cfg["coupon"], settle, mat_dt)
+                    if ytm is None or ytm < 0.0 or ytm > 80.0:
+                        continue
+                    if dt_s not in ytm_map:
+                        added += 1
+                    ytm_map[dt_s] = ytm
 
-                rem_yr = (mat_dt - settle).days / 365.25
-                ust = interp_treasury(curves, dt_s, rem_yr)
-                if ust is not None:
-                    # Credit spread in bp
-                    spr_bp = (ytm - ust) * 100.0
-                    # Sanity floor: corporate bond yields occasionally trade slightly tight vs interpolated CMT
-                    if -50.0 <= spr_bp <= 8000.0:
-                        spr_map[dt_s] = spr_bp
+                    rem_yr = (mat_dt - settle).days / 365.25
+                    ust = interp_treasury(curves, dt_s, rem_yr)
+                    if ust is not None:
+                        # Credit spread in bp
+                        spr_bp = (ytm - ust) * 100.0
+                        # Sanity floor: corporate bond yields occasionally trade slightly tight vs interpolated CMT
+                        if -50.0 <= spr_bp <= 8000.0:
+                            spr_map[dt_s] = spr_bp
+
+            _ingest_bond_rows(arr)
+
+            # Optional secondary Markets Insider exchange backfill strictly prior to primary exchange start
+            hist_tk = cfg.get("hist_tk")
+            if hist_tk and (not ytm_map or min(ytm_map.keys()) > "2021-01-01"):
+                primary_first = min(ytm_map.keys()) if ytm_map else "9999-12-31"
+                hist_url = (
+                    f"https://markets.businessinsider.com/Ajax/Chart_GetChartData"
+                    f"?instrumentType=Bond&tkData={hist_tk}&from=20160101&to={to_str}"
+                )
+                try:
+                    if session is not None:
+                        rh = session.get(hist_url, headers={"Referer": ref}, timeout=20)
+                        h_arr = rh.json() if rh.status_code == 200 else []
+                    else:
+                        req_h = urllib.request.Request(hist_url, headers={"User-Agent": "Mozilla/5.0", "Referer": ref})
+                        h_arr = json.loads(urllib.request.urlopen(req_h, timeout=20).read().decode("utf-8"))
+                    _ingest_bond_rows(h_arr, only_before=primary_first)
+                except Exception:
+                    pass
 
             if ytm_map:
+                src_desc = (
+                    "Markets Insider (ex=1330 primary + ex=13 pre-2024 backfill -> US semi-annual YTM)"
+                    if hist_tk
+                    else "Markets Insider (daily clean price -> US semi-annual YTM)"
+                )
                 meta = {
-                    "source": "Markets Insider (daily clean price -> US semi-annual YTM)",
+                    "source": src_desc,
                     "bondName": cfg["name"],
                     "isin": cfg["isin"],
                     "coupon": cfg["coupon"],
                     "maturity": cfg["maturity"],
                     "tkData": cfg["tk"],
                 }
+                if hist_tk:
+                    meta["histTkData"] = hist_tk
                 y_vals = save_series(ytm_id, ytm_map, {**meta, "unit": "%"})
                 s_vals = save_series(spr_id, spr_map, {**meta, "unit": "bp", "benchmark": "FRED Interpolated US Treasury"})
                 spread_maps[key] = spr_map
@@ -683,8 +735,55 @@ def resolve_ufro_to_spread(ufro_tuple, anchor_bp):
     return None
 
 
+def fetch_investing_cds_history(pair_id, start_date="2015-01-01", end_date="2025-10-10"):
+    """Fetch verified historical 5Y USD corporate CDS (bp) from Investing.com (LSEG/Refinitiv *5YUSAX)."""
+    url = (
+        f"https://api.investing.com/api/financialdata/historical/{pair_id}"
+        f"?start-date={start_date}&end-date={end_date}&time-frame=Daily&add-missing-rows=false"
+    )
+    headers = {
+        "domain-id": "www",
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://www.investing.com/",
+        "Origin": "https://www.investing.com",
+    }
+    try:
+        if cf_requests is not None:
+            r = cf_requests.get(url, headers=headers, impersonate="chrome", timeout=20)
+            if r.status_code != 200:
+                return {}
+            rows = (r.json().get("data") or [])
+        else:
+            req = urllib.request.Request(url, headers={**headers, "User-Agent": "Mozilla/5.0"})
+            rows = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8")).get("data") or []
+    except Exception:
+        return {}
+
+    out = {}
+    for row in rows:
+        dt_raw = row.get("rowDateTimestamp") or row.get("rowDate")
+        v = row.get("last_closeRaw") if row.get("last_closeRaw") is not None else row.get("last_close")
+        if not dt_raw or v is None:
+            continue
+        if isinstance(dt_raw, str) and len(dt_raw) >= 10 and dt_raw[4] == "-":
+            dt_s = dt_raw[:10]
+        else:
+            try:
+                dt_s = datetime.strptime(str(dt_raw), "%b %d, %Y").strftime("%Y-%m-%d")
+            except Exception:
+                continue
+        try:
+            fv = float(str(v).replace(",", ""))
+        except Exception:
+            continue
+        if 1.0 <= fv <= 8000.0:
+            out[dt_s] = fv
+    return out
+
+
 def update_dtcc_cds(curves, bond_spread_maps):
-    """Incrementally fetch & process DTCC SEC + CFTC EOD credit CDS files from 2024-09-02 -> present."""
+    """Incrementally fetch & process DTCC SEC + CFTC EOD credit CDS files from 2024-09-02 -> present,
+    preserving verified pre-DTCC Investing.com (LSEG/Refinitiv *5YUSAX) 2015-2024 historical backfills."""
     state_path = os.path.join(VAL_DIR, "AIC_DTCC_STATE.json")
     state = {}
     if os.path.exists(state_path):
@@ -698,6 +797,36 @@ def update_dtcc_cds(curves, bond_spread_maps):
     cds_maps = {k: load_series(f"AIC_CDS_{k}") for k in CDS_ENTITIES}
     cdx_ig_map = load_series("AIC_CDS_CDX_IG")
     cdx_hy_map = load_series("AIC_CDS_CDX_HY")
+
+    # One-time / automatic backfill from Investing.com (LSEG/Refinitiv *5YUSAX) for verified 2015-2024+ series.
+    # Strictly fills missing dates <= fill_until (never overwrites official DTCC executed trade prints),
+    # plus repairs Intel's 8 confirmed late-2024/Jan-2025 unsigned-UFRO sign-flip dates (>130bp mirror of ~61..88bp).
+    for ent, bcfg in INVESTING_CDS_BACKFILL.items():
+        mp = cds_maps[ent]
+        need_pre = (not mp) or (min(mp.keys()) > "2016-01-01")
+        need_msft_gap = (
+            ent == "MICROSOFT"
+            and sum(1 for d in mp if "2025-01-01" <= d <= "2025-09-30") < 20
+        )
+        need_intel_fix = (
+            ent == "INTEL"
+            and any(mp.get(d, 0.0) > 125.0 for d in INTEL_UFRO_MIRROR_DATES)
+        )
+        if need_pre or need_msft_gap or need_intel_fix:
+            inv_hist = fetch_investing_cds_history(
+                bcfg["pairId"],
+                start_date="2015-01-01",
+                end_date="2025-10-10" if ent == "MICROSOFT" else "2025-02-01",
+            )
+            if inv_hist:
+                cutoff = bcfg["fill_until"]
+                for d, v in inv_hist.items():
+                    if d <= cutoff and d not in mp:
+                        mp[d] = v
+                if need_intel_fix:
+                    for d_bad in INTEL_UFRO_MIRROR_DATES:
+                        if mp.get(d_bad, 0.0) > 125.0 and d_bad in inv_hist:
+                            mp[d_bad] = inv_hist[d_bad]
 
     # Determine date range to fetch (incremental lookback 4 days to catch any late EOD uploads)
     today = datetime.now(timezone.utc).date()
@@ -801,7 +930,7 @@ def update_dtcc_cds(curves, bond_spread_maps):
         to_drop = []
         for i in range(1, len(dts) - 1):
             d_cur = dts[i]
-            if d_cur in direct_dates.get(ent, set()):
+            if d_cur < "2024-09-02" or d_cur in direct_dates.get(ent, set()):
                 continue
             v_prev, v_cur, v_next = mp[dts[i - 1]], mp[d_cur], mp[dts[i + 1]]
             nbr_med = 0.5 * (v_prev + v_next)
@@ -815,11 +944,19 @@ def update_dtcc_cds(curves, bond_spread_maps):
     summary = {"ok": True, "daysScanned": len(work_days), "lastProcessedDate": latest_valid_day, "entities": {}}
     for ent, mp in cds_maps.items():
         if len(mp) >= 5:
+            if ent in INVESTING_CDS_BACKFILL and min(mp.keys()) < "2024-09-01":
+                bcfg = INVESTING_CDS_BACKFILL[ent]
+                src_label = (
+                    f"Investing.com / LSEG Refinitiv 5Y USD CDS ({bcfg['ticker']}, 2015-01..{bcfg['fill_until']}) "
+                    "+ DTCC SEC SBSDR Official Daily EOD Single-Name 5Y CDS Tape"
+                )
+            else:
+                src_label = "DTCC SEC SBSDR Official Daily EOD Single-Name 5Y CDS Tape"
             vals = save_series(
                 f"AIC_CDS_{ent}",
                 mp,
                 {
-                    "source": "DTCC SEC SBSDR Official Daily EOD Single-Name 5Y CDS Tape",
+                    "source": src_label,
                     "entity": ent,
                     "unit": "bp",
                 },

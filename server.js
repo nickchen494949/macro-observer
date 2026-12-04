@@ -328,7 +328,7 @@ const AI_CREDIT_GROUPS = [
     { id:'aic_bond_intel',     label:'英特尔 2032 美元债年息（票息 4.15% · 2022起4年）',          valuation:'AIC_BOND_INTEL',     unit:'%', bpChanges:true },
     { id:'aic_bond_dell',      label:'戴尔 2030 美元债年息（票息 6.20% · 2022起4年）',            valuation:'AIC_BOND_DELL',      unit:'%', bpChanges:true },
     { id:'aic_bond_meta',      label:'Meta 2033 美元债年息（票息 4.95% · 2023起3年）',            valuation:'AIC_BOND_META',      unit:'%', bpChanges:true },
-    { id:'aic_bond_broadcom',  label:'博通 2030 美元债年息（票息 5.00% · 2024起）',               valuation:'AIC_BOND_BROADCOM',  unit:'%', bpChanges:true },
+    { id:'aic_bond_broadcom',  label:'博通 2030 美元债年息（票息 5.00% · 2020起6年）',            valuation:'AIC_BOND_BROADCOM',  unit:'%', bpChanges:true },
     { id:'aic_bond_amd',       label:'AMD 2032 美元债年息（票息 3.924% · 2022起4年）',            valuation:'AIC_BOND_AMD',       unit:'%', bpChanges:true },
     { id:'aic_bond_nvidia',    label:'英伟达 2031 美元债年息（票息 2.00% · 2021起5年）',          valuation:'AIC_BOND_NVIDIA',    unit:'%', bpChanges:true },
     { id:'aic_bond_amazon',    label:'亚马逊 2031 美元债年息（票息 2.10% · 2021起5年）',          valuation:'AIC_BOND_AMAZON',    unit:'%', bpChanges:true },
